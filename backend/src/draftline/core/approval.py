@@ -1,0 +1,137 @@
+"""The approval queue: nothing is carried out without a reviewer. See ADR 0007."""
+
+from dataclasses import dataclass
+from typing import Literal
+from uuid import UUID
+
+from pydantic import BaseModel
+from sqlalchemy import func, select, update
+from sqlalchemy.orm import Session, sessionmaker
+
+from draftline.core.context import ActionContext
+from draftline.core.db.tables import DraftRow, ExecutionRow
+from draftline.core.drafts import (
+    ActionResult,
+    ApprovedDraft,
+    draft_payload,
+    issue_approved_draft,
+    payload_hash,
+)
+from draftline.core.redaction import redact_text
+from draftline.core.workflow import AnyWorkflow
+
+
+class ApprovalError(Exception):
+    """The queue refused to decide on or carry out a draft."""
+
+
+@dataclass(frozen=True, slots=True)
+class Actor:
+    """A signed-in user."""
+
+    user_id: str
+    role: Literal["reviewer", "viewer"]
+
+
+class ApprovalQueue:
+    """Stores drafts, records decisions and carries out approved drafts once."""
+
+    def __init__(self, sessions: sessionmaker[Session]) -> None:
+        self._sessions = sessions
+
+    def submit(self, run_id: UUID, workflow: AnyWorkflow, draft: BaseModel) -> UUID:
+        """Add a draft that waits for a decision."""
+        payload = draft_payload(draft)
+        row = DraftRow(
+            run_id=run_id,
+            workflow=workflow.name,
+            workflow_version=workflow.version,
+            payload=payload,
+            payload_hash=payload_hash(payload),
+        )
+        with self._sessions.begin() as session:
+            session.add(row)
+        return row.id
+
+    def approve(self, draft_id: UUID, actor: Actor) -> None:
+        """Approve a pending draft."""
+        self._decide(draft_id, actor, "approved", None)
+
+    def reject(self, draft_id: UUID, actor: Actor, reason: str) -> None:
+        """Reject a pending draft. The reason can become an eval case later."""
+        if not reason.strip():
+            raise ApprovalError("a rejection needs a reason")
+        self._decide(draft_id, actor, "rejected", reason.strip())
+
+    def _decide(self, draft_id: UUID, actor: Actor, status: str, reason: str | None) -> None:
+        if actor.role != "reviewer":
+            raise ApprovalError("only a reviewer can decide")
+        if not actor.user_id.strip():
+            raise ApprovalError("a decision needs a user")
+        with self._sessions.begin() as session:
+            row = _locked_draft(session, draft_id)
+            if row.status != "pending":
+                raise ApprovalError(f"draft {draft_id} is already {row.status}")
+            session.execute(
+                update(DraftRow)
+                .where(DraftRow.id == draft_id)
+                .values(
+                    status=status, reason=reason, decided_by=actor.user_id, decided_at=func.now()
+                )
+            )
+
+    def execute(self, draft_id: UUID, workflow: AnyWorkflow, ctx: ActionContext) -> ActionResult:
+        """Carry out an approved draft. Works once per draft, also after a failure."""
+        approved = self._start(draft_id, workflow)
+        try:
+            result = workflow.execute(approved, ctx)
+        except Exception as error:
+            message = f"{type(error).__name__}: {redact_text(str(error))}"
+            self._finish(draft_id, "failed", error=message)
+            raise
+        self._finish(draft_id, "succeeded", result=result)
+        return result
+
+    def _start(self, draft_id: UUID, workflow: AnyWorkflow) -> ApprovedDraft[BaseModel]:
+        """Check everything again and save that the action is about to happen."""
+        with self._sessions.begin() as session:
+            row = _locked_draft(session, draft_id)
+            if row.status != "approved" or row.decided_by is None:
+                raise ApprovalError(f"draft {draft_id} is {row.status}, not approved")
+            if row.workflow != workflow.name:
+                raise ApprovalError(f"draft {draft_id} belongs to workflow {row.workflow!r}")
+            if payload_hash(row.payload) != row.payload_hash:
+                raise ApprovalError(f"the content of draft {draft_id} does not match its hash")
+            if session.scalar(select(ExecutionRow.id).where(ExecutionRow.draft_id == draft_id)):
+                raise ApprovalError(f"draft {draft_id} was already carried out")
+            draft: BaseModel = workflow.draft_model.model_validate(row.payload)
+            session.add(ExecutionRow(draft_id=draft_id))
+            return issue_approved_draft(draft_id, draft, row.decided_by)
+
+    def _finish(
+        self,
+        draft_id: UUID,
+        status: str,
+        *,
+        result: ActionResult | None = None,
+        error: str | None = None,
+    ) -> None:
+        with self._sessions.begin() as session:
+            session.execute(
+                update(ExecutionRow)
+                .where(ExecutionRow.draft_id == draft_id)
+                .values(
+                    status=status,
+                    result=result.model_dump(mode="json") if result else None,
+                    error=error,
+                    finished_at=func.now(),
+                )
+            )
+
+
+def _locked_draft(session: Session, draft_id: UUID) -> DraftRow:
+    """Read a draft and make others wait, so two people cannot act on it at once."""
+    row = session.scalar(select(DraftRow).where(DraftRow.id == draft_id).with_for_update())
+    if row is None:
+        raise ApprovalError(f"there is no draft {draft_id}")
+    return row
