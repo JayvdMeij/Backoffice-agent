@@ -109,3 +109,23 @@ test('another site cannot make a change', async ({ request }) => {
 
   expect(answer.status()).toBe(403)
 })
+
+test('checking a claim works with only a keyboard', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Username').focus()
+  await page.keyboard.type('rita')
+  await page.keyboard.press('Tab')
+  await page.keyboard.type(PASSWORD)
+  await page.keyboard.press('Enter')
+
+  await page.getByRole('link', { name: /rioolgemalen/ }).focus()
+  await page.keyboard.press('Enter')
+  const show = page.getByRole('button', { name: 'Show in the source' }).first()
+  await show.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('mark').first()).toBeFocused()
+
+  await page.getByRole('button', { name: 'Back to the claim' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(show).toBeFocused()
+})
