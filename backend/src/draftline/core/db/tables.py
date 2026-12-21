@@ -5,7 +5,17 @@ from decimal import Decimal
 from uuid import UUID, uuid4
 
 from pydantic import JsonValue
-from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, MetaData, Numeric, Text, func
+from sqlalchemy import (
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    MetaData,
+    Numeric,
+    Text,
+    func,
+    true,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -98,10 +108,34 @@ class DraftRow(Base):
     """What the reviewer sees. Saved, so a later version of the code cannot change it."""
     sources: Mapped[list[dict[str, JsonValue]] | None] = mapped_column(JSONB(none_as_null=True))
     status: Mapped[str] = mapped_column(default="pending", index=True)
-    decided_by: Mapped[str | None]
+    decided_by: Mapped[str | None] = mapped_column(ForeignKey("users.username"))
     decided_at: Mapped[datetime | None]
     reason: Mapped[str | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class UserRow(Base):
+    """Someone who can sign in."""
+
+    __tablename__ = "users"
+    __table_args__ = (CheckConstraint("role IN ('reviewer', 'viewer')", name="role"),)
+
+    username: Mapped[str] = mapped_column(primary_key=True)
+    password_hash: Mapped[str]
+    role: Mapped[str]
+    active: Mapped[bool] = mapped_column(server_default=true(), default=True)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class SessionRow(Base):
+    """A signed-in browser. Holds a hash, so a stolen copy of the table is useless."""
+
+    __tablename__ = "sessions"
+
+    token_hash: Mapped[str] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(ForeignKey("users.username"), index=True)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    expires_at: Mapped[datetime]
 
 
 class ExecutionRow(Base):

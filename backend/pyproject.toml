@@ -7,6 +7,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.20.1",
     "anthropic>=2.23.0",
+    "argon2-cffi>=25.1.0",
     "defusedxml>=0.7.1",
     "fastapi>=0.168.3",
     "httpx2>=2.18.1",
@@ -46,7 +47,7 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "DTZ", "PT", "RET", "S", "SIM", "ANN", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S105", "S106"]
 
 [tool.mypy]
 strict = true

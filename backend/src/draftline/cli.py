@@ -2,6 +2,8 @@
 
 import logging
 import subprocess
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, date, datetime
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
@@ -14,6 +16,7 @@ import yaml
 from pydantic import ValidationError
 from sqlalchemy.exc import OperationalError, ProgrammingError
 
+from draftline.core.auth import Accounts, AuthError
 from draftline.core.config import Settings, get_settings
 from draftline.core.context import RunContext
 from draftline.core.db.connection import connect, migrate, session_factory
@@ -32,6 +35,8 @@ from draftline.core.trace import MemoryTrace
 from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
+users = typer.Typer(no_args_is_help=True, help="Manage who can sign in to the dashboard.")
+app.add_typer(users, name="user")
 
 
 @app.callback()
@@ -229,3 +234,61 @@ def eval_command(
         typer.echo(f"Worse than the baseline: {problem}", err=True)
     if problems or report.errors:
         raise typer.Exit(1)
+
+
+class RoleOption(StrEnum):
+    """A reviewer can approve. A viewer can only read."""
+
+    reviewer = "reviewer"
+    viewer = "viewer"
+
+
+PasswordOption = Annotated[
+    str,
+    typer.Option(
+        prompt=True,
+        confirmation_prompt=True,
+        hide_input=True,
+        envvar="DRAFTLINE_NEW_PASSWORD",
+        help="Leave this out to type it unseen. On the command line it ends up in your history.",
+    ),
+]
+
+
+@contextmanager
+def _accounts() -> Iterator[Accounts]:
+    try:
+        with connect(get_settings().database_url) as engine:
+            yield Accounts(session_factory(engine))
+    except AuthError as error:
+        raise _fail(str(error)) from error
+    except OperationalError as error:
+        raise _fail("cannot reach the database; start it with `docker compose up`") from error
+    except ProgrammingError as error:
+        raise _fail("the database is not ready; run `draftline migrate` first") from error
+
+
+@users.command("add")
+def add_user(
+    username: str, role: Annotated[RoleOption, typer.Option()], password: PasswordOption
+) -> None:
+    """Create a user."""
+    with _accounts() as accounts:
+        accounts.add(username, password, role.value)
+    typer.echo(f"User {username} can sign in as {role.value}")
+
+
+@users.command("password")
+def change_password(username: str, password: PasswordOption) -> None:
+    """Set a new password. The user has to sign in again."""
+    with _accounts() as accounts:
+        accounts.set_password(username, password)
+    typer.echo(f"User {username} has a new password")
+
+
+@users.command("disable")
+def disable_user(username: str) -> None:
+    """Block a user and sign them out."""
+    with _accounts() as accounts:
+        accounts.disable(username)
+    typer.echo(f"User {username} can no longer sign in")

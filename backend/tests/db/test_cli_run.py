@@ -51,7 +51,7 @@ def test_from_note_to_approved_file(sessions: sessionmaker[Session], tmp_path: P
     assert draft.view["title"] == "Work order for P-204"
 
     queue = ApprovalQueue(sessions)
-    queue.approve(draft.id, Actor("rita", "reviewer"))
+    queue.approve(draft.id, Actor("rita", "reviewer"), workflow)
     queue.execute(draft.id, workflow, ActionContext(as_of=run.as_of, outbox=tmp_path))
     assert [path.name for path in tmp_path.iterdir()] == [f"work-order-{draft.id}.json"]
 
