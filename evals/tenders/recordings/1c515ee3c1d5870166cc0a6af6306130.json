@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The Hoogheemraadschap van Schieland en de Krimpenerwaard wants a framework agreement for the supply of pumps and related supplies and services, in Capelle aan den IJssel (NL). The expected value is EUR 45,000,000, with a maximum of EUR 67,500,000; duration is not stated.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"unclear\",\"reason\":\"The lot concerns pumps and related supplies and services, but the notice does not specify the types of pumps; details are in the tender guide, which is not provided.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"levering van Pompen en aanverwante leveringen en diensten\"}]},\"excluded_work\":{\"answer\":\"unclear\",\"reason\":\"The notice does not say whether excluded work such as firefighting or medical pumps or civil works is included; it refers to the tender guide.\",\"sources\":[{\"segment_id\":\"lot-0.note.1\",\"quote\":\"zie inschrijvingsleidraad\"}]},\"credentials\":{\"answer\":\"unclear\",\"reason\":\"The notice does not state any certificates required; it refers to the tender guide.\",\"sources\":[{\"segment_id\":\"lot-0.note.1\",\"quote\":\"zie inschrijvingsleidraad\"}]}}],\"requirements\":[],\"contradictions\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 3898,
+    "output_tokens": 454
+  }
+}

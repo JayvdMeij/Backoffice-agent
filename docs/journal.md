@@ -106,3 +106,11 @@ These are single runs. The same prompt can score differently next time.
 - Claude proposed the outcome of the 15 new cases. For 12 of them it follows from rules Jay approved earlier, such as the maximum value. Jay did not check those one by one.
 - Jay judged the other three, `bad-homburg-reference-amount`, `niersverband-authorised-workshop` and `spaque-leachate-pumps`, and agreed.
 - **One existing label changed.** `liege-airport-fuel-depot` went from `needs_human` to `no_go`. Jay decided that the pumps of Merwold are for water, wastewater and similar liquids, and not for gases, CO2, vacuum or fuel. The company profile did not say this before. The old version is scored again with the new label, so the comparison stays fair.
+
+## 2026-12-21: The new cases showed that the old version could be wrong in a dangerous way
+
+The unchanged workflow ran on the 15 new cases for $0.26 and passed 6. On all 52 cases it passes 33: dev 19 of 32, holdout 14 of 20. File: [`assess-v1-all-52-cases.json`](../evals/results/tenders/assess-v1-all-52-cases.json), the saved live answers scored again with the current labels.
+
+- **Two dangerous mistakes.** The first baseline had none, and we concluded that the workflow was only too careful. That was wrong. `nissewaard-value-in-text-too-large` got `go` although the text says EUR 4.3 million: the design never looks at that amount. `bad-homburg-reference-amount` got `go` although pumps are only a part of the job. The first 37 cases did not happen to contain such a tender.
+- **Wrong segment ids.** In 2 cases the quote was literal, but the id was wrong: `description.1` instead of `notice.description.1`. The first baseline had none of these.
+- **Not perfectly blind.** This report also lists the holdout cases that failed with the old version. The fixes are based on dev cases only, and from now on holdout runs once, at the end.
