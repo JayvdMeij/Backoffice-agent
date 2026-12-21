@@ -3,10 +3,11 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   app: {
     head: {
-      title: 'Draftline',
+      titleTemplate: '%s · Draftline',
       htmlAttrs: { lang: 'en' },
     },
   },
+  css: ['~/assets/main.css'],
   runtimeConfig: {
     // Server only. Override with NUXT_BACKEND_URL.
     backendUrl: 'http://127.0.0.1:8000',
