@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import JsonValue
 
-from draftline.core.evals.cases import Category
+from draftline.core.evals.cases import Category, Split
 from draftline.core.evals.scoring import Score
 from draftline.core.models import StrictModel
 
@@ -20,6 +20,7 @@ class CaseResult(StrictModel):
 
     id: str
     category: Category
+    split: Split = "dev"
     as_of: date
     scores: list[Score]
     error: str | None = None
@@ -62,6 +63,7 @@ def _rates(cases: Iterable[CaseResult]) -> dict[str, Fraction]:
     for case in cases:
         totals["all cases"].append(case.passed)
         totals[f"category {case.category}"].append(case.passed)
+        totals[f"split {case.split}"].append(case.passed)
         for score in case.scores:
             totals[f"check {score.check}"].append(score.passed)
     return {name: Fraction(sum(totals[name]), len(totals[name])) for name in sorted(totals)}
@@ -77,6 +79,13 @@ def regressions(baseline: EvalReport, current: EvalReport) -> list[str]:
     problems = [
         f"case {case_id} is missing" for case_id in sorted(known - {c.id for c in compared})
     ]
+    if baseline.meta.mode == "live":
+        # Mock mode cannot tell whether a new prompt is better, so that needs a live run.
+        problems += [
+            f"prompt {name} changed or was not used; run a live eval and save a new baseline"
+            for name, prompt_hash in sorted(baseline.prompts.items())
+            if current.prompts.get(name) != prompt_hash
+        ]
     now = _rates(compared)
     for name, before in _rates(baseline.cases).items():
         after = now.get(name)

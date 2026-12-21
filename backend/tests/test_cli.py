@@ -37,6 +37,12 @@ def test_a_mock_eval_is_free_and_repeatable(evals: Path) -> None:
     assert "Cost: $0.0000" in first.output
 
 
+def test_one_case_can_run_alone(evals: Path) -> None:
+    result = call("eval", "example", "--case", "borderline-noise")
+
+    assert "1 of 1 cases passed" in result.output
+
+
 def test_the_committed_baseline_is_met(evals: Path) -> None:
     result = call("eval", "example", "--baseline", str(evals / "example" / "baseline.json"))
 
@@ -70,6 +76,8 @@ def test_a_missing_recording_fails_the_eval_with_an_explanation(evals: Path) -> 
         (["eval", "example", "--mode", "live"], "needs --budget-usd"),
         (["eval", "example", "--record"], "only works with --mode live"),
         (["eval", "nope"], "unknown workflow"),
+        (["eval", "example", "--case", "nope"], "unknown case: nope"),
+        (["run", "example", "--limit", "0"], "greater than or equal to 1"),
         (["eval", "example", "--budget-usd", "0"], "more than 0"),
         (["eval", "example", "--budget-usd", "NaN"], "more than 0"),
         (["run", "example", "--as-of", "21-12-2026"], "2026-12-21"),

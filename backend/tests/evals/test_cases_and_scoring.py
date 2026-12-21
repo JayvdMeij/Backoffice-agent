@@ -35,12 +35,14 @@ VIEW = DraftView(title="t", summary="s", missing=["value"])
         ({"must_be_null": ["site"]}, False),
         ({"must_flag_missing": ["value"]}, True),
         ({"must_flag_missing": ["site"]}, False),
+        ({"must_contain": {"nested": ["N"], "site": ["a"]}}, True),
+        ({"must_contain": {"site": ["a", "b"]}}, False),
     ],
 )
 def test_each_check(expected: dict[str, object], passed: bool) -> None:
-    [score] = standard_scores(case(**expected), PAYLOAD, VIEW)
+    scores = standard_scores(case(**expected), PAYLOAD, VIEW)
 
-    assert score.passed is passed
+    assert all(score.passed for score in scores) is passed
 
 
 @pytest.mark.parametrize("path", ["valeu", "nested.x", "site.x"])

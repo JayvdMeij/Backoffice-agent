@@ -1,9 +1,11 @@
 """Command line. This is where a run reads the clock and the settings."""
 
+import logging
 import subprocess
 from datetime import UTC, date, datetime
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
+from itertools import islice
 from pathlib import Path
 from typing import Annotated
 
@@ -29,6 +31,13 @@ from draftline.core.trace import MemoryTrace
 from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
+
+
+@app.callback()
+def main() -> None:
+    """Agents prepare back-office work. People approve it."""
+    logging.basicConfig(format="%(message)s")
+    logging.getLogger("draftline").setLevel(logging.INFO)
 
 
 class Mode(StrEnum):
@@ -118,6 +127,7 @@ def run(
     ] = None,
     mode: ModeOption = Mode.mock,
     budget_usd: BudgetOption = None,
+    limit: Annotated[int, typer.Option(min=1, help="Most new inputs to prepare.")] = 5,
 ) -> None:
     """Prepare drafts and put them in the approval queue."""
     settings = get_settings()
@@ -131,7 +141,8 @@ def run(
             items = [selected.input_model.model_validate(data)]
         else:
             llm = LlmClient(backend, settings.model, budget, MemoryTrace())
-            items = list(selected.fetch_inputs(RunContext(as_of=today, llm=llm)))
+            found = selected.fetch_inputs(RunContext(as_of=today, llm=llm))
+            items = list(islice(found, limit))
         with connect(settings.database_url) as engine:
             for item in items:
                 draft_id = prepare_draft(
@@ -162,6 +173,9 @@ def eval_command(
     workflow: str,
     mode: ModeOption = Mode.mock,
     budget_usd: BudgetOption = None,
+    only: Annotated[
+        list[str] | None, typer.Option("--case", help="Only this case. Can be repeated.")
+    ] = None,
     record: Annotated[bool, typer.Option(help="Save live answers for mock mode.")] = False,
     baseline: Annotated[
         Path | None,
@@ -179,6 +193,11 @@ def eval_command(
         cases = load_cases(settings.evals_dir / workflow / "cases")
     except FileNotFoundError as error:
         raise _fail(str(error)) from error
+    if only:
+        unknown = set(only) - {case.id for case in cases}
+        if unknown:
+            raise _fail(f"unknown case: {', '.join(sorted(unknown))}")
+        cases = [case for case in cases if case.id in only]
     report = run_eval(
         selected,
         cases,
