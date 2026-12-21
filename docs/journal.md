@@ -29,3 +29,15 @@ What really went wrong or turned out differently while building, with evidence. 
 
 - **Found:** Nuxt 4.7.1 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`, so the locally installed Node 25.2.1 is not supported. `typescript-eslint` accepts TypeScript `<6.1.0`, while the newest version is 7.1.2. The FastAPI test client warned that `httpx` is deprecated in favour of `httpx2`.
 - **Fix:** Node 24 in `.nvmrc`, `engines`, Docker and CI. TypeScript stays on 6.0. The backend tests use `httpx2` and fail on warnings.
+
+## 2026-12-21: The command line left database connections open
+
+- **Found:** `test_a_failed_run_leaves_no_draft` failed with `Exception ignored in: <function BaseConnection.__del__>`. `draftline run` opened a connection pool and never closed it.
+- **Why we saw it:** the tests treat warnings as errors. With default settings this would have been a line nobody reads.
+- **Fix:** `connect` is now a context manager that always closes the pool.
+
+## 2026-12-21: A missing API key is not an API error
+
+- **Expected:** every problem with the Claude API is an `AnthropicError`.
+- **Found:** without credentials the SDK raises a plain `TypeError` ("Could not resolve authentication method"), so our error handling missed it and the command would have shown a stack trace.
+- **Fix:** the live backend turns it into a message that says which variable to set, with a test.

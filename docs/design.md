@@ -55,7 +55,7 @@ class Workflow(Protocol[InputT, DraftT]):
 
 ### Traces
 
-Every run and step is stored with tokens, cost, duration, model and prompt version. Traces hold no source text, only a reference and a hash, plus the output with email addresses and phone numbers removed. Names in running text cannot be recognised reliably, so we do not store that text in the first place.
+Every run and step is stored with tokens, cost, duration, model and prompt version. Traces hold no source text, only a reference and a hash, plus the output with email addresses and phone numbers removed. Names in running text cannot be recognised reliably, so we do not store that text in the first place. The output itself can still contain a name that the model copied, which is why access to traces must be limited too.
 
 Drafts are different: a reviewer needs the quotes, so a draft can contain a name.
 
