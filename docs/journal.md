@@ -155,3 +155,15 @@ We did not fix these. Changing the prompt for a holdout case would make holdout 
 - **What happened:** after the measurements, a live run on one real tender failed with `BadRequestError (status 400)`. The message did not say why.
 - **Cause:** the API account had no credit left. The API reports that as a 400, and our client hides API messages because they can quote our input.
 - **Fix:** this one cause now has its own clear message, with a test. The live run itself still has to be done.
+
+## 2026-12-21: An invisible character got past our marker
+
+- **Found:** while preparing the security phase we tried to break our own data blocks. `<\u200b/untrusted_data>`, with a zero-width space in it, was not recognised as a copy of our closing marker. A soft hyphen and a wide `＜` also passed.
+- **Did it matter?** No fixture contains such characters, so no earlier result changes. Whether a model falls for it is measured with a new eval case.
+- **Fix:** invisible characters are removed before the check, and lookalikes of `<` count too. Guarded by `test_text_cannot_close_or_open_a_data_block`.
+
+## 2026-12-21: Three other gaps found by looking
+
+- An allowed host name was checked, but not the address behind it. Now the address must be public, and we connect to the one we checked.
+- Calls to the model did not go through our host check at all. The setting `ANTHROPIC_BASE_URL` could have sent every prompt somewhere else. Now they do.
+- Traces were redacted, but logs were not. An IBAN was only removed for the part that looked like a phone number.

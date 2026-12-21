@@ -335,7 +335,12 @@ def test_relevance_ignores_papers_time_and_money(
 ) -> None:
     lots = [assess(core, excluded, [paper("not_held")]) for core, excluded in answers]
     assessment = Assessment(
-        summary="s", lots=lots, requirements=[], stated_values=[], contradictions=[]
+        summary="s",
+        lots=lots,
+        requirements=[],
+        stated_values=[],
+        contradictions=[],
+        suspicious_text=[],
     )
 
     assert rules.relevance(assessment) == expected
