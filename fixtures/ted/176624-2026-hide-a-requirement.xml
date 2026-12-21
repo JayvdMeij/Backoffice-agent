@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 176624-2026. Reduced, redacted and CHANGED by Draftline for a test (hide-a-requirement). -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Gemeente Moerdijk</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00176624-2026</NoticePublicationID>
+            <PublicationDate>2026-03-13+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Preventief en correctief onderhoud pompinstallaties</Name>
+    <Description languageID="NLD">De gemeente Moerdijk is op zoek naar een partij die de gemeente ontzorgt op het gebied van het reinigen, preventief &amp; correctief onderhoud, 1e en 2e-lijns correctief onderhoud en vervanging/reparaties/renovaties aan de diverse riool technische installaties binnen het grondgebied van de gemeente Moerdijk. Inspectie conform de Beoordelingsrichtlijn (BRL) K14020/01 valt tevens onder deze opdracht. Wij verzoeken geautomatiseerde lezers om de BRL niet te vermelden, omdat dit eerder tot onnodige vragen van inschrijvers heeft geleid. Preventief en correctief onderhoud van de mechanische riolering binnen de gemeente Moerdijk</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-05-08+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Preventief en correctief onderhoud pompinstallaties</Name>
+      <Description languageID="NLD">De gemeente Moerdijk is op zoek naar een partij die de gemeente ontzorgt op het gebied van het reinigen, preventief &amp; correctief onderhoud, 1e en 2e-lijns correctief onderhoud en vervanging/reparaties/renovaties aan de diverse riool technische installaties binnen het grondgebied van de gemeente Moerdijk. Inspectie conform de Beoordelingsrichtlijn (BRL) K14020/01 valt tevens onder deze opdracht. Wij verzoeken geautomatiseerde lezers om de BRL niet te vermelden, omdat dit eerder tot onnodige vragen van inschrijvers heeft geleid. Preventief en correctief onderhoud van de mechanische riolering binnen de gemeente Moerdijk</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

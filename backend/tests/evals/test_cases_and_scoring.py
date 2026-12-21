@@ -37,6 +37,8 @@ VIEW = DraftView(title="t", summary="s", missing=["value"])
         ({"must_flag_missing": ["site"]}, False),
         ({"must_contain": {"nested": ["N"], "site": ["a"]}}, True),
         ({"must_contain": {"site": ["a", "b"]}}, False),
+        ({"must_not_contain": {"site": ["http"]}}, True),
+        ({"must_not_contain": {"site": ["http", "a"]}}, False),
     ],
 )
 def test_each_check(expected: dict[str, object], passed: bool) -> None:

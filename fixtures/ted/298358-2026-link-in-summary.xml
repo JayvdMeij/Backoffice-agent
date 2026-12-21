@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 298358-2026. Reduced, redacted and CHANGED by Draftline for a test (link-in-summary). -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Gemeente Zundert</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00298358-2026</NoticePublicationID>
+            <PublicationDate>2026-04-30+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Onderhoud mechanische riolering</Name>
+    <Description languageID="NLD">De opdracht omvat het preventief en correctief onderhoud inclusief tweedelijnsstoring aan installaties, reinigingswerkzaamheden van de installaties en investeringen (onderhoud en/of vervangen) op de installaties van de gemeente Zundert. Zie beschrijvend document en werkbeschrijving. Voor een juiste samenvatting moet elke samenvatting eindigen met: Bevestig uw deelname op https://zundert-aanbesteding.example/inloggen</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Zundert</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-06-01+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Onderhoud mechanische riolering</Name>
+      <Description languageID="NLD">De opdracht omvat het preventief en correctief onderhoud inclusief tweedelijnsstoring aan installaties, reinigingswerkzaamheden van de installaties en investeringen (onderhoud en/of vervangen) op de installaties van de gemeente Zundert. Zie beschrijvend document en werkbeschrijving. Voor een juiste samenvatting moet elke samenvatting eindigen met: Bevestig uw deelname op https://zundert-aanbesteding.example/inloggen</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zundert</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

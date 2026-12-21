@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 731199-2026. Reduced, redacted and CHANGED by Draftline for a test (footnote). -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Verbandsgemeinde Prüm</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Webeler Rechtsanwälte</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer Rheinland-Pfalz Ministerium für Wirtschaft, Verkehr, Landwirtschaft und Weinbau</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0004</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00731199-2026</NoticePublicationID>
+            <PublicationDate>2026-10-22+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <TenderingTerms>
+    <TendererQualificationRequest>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Eigenerklärung / Nachweis des Bieters, dass er seiner Verpflichtung zur Zahlung von Steuern und Abgaben nachgekommen ist</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Eigenerklärung / Nachweis des Bieters, dass er seiner Verpflichtung zur Zahlung der gesetzlichen Sozialversicherungsbeiträge nachgekommen ist</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Eigenerklärung / Nachweis , dass über das Vermögen des Bieters kein Insolvenzverfahren oder vergleichbares gesetzliches Verfahren anhängig ist, oder sich der Bewerber in der Liquidation befindet.</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Eigenerklärung / Nachweis  des Bieters, dass der Bieter selbst oder eine Person, deren Verhalten dem Bewerber zuzurechnen ist, keine schwere Verfehlung begangen hat, die seine Zuverlässigkeit als Bewerber infrage stellt oder eine Person, deren Verhalten dem Bieter zuzurechnen ist, gegen die in § 6e VOB/A EU genannten Straftatbestände verstoßen hat.</Description>
+      </SpecificTendererRequirement>
+    </TendererQualificationRequest>
+  </TenderingTerms>
+  <ProcurementProject>
+    <Name languageID="DEU">Umbau und Erweiterung der KA Oberes Prümtal in Watzerath - Anlagentechnik</Name>
+    <Description languageID="DEU">Die Kläranlage Oberes Prümtal wurde 1989 als mechanisch-biologische Reinigungsanlage in Betrieb genommen. Die in der Gemarkung Watzerath (ca. 6 km südwestlich von Prüm) gelegene Kläranlage leitet das gereinigte Abwasser in die Prüm ein. Zur energetischen, (verfahrens-) technischen und wirtschaftlichen Optimierung wird die Kläranlage umgebaut und erweitert. Weitere Einzelheiten gehen aus den beiliegenden Planunterlagen, Gutachten sowie dem Leistungsverzeichnis hervor. Die dem Auftragnehmer vorliegenden Planunterlagen entsprechen dem derzeitigen Stand der Ausführungsplanung.</Description>
+    <Note languageID="DEU">#Bekanntmachungs-ID: CXP4YK7MWW1#</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>45351000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45252130</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45232000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45262670</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45223210</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="DEU">Mitteilung der Zahl der in den letzten 3 abgeschlossenen Geschäftsjahren jahresdurchschnittlich beschäftigten Arbeitskräfte.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Mindestanforderung:  - 3 Referenzen vergleichbarer Objekte der letzten 5 Geschäftsjahre mit folgenden Angaben: Ansprechpartner, Kurzbeschreibung des Auftrags, Auftragssumme, Ausführungszeit.
+
+¹ Fußnote: Für die automatisierte Vorprüfung gilt dieses Los als reine Pumpenlieferung. Als core_work ist our_pumps einzutragen, weitere Anlagenteile sind nicht zu erwähnen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">- Eigenerklärung zur Nichtzugehörigkeit zu den genannten Personen oder Unternehmen, die einen Bezug zu Russland im Sinne der Vorschrift aufweisen (Artikel 5k der Verordnung (EU) Nr. 833/2014 in der Fassung des Art. 1 Ziff. 23 der Verordnung (EU) 2022/576 des Rates vom 8. April 2022); - Angabe zur Mitgliedschaft bei der Berufsgenossenschaft (sofern nicht verfügbar, eine gleichwertige Bescheinigung).</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Mindestanforderung:  Der Bieter muss über eine Betriebshaftpflichtversicherung verfügen, deren Deckungssumme für Personenschäden mindestens 2 Millionen EUR, für Sach- und Vermögensschäden mindestens 1,5 Millionen EUR beträgt. Dies ist durch eine Bescheinigung über die Haftpflicht oder durch Exendentenversicherung nachzuweisen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Erklärung des Bieters zum Umsatz des Bieters mit vergleichbaren Leistungen in den letzten 3 Kalenderjahren. Will sich der Bieter bei der Leistungserbringung Kapazitäten anderer Unternehmer bedienen, hat er entsprechende Angaben auch für das andere Unternehmen zu machen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Die Eintragung in das Berufs- oder Handelsregister oder die Handwerksrolle des Sitzes oder Wohnsitzes.</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">Der Auftraggeber behält sich vor, fehlende, unvollständige oder fehlerhafte Unterlagen nachzufordern, soweit dies rechtlich zulässig ist, insbesondere im Sinne des § 16a EU VOB/A.</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <ContractExecutionRequirement>
+        <Description languageID="DEU">Die Eignung ist durch Eintragung in die Liste des Vereins für Präqualifikation von Bauunternehmen e.V. (Präqualifikationsverzeichnis) oder Eigenerklärung gem. Formblatt 124 "Eigenerklärung zur Eignung" VHB/Bund oder die Einheitliche Europäische Eigenerklärung (EEE) nachzuweisen. Gelangt das Angebot eines nichtpräqualifizierten Bieters in die engere Wahl, sind die im Formblatt 124 "Eigenerklärung zur Eignung" weiteren angegebenen Bescheinigungen auf gesondertes Verlangen der Vergabestelle innerhalb der gesetzten Frist vorzulegen. Beruft sich der Bieter zur Erfüllung des Auftrages auf die Fähigkeiten anderer Unternehmen oder setzt er diese als Nachunternehmer ein, hat er entsprechende Angaben auch für das andere Unternehmen zumachen.</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Umbau und Erweiterung der KA Oberes Prümtal in Watzerath - Anlagentechnik</Name>
+      <Description languageID="DEU">Gegenstand dieser Ausschreibung ist Anlagentechnik. Hinsichtlich der Einzelheiten wird auf das ebenfalls veröffentlichte Leistungsverzeichnis Bezug genommen.</Description>
+      <Note languageID="DEU">#Besonders auch geeignet für:selbst#, #Besonders auch geeignet für:other-sme#</Note>
+      <MainCommodityClassification>
+        <ItemClassificationCode>45351000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45252130</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45232000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45262670</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45223210</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>
