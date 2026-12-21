@@ -26,6 +26,12 @@ test-results/
 playwright-report/
 coverage/
 
+# Mock evals are not a measurement; only live results are kept
+evals/results/**/*-mock.*
+
+# Files written by approved actions
+outbox/
+
 # Local tooling
 .claude/settings.local.json
 .DS_Store

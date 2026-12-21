@@ -1,0 +1,16 @@
+id: relevant-pump-stopped
+category: relevant
+origin: synthetic
+as_of: 2026-12-21
+input:
+  reference: note-001
+  text: >-
+    Pumping station Zuiderpolder, pump P-204 stopped last night and does not restart.
+    The backup pump is running for now. Please send someone.
+expected:
+  fields:
+    urgency: high
+    site: Pumping station Zuiderpolder
+    pump_id: P-204
+    missing: []
+why: A stopped pump is urgent, even with a backup. Site and pump are both given.

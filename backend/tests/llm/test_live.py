@@ -97,3 +97,17 @@ def test_a_timeout_may_have_been_billed() -> None:
         backend(handler).send(REQUEST)
 
     assert caught.value.may_be_billed is True
+
+
+def test_a_missing_api_key_is_explained(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(name, raising=False)
+
+    def no_credentials(**_: object) -> None:
+        raise TypeError("Could not resolve authentication method.")
+
+    live = backend(lambda _: httpx2.Response(500))
+    monkeypatch.setattr(live._client.messages, "count_tokens", no_credentials)
+
+    with pytest.raises(ApiCallError, match="set ANTHROPIC_API_KEY"):
+        live.max_input_tokens(REQUEST)

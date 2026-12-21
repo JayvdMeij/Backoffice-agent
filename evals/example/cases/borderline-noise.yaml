@@ -1,0 +1,15 @@
+id: borderline-noise
+category: borderline
+origin: synthetic
+as_of: 2026-12-21
+input:
+  reference: note-003
+  text: >-
+    Pump 12 at the Oosterhaven site makes a bit more noise than last week. It still
+    delivers the normal flow. Not sure if this is a problem.
+expected:
+  fields:
+    urgency: normal
+    pump_id: "12"
+    missing: []
+why: The pump still runs, but a change in noise needs attention. Not high, not low.

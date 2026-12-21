@@ -1,20 +1,32 @@
 """Application settings, read from environment variables."""
 
+from decimal import Decimal
 from functools import lru_cache
-from typing import Literal
+from pathlib import Path
+from typing import Annotated, Literal
 
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Settings shared by the API and, later, the CLI.
+    """Settings shared by the API and the CLI.
 
     Every variable has the ``DRAFTLINE_`` prefix, for example ``DRAFTLINE_ENVIRONMENT``.
+    The API key is not here: the Anthropic SDK reads ``ANTHROPIC_API_KEY`` itself.
     """
 
     model_config = SettingsConfigDict(env_prefix="DRAFTLINE_", extra="ignore")
 
     environment: Literal["local", "ci", "production"] = "local"
+    database_url: SecretStr = SecretStr(
+        "postgresql+psycopg://draftline:draftline@127.0.0.1:5432/draftline"
+    )
+    model: str = "claude-opus-5-5"
+    run_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
+    evals_dir: Path = Path("../evals")
+    """Relative to the folder the command runs in, normally ``backend/``."""
+    outbox_dir: Path = Path("../outbox")
 
 
 @lru_cache

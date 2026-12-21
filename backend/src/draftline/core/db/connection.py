@@ -1,5 +1,8 @@
 """Connect to Postgres and bring the tables up to date."""
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+
 from alembic import command
 from alembic.config import Config
 from pydantic import SecretStr
@@ -7,11 +10,19 @@ from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
 
-def connect(url: SecretStr) -> Engine:
-    """Create an engine. The URL holds a password, so it stays out of logs."""
-    return create_engine(
+@contextmanager
+def connect(url: SecretStr) -> Iterator[Engine]:
+    """Open a pool of connections and close it afterwards.
+
+    The URL holds a password, so it stays out of logs.
+    """
+    engine = create_engine(
         url.get_secret_value(), pool_pre_ping=True, connect_args={"connect_timeout": 5}
     )
+    try:
+        yield engine
+    finally:
+        engine.dispose()
 
 
 def session_factory(engine: Engine) -> sessionmaker[Session]:

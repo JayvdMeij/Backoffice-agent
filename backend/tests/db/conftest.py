@@ -12,11 +12,12 @@ from draftline.core.db.connection import connect, migrate, session_factory
 @pytest.fixture(scope="session")
 def engine() -> Iterator[Engine]:
     """A real, temporary Postgres. Same image as docker-compose.yml. Needs Docker."""
-    with PostgresContainer("postgres:17-alpine", driver="psycopg") as postgres:
-        engine = connect(SecretStr(postgres.get_connection_url()))
+    with (
+        PostgresContainer("postgres:17-alpine", driver="psycopg") as postgres,
+        connect(SecretStr(postgres.get_connection_url())) as engine,
+    ):
         migrate(engine)
         yield engine
-        engine.dispose()
 
 
 @pytest.fixture

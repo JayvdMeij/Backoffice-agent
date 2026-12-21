@@ -1,0 +1,203 @@
+"""Command line. This is where a run reads the clock and the settings."""
+
+import subprocess
+from datetime import UTC, date, datetime
+from decimal import Decimal, InvalidOperation
+from enum import StrEnum
+from pathlib import Path
+from typing import Annotated
+
+import typer
+import yaml
+from pydantic import ValidationError
+from sqlalchemy.exc import OperationalError, ProgrammingError
+
+from draftline.core.config import Settings, get_settings
+from draftline.core.context import RunContext
+from draftline.core.db.connection import connect, migrate, session_factory
+from draftline.core.evals.cases import load_cases
+from draftline.core.evals.harness import run_eval
+from draftline.core.evals.report import EvalMeta, load_report, regressions, save_report, to_markdown
+from draftline.core.llm.budget import Budget
+from draftline.core.llm.client import LlmClient
+from draftline.core.llm.errors import LlmError
+from draftline.core.llm.live import AnthropicBackend
+from draftline.core.llm.replay import RecordingBackend, ReplayBackend
+from draftline.core.llm.request import Backend
+from draftline.core.runner import prepare_draft
+from draftline.core.trace import MemoryTrace
+from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
+
+app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
+
+
+class Mode(StrEnum):
+    """Mock replays recorded answers and is free. Live costs money."""
+
+    mock = "mock"
+    live = "live"
+
+
+def _fail(message: str) -> typer.Exit:
+    typer.echo(f"Error: {message}", err=True)
+    return typer.Exit(2)
+
+
+def _workflow(name: str) -> AnyWorkflow:
+    try:
+        return get_workflow(name)
+    except UnknownWorkflowError as error:
+        raise _fail(str(error)) from error
+
+
+def _dollars(value: str) -> Decimal:
+    try:
+        amount = Decimal(value)
+    except InvalidOperation:
+        raise typer.BadParameter("must be an amount in USD, for example 0.10") from None
+    if not amount.is_finite() or amount <= 0:
+        raise typer.BadParameter("must be more than 0")
+    return amount
+
+
+def _date(value: str) -> date:
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        raise typer.BadParameter("must look like 2026-12-21") from None
+
+
+def _backend(mode: Mode, settings: Settings, workflow: str, *, record: bool) -> Backend:
+    recordings = settings.evals_dir / workflow / "recordings"
+    if mode is Mode.mock:
+        return ReplayBackend(recordings)
+    live = AnthropicBackend()
+    return RecordingBackend(live, recordings) if record else live
+
+
+def _commit() -> str:
+    """Return the current commit, marked when there are changes on top of it."""
+    try:
+        result = subprocess.run(
+            ["git", "describe", "--always", "--dirty", "--exclude=*"],  # noqa: S607
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+    return result.stdout.strip()
+
+
+ModeOption = Annotated[Mode, typer.Option(help="mock is free; live calls the Claude API.")]
+BudgetOption = Annotated[
+    Decimal | None,
+    typer.Option("--budget-usd", parser=_dollars, metavar="USD", help="Most this may cost."),
+]
+
+
+@app.command("migrate")
+def migrate_command() -> None:
+    """Bring the database tables up to date."""
+    try:
+        with connect(get_settings().database_url) as engine:
+            migrate(engine)
+    except OperationalError as error:
+        raise _fail("cannot reach the database; start it with `docker compose up`") from error
+    typer.echo("Database is up to date")
+
+
+@app.command()
+def run(
+    workflow: str,
+    input_file: Annotated[
+        Path | None, typer.Option("--input", exists=True, dir_okay=False, help="YAML or JSON.")
+    ] = None,
+    as_of: Annotated[
+        date | None, typer.Option(parser=_date, metavar="DATE", help="Date to use as today.")
+    ] = None,
+    mode: ModeOption = Mode.mock,
+    budget_usd: BudgetOption = None,
+) -> None:
+    """Prepare drafts and put them in the approval queue."""
+    settings = get_settings()
+    selected = _workflow(workflow)
+    today = as_of or datetime.now(UTC).date()
+    budget = Budget(budget_usd or settings.run_budget_usd)
+    backend = _backend(mode, settings, workflow, record=False)
+    try:
+        if input_file:
+            data = yaml.safe_load(input_file.read_text(encoding="utf-8"))
+            items = [selected.input_model.model_validate(data)]
+        else:
+            llm = LlmClient(backend, settings.model, budget, MemoryTrace())
+            items = list(selected.fetch_inputs(RunContext(as_of=today, llm=llm)))
+        with connect(settings.database_url) as engine:
+            for item in items:
+                draft_id = prepare_draft(
+                    selected,
+                    item,
+                    sessions=session_factory(engine),
+                    backend=backend,
+                    model=settings.model,
+                    budget=budget,
+                    mode=mode.value,
+                    as_of=today,
+                )
+                typer.echo(f"Draft {draft_id} is waiting for approval")
+    except ValidationError as error:
+        raise _fail(f"the input does not fit this workflow:\n{error}") from error
+    except LlmError as error:
+        raise _fail(f"{type(error).__name__}: {error}") from error
+    except OperationalError as error:
+        raise _fail("cannot reach the database; start it with `docker compose up`") from error
+    except ProgrammingError as error:
+        raise _fail("the database is not ready; run `draftline migrate` first") from error
+    if not items:
+        typer.echo("Nothing to do: this workflow found no new input. Pass a file with --input.")
+
+
+@app.command("eval")
+def eval_command(
+    workflow: str,
+    mode: ModeOption = Mode.mock,
+    budget_usd: BudgetOption = None,
+    record: Annotated[bool, typer.Option(help="Save live answers for mock mode.")] = False,
+    baseline: Annotated[
+        Path | None,
+        typer.Option(exists=True, dir_okay=False, help="Fail when a score is lower than here."),
+    ] = None,
+) -> None:
+    """Measure a workflow on its eval cases."""
+    settings = get_settings()
+    selected = _workflow(workflow)
+    if mode is Mode.live and budget_usd is None:
+        raise _fail("a live eval costs money and needs --budget-usd")
+    if record and mode is Mode.mock:
+        raise _fail("--record only works with --mode live")
+    try:
+        cases = load_cases(settings.evals_dir / workflow / "cases")
+    except FileNotFoundError as error:
+        raise _fail(str(error)) from error
+    report = run_eval(
+        selected,
+        cases,
+        _backend(mode, settings, workflow, record=record),
+        Budget(budget_usd or Decimal(0)),
+        EvalMeta(
+            workflow=selected.name,
+            workflow_version=selected.version,
+            mode=mode.value,
+            model=settings.model,
+            commit=_commit(),
+            created_at=datetime.now(UTC),
+        ),
+    )
+    path = save_report(report, settings.evals_dir / "results" / workflow)
+    typer.echo(to_markdown(report))
+    typer.echo(f"Saved to {path}")
+    problems = regressions(load_report(baseline), report) if baseline else []
+    for problem in problems:
+        typer.echo(f"Worse than the baseline: {problem}", err=True)
+    if problems or report.errors:
+        raise typer.Exit(1)

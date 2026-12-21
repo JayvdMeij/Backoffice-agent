@@ -43,6 +43,11 @@ class AnthropicBackend:
             )
         except anthropic.AnthropicError as error:
             raise _translate(error) from error
+        except TypeError as error:
+            # The SDK reports missing credentials as a TypeError on the first call.
+            if "authentication" not in str(error):
+                raise
+            raise ApiCallError("no API key; set ANTHROPIC_API_KEY", may_be_billed=False) from None
         return math.ceil(count.input_tokens * _COUNT_MARGIN)
 
     def send(self, request: LlmRequest) -> LlmReply:
