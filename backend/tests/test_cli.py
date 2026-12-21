@@ -81,6 +81,7 @@ def test_a_missing_recording_fails_the_eval_with_an_explanation(evals: Path) -> 
         (["eval", "example", "--record"], "only works with --mode live"),
         (["eval", "nope"], "unknown workflow"),
         (["eval", "example", "--case", "nope"], "unknown case: nope"),
+        (["eval", "example", "--split", "holdout"], "no case is left"),
         (["run", "example", "--limit", "0"], "greater than or equal to 1"),
         (["eval", "example", "--budget-usd", "0"], "more than 0"),
         (["eval", "example", "--budget-usd", "NaN"], "more than 0"),

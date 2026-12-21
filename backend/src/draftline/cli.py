@@ -17,7 +17,7 @@ from sqlalchemy.exc import OperationalError, ProgrammingError
 from draftline.core.config import Settings, get_settings
 from draftline.core.context import RunContext
 from draftline.core.db.connection import connect, migrate, session_factory
-from draftline.core.evals.cases import load_cases
+from draftline.core.evals.cases import Split, load_cases
 from draftline.core.evals.harness import run_eval
 from draftline.core.evals.report import EvalMeta, load_report, regressions, save_report, to_markdown
 from draftline.core.llm.budget import Budget
@@ -176,6 +176,9 @@ def eval_command(
     only: Annotated[
         list[str] | None, typer.Option("--case", help="Only this case. Can be repeated.")
     ] = None,
+    split: Annotated[
+        Split | None, typer.Option(help="Only dev or holdout. Improve prompts on dev only.")
+    ] = None,
     record: Annotated[bool, typer.Option(help="Save live answers for mock mode.")] = False,
     baseline: Annotated[
         Path | None,
@@ -198,6 +201,10 @@ def eval_command(
         if unknown:
             raise _fail(f"unknown case: {', '.join(sorted(unknown))}")
         cases = [case for case in cases if case.id in only]
+    if split:
+        cases = [case for case in cases if case.split == split]
+    if not cases:
+        raise _fail("no case is left with these options")
     report = run_eval(
         selected,
         cases,
