@@ -2,7 +2,7 @@
 
 import hashlib
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from decimal import Decimal
 
 from anthropic import transform_schema
@@ -19,6 +19,7 @@ from draftline.core.llm.errors import (
 from draftline.core.llm.pricing import price_of
 from draftline.core.llm.prompts import AgentSpec
 from draftline.core.llm.request import Backend, LlmReply, LlmRequest
+from draftline.core.llm.tools import check_tools, tool_allowlist
 from draftline.core.llm.untrusted import UNTRUSTED_NOTICE, UntrustedData
 from draftline.core.redaction import redact
 from draftline.core.trace import StepRecord, Trace
@@ -27,16 +28,26 @@ from draftline.core.trace import StepRecord, Trace
 class LlmClient:
     """Calls a model for one run: within budget, traced and with checked output."""
 
-    def __init__(self, backend: Backend, model: str, budget: Budget, trace: Trace) -> None:
+    def __init__(
+        self,
+        backend: Backend,
+        model: str,
+        budget: Budget,
+        trace: Trace,
+        *,
+        allowlist: Mapping[str, frozenset[str]] | None = None,
+    ) -> None:
         self._backend = backend
         self._model = model
         self._budget = budget
         self._trace = trace
+        self._allowlist = tool_allowlist() if allowlist is None else allowlist
 
     def complete[OutputT: BaseModel](
         self, agent: AgentSpec[OutputT], data: Sequence[UntrustedData]
     ) -> OutputT:
         """Run an agent on untrusted data and return its checked output."""
+        check_tools(agent.name, agent.tools, self._allowlist)
         request = build_request(agent, data, self._model)
         started = time.perf_counter()
         reply: LlmReply | None = None

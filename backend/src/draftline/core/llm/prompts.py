@@ -36,10 +36,15 @@ def load_prompt(package: str, name: str) -> Prompt:
 
 @dataclass(frozen=True, slots=True)
 class AgentSpec[OutputT: BaseModel]:
-    """One model call with a fixed job. It has no tools."""
+    """One model call with a fixed job.
+
+    ``tools`` must be on the allowlist, see ``tools.py``. A request cannot send tools to a
+    model yet, because no agent needs one.
+    """
 
     name: str
     prompt: Prompt
     output_model: type[OutputT]
     max_tokens: int
     effort: Effort
+    tools: tuple[str, ...] = ()
