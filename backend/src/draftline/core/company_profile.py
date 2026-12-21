@@ -8,7 +8,9 @@ from pathlib import Path
 from typing import Annotated, Literal, Self
 
 import yaml
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, Field, model_validator
+
+from draftline.core.models import StrictModel
 
 # Accepted country codes: EU, EEA, Switzerland and the United Kingdom.
 EUROPEAN_COUNTRIES = frozenset(
@@ -65,41 +67,35 @@ IfNotStated = Literal["needs_human", "pass", "pass_with_note"]
 """What happens when the notice says nothing about a criterion."""
 
 
-class _Strict(BaseModel):
-    """A typo in the profile must fail, not silently disable a rule."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-
-class CountryRule(_Strict):
+class CountryRule(StrictModel):
     """The work must take place in one of these countries."""
 
     allowed: list[CountryCode] = Field(min_length=1)
     if_not_stated: IfNotStated
 
 
-class CoreWorkRule(_Strict):
+class CoreWorkRule(StrictModel):
     """The tender must be about pumps or pump maintenance."""
 
     cpv_prefixes: list[CpvPrefix] = Field(min_length=1)
     if_not_stated: IfNotStated
 
 
-class ExcludedWorkRule(_Strict):
+class ExcludedWorkRule(StrictModel):
     """Work the company does not do, even when it involves pumps."""
 
     items: list[Label]
     if_not_stated: IfNotStated
 
 
-class Credential(_Strict):
+class Credential(StrictModel):
     """A certificate or recognition the company holds, and lower levels it covers."""
 
     name: Text
-    covers: list[Text] = []
+    covers: list[Text] = Field(default_factory=list)
 
 
-class CredentialRule(_Strict):
+class CredentialRule(StrictModel):
     """Mandatory certificates and recognitions must be held."""
 
     held: list[Credential]
@@ -107,7 +103,7 @@ class CredentialRule(_Strict):
     if_not_stated: IfNotStated
 
 
-class PreparationRule(_Strict):
+class PreparationRule(StrictModel):
     """Calendar days between ``as_of`` and the first submission deadline.
 
     Exactly ``min_calendar_days`` is enough.
@@ -117,7 +113,7 @@ class PreparationRule(_Strict):
     if_not_stated: IfNotStated
 
 
-class ValueRule(_Strict):
+class ValueRule(StrictModel):
     """Bounds for the contract value in euros, both inclusive."""
 
     min: int = Field(ge=0)
@@ -132,7 +128,7 @@ class ValueRule(_Strict):
         return self
 
 
-class HardRules(_Strict):
+class HardRules(StrictModel):
     """Criteria that decide the outcome."""
 
     countries: CountryRule
@@ -143,7 +139,7 @@ class HardRules(_Strict):
     value_eur: ValueRule
 
 
-class SoftRules(_Strict):
+class SoftRules(StrictModel):
     """Points of attention. They never change the outcome."""
 
     preferred_sectors: list[Label]
@@ -151,7 +147,7 @@ class SoftRules(_Strict):
     languages: list[LanguageCode]
 
 
-class DecisionRules(_Strict):
+class DecisionRules(StrictModel):
     """All rules used to propose go, no_go or needs_human."""
 
     hard: HardRules
@@ -164,7 +160,7 @@ class DecisionRules(_Strict):
         return self
 
 
-class CompanyProfile(_Strict):
+class CompanyProfile(StrictModel):
     """The fictional company the platform works for."""
 
     name: Text

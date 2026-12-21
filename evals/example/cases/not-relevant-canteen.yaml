@@ -1,0 +1,14 @@
+id: not-relevant-canteen
+category: not_relevant
+origin: synthetic
+as_of: 2026-12-21
+input:
+  reference: note-002
+  text: >-
+    The canteen is closed on Friday afternoon because of the Christmas lunch.
+expected:
+  fields:
+    urgency: low
+    missing: []
+  must_be_null: [site, pump_id]
+why: Nothing needs maintenance, so nothing is missing either.

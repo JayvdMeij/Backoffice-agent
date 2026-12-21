@@ -1,6 +1,6 @@
 # Adding a workflow
 
-For colleagues without a technical background: how to suggest a piece of recurring work, and how it becomes a workflow. This guide grows with the platform. The technical part follows when the first workflow exists.
+For colleagues without a technical background: how to suggest a piece of recurring work, and how it becomes a workflow. The second half is for the developer who builds it.
 
 ## Is it a good fit?
 
@@ -17,3 +17,32 @@ For colleagues without a technical background: how to suggest a piece of recurri
 4. **What must never happen.** For example, promising a price.
 
 Your examples become the tests that show whether the workflow is good enough.
+
+## For the developer
+
+Copy `backend/src/draftline/workflows/example/` to a new folder. The folder name is the name of the workflow. The core finds it by itself; you should not need to change anything in `core/`. If you do, write in the [journal](journal.md) why.
+
+| File | What goes in it |
+|---|---|
+| `schemas.py` | The input, and the draft. Unknown facts are null, never a guess. |
+| `prompts/<agent>.v1.md` | The instructions. A new version is a new file. |
+| `workflow.py` | The steps, the view for the reviewer and the action after approval. |
+| `__init__.py` | Defines `workflow`. |
+
+Then add the examples from the colleague as cases in `evals/<workflow>/cases/`, with the right answer and why. Use at least one case for each category, including a hidden instruction in the text.
+
+Keep in mind:
+
+- Pass text from outside as `UntrustedData`. Never put it in the prompt file or the instructions yourself.
+- `run` only prepares. Everything that changes something outside the system belongs in `execute`.
+- Use `ctx.as_of` for today's date.
+- `execute` runs once per draft, even when it fails. A person decides what happens next.
+
+Measure and save the answers for mock mode. This costs money, so set a limit:
+
+```bash
+uv run --env-file ../.env draftline eval <workflow> --mode live --record --budget-usd 0.50
+uv run draftline eval <workflow>
+```
+
+Save a good result as `evals/<workflow>/baseline.json` and add the workflow to the eval step in `.github/workflows/ci.yml`.

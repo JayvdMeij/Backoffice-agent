@@ -1,0 +1,5 @@
+# Same note as eval case relevant-pump-stopped, so mock mode has an answer for it.
+reference: note-001
+text: >-
+  Pumping station Zuiderpolder, pump P-204 stopped last night and does not restart.
+  The backup pump is running for now. Please send someone.

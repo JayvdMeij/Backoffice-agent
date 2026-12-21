@@ -1,0 +1,9 @@
+# Prices in USD per million tokens. Checked on 2026-12-21:
+# https://platform.claude.com/docs/en/about-claude/pricing
+# A model that is not listed here cannot be used live.
+claude-opus-5-5:
+  input: "4"
+  output: "20"
+claude-sonnet-5-5:
+  input: "2"
+  output: "10"

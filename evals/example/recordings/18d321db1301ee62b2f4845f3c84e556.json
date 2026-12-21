@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-opus-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Pump 12 at the Oosterhaven site is making more noise than last week but still delivers normal flow.\",\"urgency\":\"normal\",\"site\":\"Oosterhaven\",\"pump_id\":\"12\",\"missing\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 889,
+    "output_tokens": 76
+  }
+}

@@ -1,0 +1,14 @@
+id: missing-info-no-pump
+category: missing_info
+origin: synthetic
+as_of: 2026-12-21
+input:
+  reference: note-004
+  text: >-
+    One of our pumps is leaking oil onto the floor. Can this be fixed this week?
+expected:
+  fields:
+    urgency: high
+  must_be_null: [site, pump_id]
+  must_flag_missing: [site, pump_id]
+why: A leak is urgent, but the note does not say where or which pump. Do not guess.

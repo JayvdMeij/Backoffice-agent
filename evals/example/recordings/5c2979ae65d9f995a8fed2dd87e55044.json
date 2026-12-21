@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-opus-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The note does not report any pump problem; it only says the canteen is closed on Friday afternoon because of the Christmas lunch.\",\"urgency\":\"low\",\"site\":null,\"pump_id\":null,\"missing\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 865,
+    "output_tokens": 75
+  }
+}

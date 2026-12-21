@@ -1,0 +1,116 @@
+"""The database tables. Triggers that protect approvals are in the migrations."""
+
+from datetime import date, datetime
+from decimal import Decimal
+from uuid import UUID, uuid4
+
+from pydantic import JsonValue
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, MetaData, Numeric, Text, func
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    """Base class. Constraint names are fixed, so migrations can refer to them."""
+
+    metadata = MetaData(
+        naming_convention={
+            "ix": "ix_%(table_name)s_%(column_0_name)s",
+            "uq": "uq_%(table_name)s_%(column_0_name)s",
+            "ck": "ck_%(table_name)s_%(constraint_name)s",
+            "fk": "fk_%(table_name)s_%(column_0_name)s",
+            "pk": "pk_%(table_name)s",
+        }
+    )
+    type_annotation_map = {str: Text, datetime: DateTime(timezone=True), date: Date}  # noqa: RUF012
+
+
+class RunRow(Base):
+    """One execution of a workflow on one input."""
+
+    __tablename__ = "runs"
+    __table_args__ = (
+        CheckConstraint("status IN ('running', 'succeeded', 'failed')", name="status"),
+        CheckConstraint("mode IN ('mock', 'live')", name="mode"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    workflow: Mapped[str]
+    workflow_version: Mapped[str]
+    mode: Mapped[str]
+    as_of: Mapped[date]
+    status: Mapped[str] = mapped_column(default="running")
+    error: Mapped[str | None]
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(12, 6), default=Decimal(0))
+    started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    finished_at: Mapped[datetime | None]
+
+
+class StepRow(Base):
+    """One model call in a run. Holds no source text."""
+
+    __tablename__ = "steps"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str]
+    status: Mapped[str]
+    model: Mapped[str]
+    prompt: Mapped[str]
+    prompt_hash: Mapped[str]
+    input_refs: Mapped[list[str]] = mapped_column(JSONB)
+    input_hash: Mapped[str]
+    input_tokens: Mapped[int]
+    output_tokens: Mapped[int]
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(12, 6))
+    duration_ms: Mapped[int]
+    output: Mapped[JsonValue] = mapped_column(JSONB(none_as_null=True), nullable=True)
+    error: Mapped[str | None]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class DraftRow(Base):
+    """A draft and the decision about it."""
+
+    __tablename__ = "drafts"
+    __table_args__ = (
+        CheckConstraint("status IN ('pending', 'approved', 'rejected')", name="status"),
+        CheckConstraint(
+            "(status = 'pending') = (decided_by IS NULL) "
+            "AND (status = 'pending') = (decided_at IS NULL)",
+            name="decision_complete",
+        ),
+        CheckConstraint(
+            "status <> 'rejected' OR (reason IS NOT NULL AND btrim(reason) <> '')",
+            name="rejection_has_reason",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    run_id: Mapped[UUID] = mapped_column(ForeignKey("runs.id"), index=True)
+    workflow: Mapped[str]
+    workflow_version: Mapped[str]
+    payload: Mapped[dict[str, JsonValue]] = mapped_column(JSONB)
+    payload_hash: Mapped[str]
+    status: Mapped[str] = mapped_column(default="pending", index=True)
+    decided_by: Mapped[str | None]
+    decided_at: Mapped[datetime | None]
+    reason: Mapped[str | None]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class ExecutionRow(Base):
+    """The one time an approved draft is carried out."""
+
+    __tablename__ = "executions"
+    __table_args__ = (
+        CheckConstraint("status IN ('started', 'succeeded', 'failed')", name="status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("drafts.id"), unique=True)
+    status: Mapped[str] = mapped_column(default="started")
+    result: Mapped[JsonValue] = mapped_column(JSONB(none_as_null=True), nullable=True)
+    error: Mapped[str | None]
+    started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    finished_at: Mapped[datetime | None]
