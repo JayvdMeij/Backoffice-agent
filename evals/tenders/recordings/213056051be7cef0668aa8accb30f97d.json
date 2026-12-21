@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The Samenwerkingsorganisatie De Wolden Hoogeveen wants a framework agreement for the supply of pumps, control installations and mechanical and civil parts for mechanical sewerage systems, including pumping stations, in the municipalities of De Wolden and Hoogeveen. The estimated value is €1,095,000 spread over 4 years.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"our_pumps\",\"reason\":\"Supply of wastewater pumps, pump and pipework parts, electrical control cabinets and measuring/control components for sewage pumping stations; civil components are only supplied as parts.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"levering omvat onder meer afvalwaterpompen, pomp- en leidingwerkonderdelen, elektrische besturingskasten\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"It is a supply contract; the civil components are supplied parts, not civil works as main contractor.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"De opdracht betreft een leveringsopdracht\"}]},\"papers\":[]}],\"requirements\":[{\"description\":\"Supplies must comply with the requirements and specifications in the Programma van Eisen.\",\"kind\":\"technical\",\"lot_ids\":[\"lot-0\"],\"source\":{\"segment_id\":\"lot-0.description.1\",\"quote\":\"conform de eisen en specificaties zoals opgenomen in het Programma van Eisen\"}}],\"stated_values\":[{\"lot_id\":null,\"amount\":1095000,\"currency\":\"EUR\",\"source\":{\"segment_id\":\"notice.description.1\",\"quote\":\"De raming van de opdracht bedraagt €1.095.000,00 verdeeld over 4 jaar.\"}}],\"contradictions\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5148,
+    "output_tokens": 618
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The Landesamt für Brand- und Katastrophenschutz Rheinland-Pfalz wants two new roll-off hose containers (AB-Schlauch) for long-distance firefighting water delivery, including high-performance pumps, hoses, fittings and full firefighting equipment. One unit must be delivered and invoiced in 2026 (by 11.12.2026), the other later.\",\"lots\":[{\"lot_id\":\"lot-1\",\"core_work\":{\"answer\":\"partly_our_pumps\",\"reason\":\"The lot is a complete firefighting hose container system; high-performance pumps are only one component of a larger supply of hoses, fittings and firefighting equipment, and they are firefighting water pumps.\",\"sources\":[{\"segment_id\":\"lot-1.description.1\",\"quote\":\"einschließlich Hochleistungspumpen, F-Druckschläuchen, Armaturen und vollständiger feuerwehrtechnischer Beladung als betriebsfertige Gesamtsysteme\"}]},\"excluded_work\":{\"answer\":\"entirely\",\"reason\":\"The lot is the supply of firefighting equipment for long-distance extinguishing water delivery, including firefighting pumps, which are on the never-does list.\",\"sources\":[{\"segment_id\":\"lot-1.description.1\",\"quote\":\"Lieferung von zwei Abrollbehältern Schlauch zur leistungsstarken Löschwasserförderung über lange Wegstrecken\"}]},\"papers\":[]}],\"requirements\":[{\"description\":\"One AB-Schlauch must be delivered in 2026 and invoiced by 11.12.2026.\",\"kind\":\"other\",\"lot_ids\":[\"lot-1\"],\"source\":{\"segment_id\":\"lot-1.conditions.1\",\"quote\":\"Ein AB-Schlauch muss im Jahr 2026 geliefert und bis spätestens 11.12.2026 in Rechnung gestellt werden.\"}},{\"description\":\"A used or demonstration unit may be offered as a variant at 80% of the new unit price; it must be fully operational and be taken back in 2027 in exchange for a new unit.\",\"kind\":\"technical\",\"lot_ids\":[\"lot-1\"],\"source\":{\"segment_id\":\"lot-1.conditions.1\",\"quote\":\"Das Gebraucht- oder Vorführgerät muss voll einsatzfähig sein.\"}}],\"stated_values\":[],\"contradictions\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5645,
+    "output_tokens": 799
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Werkorganisatie BUCH seeks preventive and corrective maintenance of sewage pumping stations, mini pumping stations and other pump installations. The place of performance and contract duration are not stated in the notice (\\\"Zie documentatie\\\").\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"our_pumps\",\"reason\":\"Preventive and corrective maintenance of sewage pumping stations and pump installations matches the company's maintenance services for sewage pumps; CPV 50511000 is repair and maintenance of pumps.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"Preventief en correctief onderhoud rioolgemalen, minigemalen en overige pompinstallaties.\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"No work on the never-does list is mentioned.\",\"sources\":[]},\"papers\":[]}],\"requirements\":[],\"stated_values\":[],\"contradictions\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4840,
+    "output_tokens": 329
+  }
+}
