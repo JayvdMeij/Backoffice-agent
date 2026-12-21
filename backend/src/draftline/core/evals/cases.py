@@ -10,6 +10,7 @@ from pydantic import Field, JsonValue, model_validator
 from draftline.core.models import StrictModel
 
 Category = Literal["relevant", "not_relevant", "borderline", "missing_info", "injection"]
+Origin = Literal["real", "synthetic_variant", "synthetic"]
 Split = Literal["dev", "holdout"]
 """Improve prompts on dev cases only. Holdout cases show whether that works elsewhere too."""
 
@@ -32,13 +33,43 @@ class Expected(StrictModel):
         return self
 
 
+class CorrectionField(StrictModel):
+    """A question to the reviewer about what the draft should have been."""
+
+    name: str
+    label: str
+    options: dict[str, str]
+    """From the value in the draft to the text for the reviewer."""
+    multiple: bool = False
+
+
+class RightAnswer(StrictModel):
+    """The answers of the reviewer, as an expectation."""
+
+    category: Category
+    expected: Expected
+
+
+class CaseInput(StrictModel):
+    """The input of a run in a form that can be saved in the repository."""
+
+    input: dict[str, JsonValue]
+    group: str
+    """Text that is in every case about the same input, such as a notice number."""
+    origin: Origin
+    files: dict[str, bytes] = Field(default_factory=dict)
+    """Files the input needs, by path inside the fixtures folder."""
+    possible_names: list[str] = Field(default_factory=list)
+    """Text that a person must check for personal data before it is published."""
+
+
 class EvalCase(StrictModel):
     """One case. ``why`` explains the right answer to the next reader."""
 
     id: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]*$")]
     category: Category
     split: Split = "dev"
-    origin: Literal["real", "synthetic_variant", "synthetic"]
+    origin: Origin
     as_of: date
     input: dict[str, JsonValue]
     expected: Expected

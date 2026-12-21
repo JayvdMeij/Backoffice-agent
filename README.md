@@ -6,7 +6,11 @@ Draftline prepares recurring work in sales, operations and support: assessing pu
 
 It runs for a fictional company, Merwold Pumps & Services B.V.
 
-> **Work in progress.** The platform core and a first version of the tender workflow work. The dashboard, leads and incoming email come later. See the [design](docs/design.md) for where this is going.
+> **Work in progress.** The platform core, the tender workflow and the dashboard work. Leads and incoming email come later. See the [design](docs/design.md) for where this is going.
+
+![A tender in the dashboard: findings on the left, the source text with marked quotes on the right](docs/images/review.png)
+
+Every claim points to its source. A reviewer approves, or rejects with a reason. A rejection can become an eval case, which fails until the mistake is fixed.
 
 ## Tenders: measured, improved, attacked
 
@@ -36,11 +40,12 @@ You need Docker and [uv](https://docs.astral.sh/uv/). No API key: mock mode repl
 ```bash
 docker compose up --detach --wait
 cd backend
+uv run draftline user add <your name> --role reviewer
 uv run draftline run example --input ../fixtures/example_note.yaml
 uv run draftline run tenders --input ../fixtures/example_tender.yaml --as-of 2026-12-21
 uv run draftline eval tenders
 ```
 
-The first command starts the database, API and dashboard. The next two prepare drafts that wait for approval: a work order from a maintenance note, and a proposal for a real Belgian tender. The last one measures the tender workflow on its 62 cases.
+The first command starts everything, and the second asks for a password. The next two prepare drafts: a work order from a maintenance note, and a proposal for a real Belgian tender. Sign in on [localhost:3000](http://localhost:3000) to review them. The last command measures the tender workflow on its 62 cases.
 
 Tender data comes from TED and is reduced and redacted. It may be reused under the policy of the European Commission.

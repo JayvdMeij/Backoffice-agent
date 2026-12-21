@@ -48,7 +48,7 @@ def test_a_case_is_usable(case: EvalCase) -> None:
     assert item.fixture, "evals must never use the network"
     notice = parse_notice((ROOT / "fixtures" / "ted" / item.fixture).read_bytes())
 
-    assert case.as_of == notice.published
+    assert case.as_of >= notice.published
     checked = {*case.expected.fields, *case.expected.must_be_null, *case.expected.must_contain}
     assert checked <= set(TenderDraft.model_fields)
     assert "decision" in case.expected.fields

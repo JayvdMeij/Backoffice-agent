@@ -6,6 +6,7 @@ from typing import get_args
 
 import pytest
 
+from draftline.core.drafts import SourceRef
 from draftline.workflows.tenders import rules
 from draftline.workflows.tenders.notice import Lot, Notice, Value
 from draftline.workflows.tenders.schemas import (
@@ -19,7 +20,6 @@ from draftline.workflows.tenders.schemas import (
     Finding,
     LotAssessment,
     LotResult,
-    SourceRef,
     StatedValue,
     Status,
 )

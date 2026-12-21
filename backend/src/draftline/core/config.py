@@ -24,7 +24,8 @@ class Settings(BaseSettings):
     )
     model: str = "claude-sonnet-5-5"
     rate_limit_per_minute: Annotated[int, Field(gt=0)] = 60
-    """Requests to the API per client address."""
+    """Requests to the API per address, for everyone who is not signed in."""
+    rate_limit_per_user: Annotated[int, Field(gt=0)] = 120
     run_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
     evals_dir: Path = Path("../evals")
     """Relative to the folder the command runs in, normally ``backend/``."""

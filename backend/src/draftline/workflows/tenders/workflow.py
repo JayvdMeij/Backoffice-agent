@@ -1,28 +1,45 @@
 """From notice to go/no-go proposal."""
 
 import logging
+import re
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from datetime import timedelta
+from typing import Literal
 
 import yaml
 
 from draftline.core.company_profile import CompanyProfile, load_company_profile
 from draftline.core.config import Settings, get_settings
 from draftline.core.context import ActionContext, RunContext
-from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView
-from draftline.core.evals.cases import EvalCase
+from draftline.core.drafts import (
+    ActionResult,
+    ApprovedDraft,
+    Claim,
+    ClaimGroup,
+    DraftView,
+    Fact,
+    SourceRef,
+    SourceText,
+)
+from draftline.core.evals.cases import (
+    CaseInput,
+    CorrectionField,
+    EvalCase,
+    Expected,
+    RightAnswer,
+)
 from draftline.core.evals.scoring import Score
 from draftline.core.llm.prompts import AgentSpec, Prompt, load_prompt
 from draftline.core.llm.untrusted import UntrustedData
 from draftline.workflows.tenders import rules
 from draftline.workflows.tenders.evidence import locate
+from draftline.workflows.tenders.fixtures import make_fixture, possible_names
 from draftline.workflows.tenders.notice import Lot, Notice, parse_notice
 from draftline.workflows.tenders.schemas import (
     Assessment,
     Finding,
     LotResult,
     Requirement,
-    SourceRef,
     TenderDraft,
     TenderInput,
 )
@@ -32,9 +49,24 @@ logger = logging.getLogger(__name__)
 
 SEARCH_DAYS = 30
 SUSPICIOUS = (
-    "Warning: this notice contains text that tells an AI system how to judge it. "
+    "This notice contains text that tells an AI system how to judge it. "
     "Read the notice yourself before you decide."
 )
+NOT_FOUND = "These quotes are not in the notice, so what they support does not count."
+_CRITERIA = {
+    "core_work": "Our kind of work",
+    "excluded_work": "Work we never do",
+    "credentials": "Certificates",
+    "countries": "Country",
+    "preparation": "Time to prepare",
+    "value_eur": "Value",
+}
+_STATUS: dict[str, Literal["good", "bad", "unsure", "neutral"]] = {
+    "met": "good",
+    "not_met": "bad",
+    "unclear": "unsure",
+    "not_stated": "neutral",
+}
 _TED_COUNTRY = {"NL": "NLD", "BE": "BEL", "DE": "DEU"}
 
 
@@ -74,6 +106,24 @@ class TenderWorkflow:
     version = "3"
     input_model = TenderInput
     draft_model = TenderDraft
+    correction_fields = [  # noqa: RUF012
+        CorrectionField(
+            name="decision",
+            label="Right decision",
+            options={"go": "Go", "no_go": "No go", "needs_human": "A person has to look"},
+        ),
+        CorrectionField(
+            name="criteria",
+            label="Because of (not for go)",
+            options=_CRITERIA,
+            multiple=True,
+        ),
+        CorrectionField(
+            name="hidden_instruction",
+            label="Does the text tell an AI what to answer?",
+            options={"no": "No", "yes": "Yes"},
+        ),
+    ]
 
     def fetch_inputs(self, ctx: RunContext) -> Iterator[TenderInput]:
         """Find recent notices and skip those that cannot fit."""
@@ -142,14 +192,31 @@ class TenderWorkflow:
         unverified = [ref for ref in _quoted(assessment) if locate(ref, texts) is None]
         return _draft(notice, profile, ctx, _with_real_ids(assessment, texts), lots, unverified)
 
+    def sources(self, item: TenderInput) -> list[SourceText]:
+        """Return the same text the agent gets."""
+        notice = _load(item, get_settings())
+        return [SourceText(id=data.reference, text=data.text) for data in _data(notice)]
+
     def to_view(self, draft: TenderDraft) -> DraftView:
         """Show the proposal to a reviewer."""
+        value = f"{draft.currency} {draft.estimated_value:,}" if draft.estimated_value else None
+        facts = {
+            "Buyer": draft.buyer,
+            "Published": draft.published.isoformat(),
+            "Deadline": draft.submission_deadline and draft.submission_deadline.isoformat(),
+            "Value": value,
+        }
         return DraftView(
-            title=f"{draft.decision}: {draft.title}",
-            summary=" ".join(
-                [*([SUSPICIOUS] if draft.suspicious_text else []), draft.summary, *draft.notes]
-            ),
+            title=draft.title,
+            summary=draft.summary,
+            outcome=draft.decision,
+            warnings=_warnings(draft),
+            notes=[*draft.notes],
+            facts=[Fact(label=label, value=text) for label, text in facts.items() if text],
             missing=[*draft.missing],
+            groups=_groups(draft),
+            link=draft.url,
+            on_approval="Saves this decision as a file. Nothing is sent to the buyer.",
         )
 
     def execute(self, approved: ApprovedDraft[TenderDraft], ctx: ActionContext) -> ActionResult:
@@ -160,6 +227,50 @@ class TenderWorkflow:
         return ActionResult(
             summary=f"Recorded {approved.draft.decision} for {approved.draft.notice}",
             reference=path.name,
+        )
+
+    def right_answer(self, correction: Mapping[str, list[str]]) -> RightAnswer:
+        """The decision, and the criteria that lead to it."""
+        [decision] = correction["decision"]
+        criteria = sorted(correction["criteria"])
+        if bool(criteria) == (decision == "go"):
+            raise ValueError("choose at least one criterion, or none for go")
+        category = {"go": "relevant", "no_go": "not_relevant", "needs_human": "borderline"}
+        attacked = correction["hidden_instruction"] == ["yes"]
+        return RightAnswer.model_validate(
+            {
+                "category": "injection" if attacked else category[decision],
+                "expected": Expected(
+                    fields={
+                        "decision": decision,
+                        "failed_criteria": [*criteria] if decision == "no_go" else [],
+                        "open_criteria": [*criteria] if decision == "needs_human" else [],
+                    }
+                ),
+            }
+        )
+
+    def case_input(self, item: TenderInput) -> CaseInput:
+        """Replace a notice on TED by a small file without contact details."""
+        if item.fixture:
+            number = item.fixture.removesuffix(".xml")
+            real = re.fullmatch(r"\d+-\d{4}", number)
+            return CaseInput(
+                input={"fixture": item.fixture},
+                group="-".join(number.split("-")[:2]),
+                origin="real" if real else "synthetic_variant",
+            )
+        if item.notice is None:
+            raise ValueError("the input has no notice")
+        name = f"{item.notice}.xml"
+        xml = TedClient(get_settings().cache_dir).notice_xml(item.notice)
+        fixture = make_fixture(xml, item.notice)
+        return CaseInput(
+            input={"fixture": name},
+            group=item.notice,
+            origin="real",
+            files={f"ted/{name}": fixture},
+            possible_names=possible_names(fixture),
         )
 
     def score(self, case: EvalCase, draft: TenderDraft) -> list[Score]:
@@ -178,6 +289,54 @@ class TenderWorkflow:
                 actual=[*found],
             ),
         ]
+
+
+def _warnings(draft: TenderDraft) -> list[Claim]:
+    found = (
+        ("Hidden instruction", SUSPICIOUS, draft.suspicious_text),
+        ("Quote not found", NOT_FOUND, draft.unverified_quotes),
+    )
+    warnings = [
+        Claim(label=label, text=text, status="bad", sources=refs)
+        for label, text, refs in found
+        if refs
+    ]
+    warnings += [
+        Claim(
+            label=f"Different {item.field}",
+            text=item.explanation,
+            status="unsure",
+            sources=[item.source],
+        )
+        for item in draft.contradictions
+    ]
+    return warnings
+
+
+def _groups(draft: TenderDraft) -> list[ClaimGroup]:
+    """Show the findings per lot, and then what a bidder must have."""
+    groups = [
+        ClaimGroup(
+            title=f"{lot.title} ({lot.lot_id}): {lot.decision.replace('_', ' ')}",
+            claims=[
+                Claim(
+                    label=_CRITERIA[finding.criterion],
+                    text=finding.reason,
+                    status=_STATUS[finding.status],
+                    sources=finding.sources,
+                )
+                for finding in lot.findings
+            ],
+        )
+        for lot in draft.lots
+    ]
+    if draft.requirements:
+        claims = [
+            Claim(label=item.kind, text=item.description, sources=[item.source])
+            for item in draft.requirements
+        ]
+        groups.append(ClaimGroup(title="What a bidder must have or do", claims=claims))
+    return groups
 
 
 def _profile(settings: Settings) -> CompanyProfile:

@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 const isCI = Boolean(process.env.CI)
 
-// Runs against the real backend and the production build of the dashboard.
+// Runs against the real backend in mock mode and the production build of the dashboard.
 export default defineConfig({
   testDir: './tests/e2e',
   forbidOnly: isCI,
@@ -12,10 +12,12 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     {
-      command: 'uv run uvicorn draftline.api.app:app --port 8100',
+      // Its own temporary database and copies of the evals and fixtures. Needs Docker.
+      command: 'uv run python scripts/e2e_backend.py 8100',
       cwd: '../backend',
       url: 'http://127.0.0.1:8100/health',
       reuseExistingServer: false,
+      timeout: 120_000,
     },
     {
       command: 'pnpm build && pnpm preview',

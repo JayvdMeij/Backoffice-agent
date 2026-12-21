@@ -37,6 +37,13 @@ services:
         condition: service_completed_successfully
     ports:
       - "127.0.0.1:8000:8000"
+    # The folders of the repository, so a rejection can become an eval case in it. Settings
+    # point to ../evals and so on, seen from /app.
+    volumes:
+      - ./evals:/evals
+      - ./fixtures:/fixtures
+      - ./.cache:/.cache
+      - outbox:/outbox
     healthcheck:
       test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
       interval: 5s
@@ -60,3 +67,4 @@ services:
 
 volumes:
   database:
+  outbox:

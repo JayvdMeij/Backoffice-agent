@@ -1,6 +1,6 @@
 # Design
 
-How Draftline works. The platform core, an example workflow and the first version of the tender workflow are built. Leads, inbound email, the dashboard and the MCP server are still plans.
+How Draftline works. The platform core, an example workflow, the tender workflow and the dashboard are built. Leads, inbound email and the MCP server are still plans.
 
 ## Architecture
 
@@ -42,13 +42,20 @@ class Workflow(Protocol[InputT, DraftT]):
 
     def fetch_inputs(self, ctx: RunContext) -> Iterable[InputT]: ...
     def run(self, item: InputT, ctx: RunContext) -> DraftT: ...
+    def sources(self, item: InputT) -> list[SourceText]: ...
     def to_view(self, draft: DraftT) -> DraftView: ...
     def execute(self, approved: ApprovedDraft[DraftT], ctx: ActionContext) -> ActionResult: ...
     def score(self, case: EvalCase, draft: DraftT) -> list[Score]: ...
+
+    # For making an eval case from a rejection
+    correction_fields: list[CorrectionField]
+    def right_answer(self, correction: Mapping[str, list[str]]) -> RightAnswer: ...
+    def case_input(self, item: InputT) -> CaseInput: ...
 ```
 
 - `run` gets no way to act on the outside world. `execute` does, and only accepts an `ApprovedDraft`. See [ADR 0007](adr/0007-enforcing-approval.md).
-- `to_view` returns a generic view, so the dashboard and the eval harness need no code per workflow.
+- `to_view` returns a generic view: warnings, facts and claims with their quotes. The dashboard and the eval harness need no code per workflow.
+- The input, the source text and the view are saved with the draft, and the database refuses changes to them. So we can always see what someone approved, also after the code has changed.
 - Workflows are found by their folder. The core never names one.
 - `workflows/tool_allowlist.yaml` lists every agent with its tools. An agent that is not listed, or has a tool that is not allowed, is refused. No agent has a tool at the moment.
 - The code is synchronous. The Postgres driver does not support the default async event loop on Windows, and plain functions are easier to test. Evals run in threads.
@@ -57,7 +64,7 @@ class Workflow(Protocol[InputT, DraftT]):
 
 Every run and step is stored with tokens, cost, duration, model and prompt version. Traces hold no source text, only a reference and a hash, plus the output with email addresses, phone numbers and IBANs removed. Logs go through the same filter. Names in running text cannot be recognised reliably, so we do not store that text in the first place. The output itself can still contain a name that the model copied, which is why access to traces must be limited too.
 
-Drafts are different: a reviewer needs the quotes, so a draft can contain a name.
+Drafts are different: a reviewer needs the source text and the quotes, so a draft can contain a name.
 
 ### Today is an input
 
@@ -94,6 +101,34 @@ Checked against the live API on 2026-12-21:
 - The place code `anyw-cou` means anywhere in the given country, so it adds nothing to the country.
 - A correction is a new notice with a new number.
 - Notices contain personal data, also in free text. Removing the contact fields is not enough. Fixtures get redaction on free text and a manual check before they are committed.
+
+## Dashboard
+
+The browser only talks to Nuxt. Nuxt passes requests on to the backend, which checks the session and the role ([ADR 0012](adr/0012-login.md)).
+
+| Page | What it is for |
+|---|---|
+| Drafts | what waits for a decision, per workflow |
+| Draft | the proposal next to the source text. A claim marks its quotes in the source. Approve, or reject with a reason |
+| Evals | live measurements, per category, with a trend |
+| Runs | status, cost and duration, with every model call |
+
+Choices:
+
+- **What the agent says looks different from what the source says.** The source is shown as a document, with quotes marked like with a highlighter. A quote that is not in the source is called out.
+- **Approving acts right away.** Jay chose this. The page says what will happen first. A failed action is shown and never repeated.
+- **Text from outside is always shown as text**, never as HTML.
+- **Filters are in the address**, so a list can be shared.
+- **The trend leaves out trials.** A run counts when it has at least as many cases as every run before it, and at least half of the cases of the largest run.
+
+### From rejection to eval case
+
+1. The reviewer rejects a draft and says what it should have been. The workflow decides what to ask.
+2. The system writes a case, a small copy of the input without contact details, and the recorded answer that was rejected.
+3. It runs the case in mock mode right away. **It should fail**: that shows it catches the mistake.
+4. A person reads the files and commits them. The dashboard does nothing with git.
+
+The case goes in `dev`, because someone has seen the mistake. If the input is already in `holdout`, the case joins it. The CI gate stays green, because it only compares cases that are in the baseline. When the answer was not recorded, or redaction changed the text, the page says that one live run is needed before committing.
 
 ## Decision rules
 

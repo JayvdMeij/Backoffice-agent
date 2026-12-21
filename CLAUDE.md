@@ -28,8 +28,9 @@ All code, comments, commits, docs and UI text are in English.
 - Backend: `uv run ruff check`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest` (needs Docker; `-m "not db"` runs without)
 - Database: `uv run draftline migrate`. A change to `core/db/tables.py` needs a migration in `core/db/migrations/versions/`.
 - Run a workflow: `uv run draftline run <workflow> --input <file>` puts a draft in the approval queue
+- Users: `uv run draftline user add <name> --role reviewer|viewer`
 - Evals: `uv run draftline eval <workflow> --mode mock` (free, deterministic) and `--mode live --budget-usd <n>`. Add `--record` after changing a prompt, input or output model, and `--baseline <file>` to compare
-- Dashboard: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`
+- Dashboard: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e` (needs Docker; starts its own database and backend)
 - Everything locally: `docker compose up`
 
 ## Code standards

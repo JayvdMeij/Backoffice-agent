@@ -18,6 +18,13 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - The tender workflow reads a contract value that is only in the text, lists demanded certificates and checks every quote.
 - The reviewer gets a warning when a tender contains instructions for an AI system.
 - `draftline eval --split dev` runs only the cases that prompts may be improved on.
+- Dashboard: sign in, review drafts next to their source, approve or reject, and look at evals and runs.
+- A rejected draft can become an eval case that fails until the mistake is fixed.
+- `draftline user add`, `password` and `disable` manage who can sign in, as reviewer or viewer.
+
+### Changed
+
+- The input, the source text and the view are saved with every draft. Drafts from before this change can only be rejected or shown without details.
 
 ### Security
 
@@ -25,5 +32,6 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - Outbound connections, also to the model, only go to chosen hosts with a public address.
 - Agents and tools must be on an allowlist.
 - IBANs are redacted, and logs go through the same filter as traces.
-- The API accepts 60 requests per minute per client.
+- The API accepts 120 requests per minute per user, and 60 per address without a sign-in.
+- Everything except the health check needs a sign-in. Only an active reviewer can decide, which the database checks too.
 - `docs/security.md` explains the threats, the protection and what is still open.

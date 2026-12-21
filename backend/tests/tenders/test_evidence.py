@@ -2,8 +2,8 @@ from decimal import Decimal
 
 import pytest
 
+from draftline.core.drafts import SourceRef
 from draftline.workflows.tenders.evidence import locate, locate_all, mentions_amount
-from draftline.workflows.tenders.schemas import SourceRef
 
 TEXTS = {"notice.description.1": "Onderhoud van\n pompen", "lot-1.title": "Gemalen"}
 

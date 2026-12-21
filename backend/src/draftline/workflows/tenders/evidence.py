@@ -4,7 +4,7 @@ import re
 from collections.abc import Iterable, Mapping
 from decimal import Decimal
 
-from draftline.workflows.tenders.schemas import SourceRef
+from draftline.core.drafts import SourceRef
 
 _NUMBER = re.compile(r"\d+(?:[.,' \u00a0]\d+)*")
 _FACTORS = (

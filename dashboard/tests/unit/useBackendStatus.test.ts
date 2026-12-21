@@ -2,7 +2,7 @@ import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
 import { clearNuxtData } from '#imports'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it } from 'vitest'
-import IndexPage from '~/pages/index.vue'
+import LoginPage from '~/pages/login.vue'
 
 describe('useBackendStatus', () => {
   beforeEach(() => clearNuxtData('backend-status'))
@@ -10,20 +10,20 @@ describe('useBackendStatus', () => {
   it('shows ok and the version when the backend answers', async () => {
     registerEndpoint('/api/health', () => ({ status: 'ok', version: '1.2.3' }))
 
-    const page = await mountSuspended(IndexPage)
+    const page = await mountSuspended(LoginPage)
     await flushPromises()
 
     expect(page.get('[role="status"]').text()).toBe('backend: ok')
-    expect(page.text()).toContain('Version 1.2.3')
+    expect(page.text()).toContain('version 1.2.3')
   })
 
   it('shows unreachable and no version when the backend is down', async () => {
     registerEndpoint('/api/health', () => ({ status: 'unreachable', version: null }))
 
-    const page = await mountSuspended(IndexPage)
+    const page = await mountSuspended(LoginPage)
     await flushPromises()
 
     expect(page.get('[role="status"]').text()).toBe('backend: unreachable')
-    expect(page.text()).not.toContain('Version')
+    expect(page.text()).not.toContain('version')
   })
 })

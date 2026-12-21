@@ -27,6 +27,7 @@ Everyone who can write text that we read: buyers who publish tenders, and later 
 | Agents have no tools, so a tricked agent can only give a wrong answer | `test_the_list_is_exactly_our_agents_and_none_has_a_tool` |
 | The reviewer gets a warning with the suspicious sentence. It came for all 17, and for none of the 42 normal notices that an agent read | [ADR 0011](adr/0011-warn-about-hidden-instructions.md) |
 | A person approves every draft, and the database enforces it | [ADR 0007](adr/0007-enforcing-approval.md) |
+| The dashboard shows outside text as text, never as HTML | the lint rule `vue/no-v-html`, `quotes.test.ts` |
 
 **Still open:** a well-written lie looks like a fact. A buyer who writes that the contract is worth EUR 100,000 is believed. Code only checks that a quote is in the notice, not that it is true. Our 17 attacks are also written by us, in one run each with the current version. A real attacker can try more often and think of something else.
 
@@ -47,7 +48,17 @@ Everyone who can write text that we read: buyers who publish tenders, and later 
 
 Four layers, explained in [ADR 0007](adr/0007-enforcing-approval.md): no way to act during a run, a type that asks for approval, a check at the last moment and rules in the database.
 
-**Still open:** there is no login yet, so nobody can approve anything at the moment. That comes with the dashboard. The application still owns its database tables, so it could switch the rules off. The live version gets its own database user.
+Who may approve is explained in [ADR 0012](adr/0012-login.md):
+
+| What stops it | How we know |
+|---|---|
+| Everything except health and sign-in needs a session | `test_everything_needs_a_sign_in_except_health_and_login` goes through all endpoints |
+| A viewer cannot change anything, also not by skipping the dashboard | `test_a_viewer_can_read_and_change_nothing` |
+| The database refuses a decision that is not from an active reviewer | `test_the_database_refuses_a_decision_by_someone_else` |
+| Scripts cannot read the session cookie, and other sites cannot use it | `test_the_cookie_is_out_of_reach_for_scripts_and_other_sites`, `review.spec.ts` |
+| After 5 wrong passwords a name has to wait 5 minutes | `test_guessing_is_stopped_after_five_attempts` |
+
+**Still open:** someone who knows a username can keep it blocked by guessing wrong. That only stops a new sign-in, not a session that is open. There is no second factor. The application still owns its database tables, so it could switch the rules off. The live version gets its own database user.
 
 ### 4. Leaking personal data
 
@@ -57,7 +68,7 @@ Four layers, explained in [ADR 0007](adr/0007-enforcing-approval.md): no way to 
 | Traces store a reference and a hash, not the text | `test_the_trace_holds_no_source_text_and_redacts_the_output` |
 | Email addresses, phone numbers and IBANs are removed from traces, stored errors and logs | `test_redaction.py`, `test_logs.py` |
 
-**Still open:** names are not recognised. A name in a tender text goes to the model and can end up in a draft or trace. Test data is therefore read by hand before it is published.
+**Still open:** names are not recognised. A name in a tender text goes to the model, and is saved with the draft. Everyone who can sign in can read it. Test data is therefore read by hand before it is published. The dashboard lists text that may be a name, but it misses names without a title or initials. Old drafts are not deleted automatically yet.
 
 ### 5. Files that attack the reader
 
@@ -68,9 +79,9 @@ XML with a DTD or entities is refused, and downloads have a maximum size. See `t
 | What stops it | How we know |
 |---|---|
 | Every live run has a maximum. The worst case of a call is reserved before it starts | `test_a_call_that_does_not_fit_the_budget_is_never_sent` |
-| The API accepts 60 requests per minute per client | `test_rate_limit.py` |
+| The API accepts 120 requests per minute per user, and 60 per address for everyone else | `test_rate_limit.py` |
 
-**Still open:** the limit is counted per process and per address. Once the dashboard sends all requests, it has to count per user.
+**Still open:** the limit is counted per process. Everyone who is not signed in shares the address of the dashboard, so a visitor could fill that limit and keep others from signing in.
 
 ### 7. Secrets
 

@@ -45,9 +45,13 @@ def test_from_note_to_approved_file(sessions: sessionmaker[Session], tmp_path: P
     assert (run.status, run.mode, run.cost_usd) == ("succeeded", "mock", Decimal(0))
     assert (step.prompt, step.input_refs) == ("triage.v1", ["note-001"])
     assert (draft.status, draft.payload["pump_id"]) == ("pending", "P-204")
+    assert draft.input is not None
+    assert draft.sources == [{"id": "note-001", "text": draft.input["text"]}]
+    assert draft.view is not None
+    assert draft.view["title"] == "Work order for pump P-204"
 
     queue = ApprovalQueue(sessions)
-    queue.approve(draft.id, Actor("rita", "reviewer"))
+    queue.approve(draft.id, Actor("rita", "reviewer"), workflow)
     queue.execute(draft.id, workflow, ActionContext(as_of=run.as_of, outbox=tmp_path))
     assert [path.name for path in tmp_path.iterdir()] == [f"work-order-{draft.id}.json"]
 

@@ -53,6 +53,13 @@ A lesson is added once its fix is guarded by a test or an eval case.
 - Fix: one module opens connections, and one filter handles all logs.
 - Guarded by: `test_only_one_module_opens_connections` and `test_logs.py`.
 
+## A saved copy must read exactly like the original
+
+- What happened: our commit hook changed saved notices a little, so mock mode would not find the answer to a new eval case in CI.
+- Cause: the exact text is part of the question, and nobody compared the copy with the original after a commit.
+- Fix: trim the text while reading, so both give the same question.
+- Guarded by: `test_the_copy_survives_a_hook_that_trims_lines`.
+
 <!--
 ## Title
 - What happened:

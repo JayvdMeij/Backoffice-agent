@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from testcontainers.community.postgres import PostgresContainer
 
 from draftline.core.db.connection import connect, migrate, session_factory
+from draftline.core.db.tables import UserRow
 
 
 @pytest.fixture(scope="session")
@@ -22,6 +23,11 @@ def engine() -> Iterator[Engine]:
 
 @pytest.fixture
 def sessions(engine: Engine) -> Iterator[sessionmaker[Session]]:
-    yield session_factory(engine)
+    """A clean database with a reviewer and a viewer who cannot sign in."""
+    made = session_factory(engine)
+    with made.begin() as session:
+        session.add(UserRow(username="rita", password_hash="none", role="reviewer"))
+        session.add(UserRow(username="vic", password_hash="none", role="viewer"))
+    yield made
     with engine.begin() as connection:  # TRUNCATE skips the row triggers that forbid DELETE.
-        connection.execute(text("TRUNCATE runs, steps, drafts, executions CASCADE"))
+        connection.execute(text("TRUNCATE runs, users CASCADE"))

@@ -197,3 +197,34 @@ None of the 42 normal notices that the agent read gave a false warning. `liege-a
 **The 52 old cases went from 49 to 51, and that is not an improvement we can claim.** `niersverband-authorised-workshop` and `aquafin-recognition` pass now, but nothing changed in the questions about them. For Niersverband the agent put the same demand in another list this time. It can go wrong again in the next run. What we can say is that the new prompt did not make the old cases worse.
 
 The live run on a real tender that was still open from phase 3 also worked: notice 372166-2026, $0.02, `go`, no false warning. Phase 4 cost $1.86 of the $2 limit in total.
+
+## 2026-12-21: A draft did not hold enough to judge it
+
+- **Found:** while planning the dashboard. A draft only had loose quotes. The source text and the input of the run were not saved, so a reviewer could not check anything and a rejection could not become an eval case.
+- **Fix:** the input, the source text and the view are saved with the draft and cannot be changed. Drafts from before this change stay without them, and can only be rejected.
+- **Our mistake:** the approval queue was designed in phase 1 without writing down what a reviewer needs to see.
+
+## 2026-12-21: Our own commit hook would have broken new eval cases
+
+- **Found:** the code that makes a fixture was moved, so we made all 41 saved notices again to compare. 18 differed. In 17 of them the only cause was the hook that removes spaces at the end of lines.
+- **Why it matters:** the text of a notice is part of the question to the model, and mock mode finds an answer by that question. A case made from a rejection would have worked on our own computer and failed in CI after the commit.
+- **Fix:** the parser removes those spaces itself, so the original and the saved copy read the same. Guarded by `test_the_copy_survives_a_hook_that_trims_lines`. The mock eval still passes 61 of 62, so no existing question changed.
+- **The other file** differed because of a name that we removed by hand in phase 2. Our list of possible names does not find it, because it only knows titles and initials. So the list helps, but a person still has to read the file.
+
+## 2026-12-21: Two of our own tests did not expect cases from real use
+
+- A test demanded that `as_of` of a case is the day the notice was published. A case from a rejection has the date of the run, so it may be later now.
+- The test that goes through all API endpoints stopped, because this version of FastAPI no longer lists the routes of a router separately. It refused what it did not recognise. Skipping it quietly would have left most endpoints untested. It now reads the paths from the API description.
+
+## 2026-12-21: The planned trend rule put a trial in the chart
+
+The plan said that a run counts when it has at least as many cases as the runs before it. The very first live run had 3 cases and all passed, so the chart would have started at 100% and then shown a fall. A run now also needs at least half of the cases of the largest run.
+
+## 2026-12-21: The feedback loop works with a real answer
+
+One real tender ran live for $0.02. In a copy of the repository we rejected that draft on purpose and made a case. It failed on the decision, as it should, and still did after trimming the files like the commit hook. The CI check stayed green with 61 of 63. The rejection was only a test, so the case was not kept.
+
+## 2026-12-21: Cleaning up failed on Linux only
+
+- **What happened:** CI failed on `test_without_write_access_it_shows_the_case`, which passed on Windows. When the evals folder cannot be written, the code removes what it wrote so far. On Linux, removing a file under a path that is not a folder raises "not a directory" instead of "not found", so the clean-up crashed.
+- **Fix:** both errors are expected now. The test already covered it: CI runs on Linux, our own computer on Windows.

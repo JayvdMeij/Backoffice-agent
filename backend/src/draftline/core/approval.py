@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -39,8 +39,10 @@ class ApprovalQueue:
     def __init__(self, sessions: sessionmaker[Session]) -> None:
         self._sessions = sessions
 
-    def submit(self, run_id: UUID, workflow: AnyWorkflow, draft: BaseModel) -> UUID:
-        """Add a draft that waits for a decision."""
+    def submit(
+        self, run_id: UUID, workflow: AnyWorkflow, item: BaseModel, draft: BaseModel
+    ) -> UUID:
+        """Add a draft that waits for a decision, with everything needed to judge it."""
         payload = draft_payload(draft)
         row = DraftRow(
             run_id=run_id,
@@ -48,14 +50,17 @@ class ApprovalQueue:
             workflow_version=workflow.version,
             payload=payload,
             payload_hash=payload_hash(payload),
+            input=item.model_dump(mode="json", exclude_none=True),
+            view=workflow.to_view(draft).model_dump(mode="json"),
+            sources=[source.model_dump(mode="json") for source in workflow.sources(item)],
         )
         with self._sessions.begin() as session:
             session.add(row)
         return row.id
 
-    def approve(self, draft_id: UUID, actor: Actor) -> None:
-        """Approve a pending draft."""
-        self._decide(draft_id, actor, "approved", None)
+    def approve(self, draft_id: UUID, actor: Actor, workflow: AnyWorkflow) -> None:
+        """Approve a pending draft. Refuses one that this version could not carry out."""
+        self._decide(draft_id, actor, "approved", None, workflow)
 
     def reject(self, draft_id: UUID, actor: Actor, reason: str) -> None:
         """Reject a pending draft. The reason can become an eval case later."""
@@ -63,7 +68,14 @@ class ApprovalQueue:
             raise ApprovalError("a rejection needs a reason")
         self._decide(draft_id, actor, "rejected", reason.strip())
 
-    def _decide(self, draft_id: UUID, actor: Actor, status: str, reason: str | None) -> None:
+    def _decide(
+        self,
+        draft_id: UUID,
+        actor: Actor,
+        status: str,
+        reason: str | None,
+        workflow: AnyWorkflow | None = None,
+    ) -> None:
         if actor.role != "reviewer":
             raise ApprovalError("only a reviewer can decide")
         if not actor.user_id.strip():
@@ -72,6 +84,10 @@ class ApprovalQueue:
             row = _locked_draft(session, draft_id)
             if row.status != "pending":
                 raise ApprovalError(f"draft {draft_id} is already {row.status}")
+            if workflow and not _fits(row, workflow):
+                raise ApprovalError(
+                    "this draft was made by an older version; reject it and run it again"
+                )
             session.execute(
                 update(DraftRow)
                 .where(DraftRow.id == draft_id)
@@ -127,6 +143,17 @@ class ApprovalQueue:
                     finished_at=func.now(),
                 )
             )
+
+
+def _fits(row: DraftRow, workflow: AnyWorkflow) -> bool:
+    """Tell whether a reviewer could see this draft, and this version can carry it out."""
+    if row.view is None:
+        return False
+    try:
+        workflow.draft_model.model_validate(row.payload)
+    except ValidationError:
+        return False
+    return True
 
 
 def _locked_draft(session: Session, draft_id: UUID) -> DraftRow:

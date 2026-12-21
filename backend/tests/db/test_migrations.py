@@ -38,6 +38,6 @@ def test_migrating_twice_changes_nothing(engine: Engine) -> None:
 def test_tests_and_compose_use_the_same_postgres() -> None:
     root = Path(__file__).parents[3]
     compose = (root / "docker-compose.yml").read_text(encoding="utf-8")
-    conftest = (Path(__file__).parent / "conftest.py").read_text(encoding="utf-8")
+    conftest = (Path(__file__).parents[1] / "conftest.py").read_text(encoding="utf-8")
 
     assert re.findall(r"postgres:[\w.-]+", compose) == re.findall(r'"(postgres:[\w.-]+)"', conftest)

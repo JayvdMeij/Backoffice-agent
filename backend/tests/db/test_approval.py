@@ -1,7 +1,7 @@
 """Attack every layer that keeps an unapproved draft from being carried out."""
 
 import threading
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -16,8 +16,8 @@ from sqlalchemy.orm import Session, sessionmaker
 from draftline.core.approval import Actor, ApprovalError, ApprovalQueue
 from draftline.core.context import ActionContext, RunContext
 from draftline.core.db.tables import ExecutionRow, RunRow
-from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView
-from draftline.core.evals.cases import EvalCase
+from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, SourceText
+from draftline.core.evals.cases import CaseInput, CorrectionField, EvalCase, RightAnswer
 from draftline.core.evals.scoring import Score
 
 pytestmark = pytest.mark.db
@@ -49,6 +49,9 @@ class Mailer:
     def run(self, item: Letter, ctx: RunContext) -> Letter:
         return item
 
+    def sources(self, item: Letter) -> list[SourceText]:
+        return [SourceText(id="body", text=item.body)]
+
     def to_view(self, draft: Letter) -> DraftView:
         return DraftView(title="Letter", summary=draft.body)
 
@@ -57,6 +60,14 @@ class Mailer:
         if self._error:
             raise self._error
         return ActionResult(summary="sent")
+
+    correction_fields: list[CorrectionField] = []  # noqa: RUF012
+
+    def right_answer(self, correction: Mapping[str, list[str]]) -> RightAnswer:
+        raise NotImplementedError
+
+    def case_input(self, item: Letter) -> CaseInput:
+        raise NotImplementedError
 
     def score(self, case: EvalCase, draft: Letter) -> list[Score]:
         return []
@@ -72,7 +83,7 @@ def draft_id(sessions: sessionmaker[Session], queue: ApprovalQueue) -> UUID:
     with sessions.begin() as session:
         run = RunRow(workflow="mailer", workflow_version="1", mode="mock", as_of=CONTEXT.as_of)
         session.add(run)
-    return queue.submit(run.id, Mailer(), Letter(body="Hallo é"))
+    return queue.submit(run.id, Mailer(), Letter(body="Hallo é"), Letter(body="Hallo é"))
 
 
 def sql(sessions: sessionmaker[Session], statement: str, **values: object) -> None:
@@ -82,7 +93,7 @@ def sql(sessions: sessionmaker[Session], statement: str, **values: object) -> No
 
 def test_an_approved_draft_is_carried_out_once(queue: ApprovalQueue, draft_id: UUID) -> None:
     mailer = Mailer()
-    queue.approve(draft_id, REVIEWER)
+    queue.approve(draft_id, REVIEWER, Mailer())
 
     assert queue.execute(draft_id, mailer, CONTEXT).summary == "sent"
 
@@ -111,7 +122,7 @@ def test_a_rejected_draft_is_not_carried_out_or_approved_later(
     with pytest.raises(ApprovalError, match="is rejected"):
         queue.execute(draft_id, mailer, CONTEXT)
     with pytest.raises(ApprovalError, match="already rejected"):
-        queue.approve(draft_id, REVIEWER)
+        queue.approve(draft_id, REVIEWER, Mailer())
 
     assert mailer.sent == []
 
@@ -120,11 +131,11 @@ def test_only_a_reviewer_can_decide(queue: ApprovalQueue, draft_id: UUID) -> Non
     viewer = Actor("vic", "viewer")
 
     with pytest.raises(ApprovalError, match="only a reviewer"):
-        queue.approve(draft_id, viewer)
+        queue.approve(draft_id, viewer, Mailer())
     with pytest.raises(ApprovalError, match="only a reviewer"):
         queue.reject(draft_id, viewer, "no")
     with pytest.raises(ApprovalError, match="needs a user"):
-        queue.approve(draft_id, Actor(" ", "reviewer"))
+        queue.approve(draft_id, Actor(" ", "reviewer"), Mailer())
 
 
 def test_a_rejection_needs_a_reason(
@@ -135,7 +146,7 @@ def test_a_rejection_needs_a_reason(
     with pytest.raises(IntegrityError, match="rejection_has_reason"):
         sql(
             sessions,
-            "UPDATE drafts SET status='rejected', decided_by='x', decided_at=now(), reason=' '",
+            "UPDATE drafts SET status='rejected', decided_by='rita', decided_at=now(), reason=' '",
         )
 
 
@@ -144,7 +155,7 @@ def test_a_draft_of_another_workflow_or_an_unknown_draft_is_refused(
 ) -> None:
     other = Mailer()
     other.name = "other"
-    queue.approve(draft_id, REVIEWER)
+    queue.approve(draft_id, REVIEWER, Mailer())
 
     with pytest.raises(ApprovalError, match="belongs to workflow"):
         queue.execute(draft_id, other, CONTEXT)
@@ -156,7 +167,7 @@ def test_a_failed_action_is_recorded_and_not_repeated(
     queue: ApprovalQueue, sessions: sessionmaker[Session], draft_id: UUID
 ) -> None:
     mailer = Mailer(error=RuntimeError("no route to anna@example.com"))
-    queue.approve(draft_id, REVIEWER)
+    queue.approve(draft_id, REVIEWER, Mailer())
 
     with pytest.raises(RuntimeError):
         queue.execute(draft_id, mailer, CONTEXT)
@@ -171,7 +182,7 @@ def test_a_failed_action_is_recorded_and_not_repeated(
 def test_two_people_at_once_carry_it_out_once(queue: ApprovalQueue, draft_id: UUID) -> None:
     mailer = Mailer()
     barrier = threading.Barrier(6)
-    queue.approve(draft_id, REVIEWER)
+    queue.approve(draft_id, REVIEWER, Mailer())
 
     def attempt(_: int) -> bool:
         barrier.wait(timeout=10)
@@ -210,7 +221,11 @@ def test_the_database_refuses_an_execution_without_approval(
         ('UPDATE drafts SET payload = \'{"body": "evil"}\'', "cannot change"),
         ("UPDATE drafts SET payload_hash = 'x'", "cannot change"),
         ("UPDATE drafts SET workflow = 'other'", "cannot change"),
-        ("UPDATE drafts SET status = 'approved'", "decision_complete"),
+        ("UPDATE drafts SET sources = '[]'", "cannot change"),
+        ("UPDATE drafts SET view = '{}'", "cannot change"),
+        ("UPDATE drafts SET input = NULL", "cannot change"),
+        ("UPDATE drafts SET status = 'approved'", "only an active reviewer"),
+        ("UPDATE drafts SET status = 'approved', decided_by = 'rita'", "decision_complete"),
     ],
 )
 def test_the_database_protects_a_pending_draft(
@@ -232,7 +247,7 @@ def test_the_database_protects_a_pending_draft(
 def test_the_database_keeps_a_decision_final(
     queue: ApprovalQueue, sessions: sessionmaker[Session], draft_id: UUID, statement: str
 ) -> None:
-    queue.approve(draft_id, REVIEWER)
+    queue.approve(draft_id, REVIEWER, Mailer())
 
     with pytest.raises(DBAPIError, match="is final"):
         sql(sessions, statement)
@@ -255,7 +270,7 @@ def test_the_database_refuses_a_draft_that_starts_approved(
 def test_the_database_keeps_an_execution(
     queue: ApprovalQueue, sessions: sessionmaker[Session], draft_id: UUID
 ) -> None:
-    queue.approve(draft_id, REVIEWER)
+    queue.approve(draft_id, REVIEWER, Mailer())
     queue.execute(draft_id, Mailer(), CONTEXT)
 
     with pytest.raises(DBAPIError, match="cannot be deleted"):
@@ -268,7 +283,7 @@ def test_a_payload_changed_with_triggers_off_fails_the_hash_check(
     queue: ApprovalQueue, sessions: sessionmaker[Session], draft_id: UUID
 ) -> None:
     mailer = Mailer()
-    queue.approve(draft_id, REVIEWER)
+    queue.approve(draft_id, REVIEWER, Mailer())
     with sessions.begin() as session:
         session.execute(text("SET LOCAL session_replication_role = replica"))
         session.execute(text('UPDATE drafts SET payload = \'{"body": "evil", "price": 1.0}\''))
@@ -277,3 +292,24 @@ def test_a_payload_changed_with_triggers_off_fails_the_hash_check(
         queue.execute(draft_id, mailer, CONTEXT)
 
     assert mailer.sent == []
+
+
+@pytest.mark.parametrize("who", ["vic", "nobody"])
+def test_the_database_refuses_a_decision_by_someone_else(
+    sessions: sessionmaker[Session], draft_id: UUID, who: str
+) -> None:
+    with pytest.raises(DBAPIError, match="only an active reviewer"):
+        sql(
+            sessions,
+            "UPDATE drafts SET status = 'approved', decided_by = :who, decided_at = now()",
+            who=who,
+        )
+
+
+def test_the_database_refuses_a_decision_by_a_disabled_reviewer(
+    queue: ApprovalQueue, sessions: sessionmaker[Session], draft_id: UUID
+) -> None:
+    sql(sessions, "UPDATE users SET active = false")
+
+    with pytest.raises(DBAPIError, match="only an active reviewer"):
+        queue.approve(draft_id, REVIEWER, Mailer())

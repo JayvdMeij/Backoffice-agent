@@ -25,7 +25,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check
       - run: uv run ruff format --check
-      - run: uv run mypy --strict src tests
+      - run: uv run mypy --strict src tests scripts
       # Includes the database tests. They start their own Postgres and never skip.
       - run: uv run pytest
       - name: Evals in mock mode are not worse than the baseline
@@ -75,6 +75,7 @@ jobs:
         working-directory: backend
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      # Starts its own Postgres, backend and dashboard.
       - run: pnpm test:e2e
 
   compose:
@@ -88,6 +89,6 @@ jobs:
       - name: The dashboard reaches the backend
         run: |
           curl --fail --silent http://127.0.0.1:8000/health
-          curl --fail --silent http://127.0.0.1:3000/ | grep 'backend: ok'
+          curl --fail --silent http://127.0.0.1:3000/login | grep 'backend: ok'
       - if: failure()
         run: docker compose logs

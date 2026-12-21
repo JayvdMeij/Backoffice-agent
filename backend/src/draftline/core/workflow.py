@@ -2,7 +2,7 @@
 
 import importlib
 import pkgutil
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from types import ModuleType
 from typing import Any, Protocol
 
@@ -10,8 +10,8 @@ from pydantic import BaseModel
 
 import draftline.workflows
 from draftline.core.context import ActionContext, RunContext
-from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView
-from draftline.core.evals.cases import EvalCase
+from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, SourceText
+from draftline.core.evals.cases import CaseInput, CorrectionField, EvalCase, RightAnswer
 from draftline.core.evals.scoring import Score
 
 
@@ -37,11 +37,24 @@ class Workflow[InputT: BaseModel, DraftT: BaseModel](Protocol):
     def run(self, item: InputT, ctx: RunContext) -> DraftT:
         """Prepare a draft. Must not change anything outside the system."""
 
+    def sources(self, item: InputT) -> list[SourceText]:
+        """Return the text the draft is based on. Quotes point to these ids."""
+
     def to_view(self, draft: DraftT) -> DraftView:
         """Describe the draft for a reviewer."""
 
     def execute(self, approved: ApprovedDraft[DraftT], ctx: ActionContext) -> ActionResult:
         """Carry out an approved draft. Called at most once per draft."""
+
+    @property
+    def correction_fields(self) -> list[CorrectionField]:
+        """What to ask a reviewer who makes an eval case from a rejection."""
+
+    def right_answer(self, correction: Mapping[str, list[str]]) -> RightAnswer:
+        """Turn the answers into an expectation. Raise a ValueError when they do not fit."""
+
+    def case_input(self, item: InputT) -> CaseInput:
+        """Make the input fit for the repository: no live source and no contact details."""
 
     def score(self, case: EvalCase, draft: DraftT) -> list[Score]:
         """Return checks on top of the standard ones. An empty list is fine."""

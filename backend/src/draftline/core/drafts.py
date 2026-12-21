@@ -3,6 +3,7 @@
 import hashlib
 import json
 from dataclasses import dataclass
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, Field, JsonValue
@@ -10,13 +11,63 @@ from pydantic import BaseModel, Field, JsonValue
 from draftline.core.models import StrictModel
 
 
+class SourceText(StrictModel):
+    """A piece of the input that a claim can point to. Saved with the draft."""
+
+    id: str
+    text: str
+
+
+# Models see this docstring as part of the output schema, so changing it changes every
+# request and makes the recordings of mock mode useless.
+class SourceRef(StrictModel):
+    """Where a claim comes from. The quote is literal, in the language of the notice."""
+
+    segment_id: str
+    quote: str
+
+
+class Fact(StrictModel):
+    """A value to show, such as a deadline."""
+
+    label: str
+    value: str
+
+
+class Claim(StrictModel):
+    """Something the draft says, with the text it is based on."""
+
+    label: str
+    text: str
+    status: Literal["good", "bad", "unsure", "neutral"] = "neutral"
+    sources: list[SourceRef] = Field(default_factory=list)
+
+
+class ClaimGroup(StrictModel):
+    """Claims that belong together, such as the findings for one lot."""
+
+    title: str
+    claims: list[Claim]
+
+
 class DraftView(StrictModel):
     """A draft in a form every reviewer screen and eval can show, whatever the workflow."""
 
     title: str
     summary: str
+    outcome: str | None = None
+    """The proposal in a word or two."""
+    warnings: list[Claim] = Field(default_factory=list)
+    """What the reviewer has to see first."""
+    notes: list[str] = Field(default_factory=list)
+    facts: list[Fact] = Field(default_factory=list)
     missing: list[str] = Field(default_factory=list)
     """Information the agent reports as missing instead of guessing."""
+    groups: list[ClaimGroup] = Field(default_factory=list)
+    link: str | None = None
+    """Where to read the original. Built by our code, never taken from the input."""
+    on_approval: str = ""
+    """What happens when someone approves this draft."""
 
 
 class ActionResult(StrictModel):
