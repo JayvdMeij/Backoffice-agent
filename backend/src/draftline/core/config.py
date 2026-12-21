@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     evals_dir: Path = Path("../evals")
     """Relative to the folder the command runs in, normally ``backend/``."""
     outbox_dir: Path = Path("../outbox")
+    fixtures_dir: Path = Path("../fixtures")
+    cache_dir: Path = Path("../.cache")
 
 
 @lru_cache

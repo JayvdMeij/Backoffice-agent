@@ -85,6 +85,7 @@ class ExcludedWorkRule(StrictModel):
     """Work the company does not do, even when it involves pumps."""
 
     items: list[Label]
+    cpv_prefixes: list[CpvPrefix]
     if_not_stated: IfNotStated
 
 
