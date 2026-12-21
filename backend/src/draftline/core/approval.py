@@ -146,6 +146,9 @@ class ApprovalQueue:
 
 
 def _fits(row: DraftRow, workflow: AnyWorkflow) -> bool:
+    """Tell whether a reviewer could see this draft, and this version can carry it out."""
+    if row.view is None:
+        return False
     try:
         workflow.draft_model.model_validate(row.payload)
     except ValidationError:

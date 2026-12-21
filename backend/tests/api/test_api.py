@@ -164,16 +164,18 @@ def test_a_rejection_is_recorded(sign_in: SignIn, prepare: Prepare) -> None:
     assert (draft["status"], draft["reason"], draft["decided_by"]) == ("rejected", "wrong", "rita")
 
 
+@pytest.mark.parametrize("change", ["payload = '{}'", "view = NULL, sources = NULL"])
 def test_a_draft_from_an_older_version_can_only_be_rejected(
-    sign_in: SignIn, prepare: Prepare, sessions: sessionmaker[Session]
+    sign_in: SignIn, prepare: Prepare, sessions: sessionmaker[Session], change: str
 ) -> None:
     draft = f"/drafts/{prepare()}"
     with sessions.begin() as session:
         session.execute(text("SET LOCAL session_replication_role = replica"))
-        session.execute(text("UPDATE drafts SET payload = '{}', view = NULL, sources = NULL"))
+        session.execute(text(f"UPDATE drafts SET {change}"))  # noqa: S608
     client = sign_in("rita")
 
-    assert client.get(draft).json()["view"]["title"] == "Draft from an older version"
+    if "view" in change:
+        assert client.get(draft).json()["view"]["title"] == "Draft from an older version"
     assert "older version" in client.post(f"{draft}/approve").json()["detail"]
     assert client.post(f"{draft}/reject", json={"reason": "old"}).status_code == 200
 
