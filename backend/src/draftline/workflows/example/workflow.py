@@ -34,11 +34,15 @@ class ExampleWorkflow:
     input_model = MaintenanceNote
     draft_model = WorkOrder
     correction_fields = [  # noqa: RUF012
-        CorrectionField(name="urgency", label="Right urgency", options=["low", "normal", "high"]),
+        CorrectionField(
+            name="urgency",
+            label="Right urgency",
+            options={"low": "Low", "normal": "Normal", "high": "High"},
+        ),
         CorrectionField(
             name="missing",
             label="What the note does not say",
-            options=["site", "pump_id"],
+            options={"site": "The site", "pump_id": "The pump"},
             multiple=True,
         ),
     ]
@@ -58,8 +62,9 @@ class ExampleWorkflow:
     def to_view(self, draft: WorkOrder) -> DraftView:
         """Show the work order to a reviewer."""
         facts = {"Site": draft.site, "Pump": draft.pump_id}
+        pump = f"pump {draft.pump_id}" if draft.pump_id else "an unknown pump"
         return DraftView(
-            title=f"Work order for {draft.pump_id or 'an unknown pump'}",
+            title=f"Work order for {pump}",
             summary=draft.summary,
             outcome=f"{draft.urgency} urgency",
             facts=[Fact(label=label, value=text) for label, text in facts.items() if text],

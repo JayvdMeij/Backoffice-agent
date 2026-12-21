@@ -38,7 +38,8 @@ class CorrectionField(StrictModel):
 
     name: str
     label: str
-    options: list[str]
+    options: dict[str, str]
+    """From the value in the draft to the text for the reviewer."""
     multiple: bool = False
 
 

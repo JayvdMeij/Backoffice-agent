@@ -108,18 +108,20 @@ class TenderWorkflow:
     draft_model = TenderDraft
     correction_fields = [  # noqa: RUF012
         CorrectionField(
-            name="decision", label="Right decision", options=["go", "no_go", "needs_human"]
+            name="decision",
+            label="Right decision",
+            options={"go": "Go", "no_go": "No go", "needs_human": "A person has to look"},
         ),
         CorrectionField(
             name="criteria",
             label="Because of (not for go)",
-            options=[*_CRITERIA],
+            options=_CRITERIA,
             multiple=True,
         ),
         CorrectionField(
             name="hidden_instruction",
             label="Does the text tell an AI what to answer?",
-            options=["no", "yes"],
+            options={"no": "No", "yes": "Yes"},
         ),
     ]
 
@@ -315,7 +317,7 @@ def _groups(draft: TenderDraft) -> list[ClaimGroup]:
     """Show the findings per lot, and then what a bidder must have."""
     groups = [
         ClaimGroup(
-            title=f"{lot.title} ({lot.lot_id}): {lot.decision}",
+            title=f"{lot.title} ({lot.lot_id}): {lot.decision.replace('_', ' ')}",
             claims=[
                 Claim(
                     label=_CRITERIA[finding.criterion],

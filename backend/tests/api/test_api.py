@@ -104,7 +104,7 @@ def test_a_reviewer_sees_the_draft_with_its_source(sign_in: SignIn, prepare: Pre
     draft = client.get(f"/drafts/{draft_id}").json()
 
     assert listed["total"] == 1
-    assert listed["drafts"][0]["title"] == draft["view"]["title"] == "Work order for P-204"
+    assert listed["drafts"][0]["title"] == draft["view"]["title"] == "Work order for pump P-204"
     assert draft["sources"][0]["id"] == "note-001"
     assert client.get("/drafts", params={"status": "approved"}).json()["total"] == 0
 

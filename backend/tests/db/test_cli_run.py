@@ -48,7 +48,7 @@ def test_from_note_to_approved_file(sessions: sessionmaker[Session], tmp_path: P
     assert draft.input is not None
     assert draft.sources == [{"id": "note-001", "text": draft.input["text"]}]
     assert draft.view is not None
-    assert draft.view["title"] == "Work order for P-204"
+    assert draft.view["title"] == "Work order for pump P-204"
 
     queue = ApprovalQueue(sessions)
     queue.approve(draft.id, Actor("rita", "reviewer"), workflow)
