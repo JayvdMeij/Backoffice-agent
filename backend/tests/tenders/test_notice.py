@@ -68,17 +68,41 @@ def test_the_first_date_to_submit_something_is_the_deadline() -> None:
     assert parse_notice(xml(lot(process=process))).lots[0].deadline == date(2027, 1, 4)
 
 
-def test_a_value_of_zero_means_not_given() -> None:
+@pytest.mark.parametrize("placeholder", ["0", "1", "1.00"])
+def test_a_placeholder_is_not_a_value(placeholder: str) -> None:
     maximum = EXT.format("<FrameworkMaximumAmount currencyID='EUR'>90000</FrameworkMaximumAmount>")
     framework = f"<RequestedTenderTotal>{maximum}</RequestedTenderTotal>"
 
-    assert parse_notice(xml(project=PROJECT + amount("0"))).value is None
-    assert parse_notice(xml(project=PROJECT + amount("0") + framework)).value == Value(
+    assert parse_notice(xml(project=PROJECT + amount(placeholder))).value is None
+    assert parse_notice(xml(project=PROJECT + amount(placeholder) + framework)).value == Value(
         amount=Decimal(90000), currency="EUR"
     )
     assert parse_notice(xml(project=PROJECT + amount("5", "SEK"))).value == Value(
         amount=Decimal(5), currency="SEK"
     )
+
+
+def place(tag: str, code: str) -> str:
+    inner = f"<{tag}>{code}</{tag}>"
+    if tag == "IdentificationCode":
+        inner = f"<Country>{inner}</Country>"
+    return f"<RealizedLocation><Address>{inner}</Address></RealizedLocation>"
+
+
+@pytest.mark.parametrize(
+    ("places", "expected"),
+    [
+        ([("IdentificationCode", "NLD"), ("Region", "anyw-cou")], ["NL"]),
+        ([("IdentificationCode", "NLD"), ("IdentificationCode", "DEU")], ["DE", "NL"]),
+        ([("Region", "anyw-eea")], ["anyw-eea"]),
+        ([("Region", "anyw-cou")], []),
+        ([("IdentificationCode", "USA")], ["USA"]),
+    ],
+)
+def test_places(places: list[tuple[str, str]], expected: list[str]) -> None:
+    project = PROJECT + "".join(place(tag, code) for tag, code in places)
+
+    assert parse_notice(xml(lot(project=project))).lots[0].countries == expected
 
 
 def test_only_the_language_of_the_notice_is_read() -> None:

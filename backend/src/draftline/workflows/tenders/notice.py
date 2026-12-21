@@ -74,6 +74,14 @@ _COUNTRIES = {
 }  # fmt: skip
 
 
+# A region code can stand next to a country ("anyw-cou": anywhere in that country, which
+# adds nothing) or instead of one ("anyw", "anyw-eea": anywhere, or anywhere in the EEA).
+_ANYWHERE_IN_COUNTRY = "anyw-cou"
+
+# Buyers who do not want to give a value fill in 0 or 1.
+_LARGEST_PLACEHOLDER = 1
+
+
 class NoticeError(ValueError):
     """The file is not a contract notice we can read."""
 
@@ -233,14 +241,13 @@ def _cpv(project: Element) -> list[str]:
 def _countries(project: Element) -> list[str]:
     codes = [
         *_values(project, "RealizedLocation/Address/Country/IdentificationCode"),
-        # Used instead of a country, for example "anyw-eea": anywhere in the EEA.
         *_values(project, "RealizedLocation/Address/Region"),
     ]
-    return sorted({_COUNTRIES.get(code, code) for code in codes})
+    return sorted({_COUNTRIES.get(code, code) for code in codes} - {_ANYWHERE_IN_COUNTRY})
 
 
 def _value(project: Element) -> Value | None:
-    """Return the estimated value, or else the maximum of the framework. Zero means not given."""
+    """Return the estimated value, or else the maximum of the framework, if it is a real one."""
     for path in (
         "RequestedTenderTotal/EstimatedOverallContractAmount",
         f"RequestedTenderTotal/{_EXT}/FrameworkMaximumAmount",
@@ -250,8 +257,12 @@ def _value(project: Element) -> Value | None:
                 amount = Decimal((element.text or "").strip())
             except InvalidOperation:
                 raise NoticeError("an amount is not a number") from None
-            if amount > 0:
-                return Value(amount=amount, currency=element.get("currencyID", "unknown"))
+            if amount > _LARGEST_PLACEHOLDER:
+                whole = amount.quantize(Decimal(1))  # 200000.00 and 200000 are the same value.
+                return Value(
+                    amount=whole if whole == amount else amount,
+                    currency=element.get("currencyID", "unknown"),
+                )
     return None
 
 

@@ -26,7 +26,6 @@ def test_the_shipped_profile_holds_the_agreed_rules() -> None:
     assert rules.hard.countries.allowed == ["NL", "BE", "DE"]
     assert rules.hard.preparation.min_calendar_days == 14
     assert (rules.hard.value_eur.min, rules.hard.value_eur.max) == (50_000, 2_500_000)
-    assert rules.hard.value_eur.zero_means_missing is True
 
 
 def test_missing_information_is_handled_as_agreed() -> None:

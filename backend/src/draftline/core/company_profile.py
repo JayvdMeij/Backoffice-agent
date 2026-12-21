@@ -119,7 +119,6 @@ class ValueRule(StrictModel):
 
     min: int = Field(ge=0)
     max: int = Field(ge=0)
-    zero_means_missing: bool
     if_not_stated: IfNotStated
 
     @model_validator(mode="after")

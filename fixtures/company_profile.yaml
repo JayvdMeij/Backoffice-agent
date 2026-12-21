@@ -52,7 +52,6 @@ decision_rules:
     value_eur:
       min: 50000
       max: 2500000
-      zero_means_missing: true
       if_not_stated: pass_with_note
 
   # Soft criteria are reported as points of attention. They never change the outcome.
