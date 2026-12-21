@@ -173,4 +173,6 @@ Phase 2 counts tokens first and then compares four options. Prices per million t
 | Claude Opus 5.5 | $4 / $20 | $2 / $10 |
 | Claude Sonnet 5.5 | $2 / $10 | $1 / $5 |
 
+The 37 cases need 34 calls and 165,746 input tokens; code decides the other 3. We chose Claude Sonnet 5.5 with direct calls: this project has to show the approach, not the best possible score.
+
 Most batches finish within an hour, with a maximum of 24 hours. That suits eval runs, not a run someone is waiting for. A workflow with several LLM steps needs one batch per step.
