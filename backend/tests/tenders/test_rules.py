@@ -1,5 +1,6 @@
 """Every cell of the decision table in docs/design.md."""
 
+from collections.abc import Sequence
 from datetime import date, timedelta
 from typing import get_args
 
@@ -11,19 +12,32 @@ from draftline.workflows.tenders.schemas import (
     Assessment,
     Contradiction,
     CoreWork,
-    Credentials,
     Criterion,
     Decision,
+    DemandedPaper,
     ExcludedWork,
     Finding,
     LotAssessment,
     LotResult,
     SourceRef,
+    StatedValue,
     Status,
 )
 from tests.tenders.build import AS_OF, PROFILE, euro, lot, notice
 
 SOURCE = SourceRef(segment_id="lot-1.title", quote="Pumps")
+INVENTED = SourceRef(segment_id="lot-1.title", quote="Trains")
+TEXTS = {
+    "notice.description.1": "Expected value EUR 325.000,-. Turnover of 5 miljoen.",
+    "lot-1.title": "Pumps",
+}
+
+
+def paper(
+    status: str = "held", holder: str = "company", source: SourceRef = SOURCE
+) -> DemandedPaper:
+    data = {"name": "VCA", "holder": holder, "status": status, "reason": "r"}
+    return DemandedPaper.model_validate(data | {"source": source.model_dump()})
 
 
 def status(criterion: str, tested: Lot, whole: Notice | None = None) -> str | None:
@@ -32,15 +46,19 @@ def status(criterion: str, tested: Lot, whole: Notice | None = None) -> str | No
 
 
 def assess(
-    core: str = "our_pumps", excluded: str = "none", papers: str = "none_required"
+    core: str = "our_pumps",
+    excluded: str = "none",
+    papers: Sequence[DemandedPaper] = (),
+    source: SourceRef = SOURCE,
 ) -> LotAssessment:
+    sources = [source.model_dump()]
     return LotAssessment(
         lot_id="lot-1",
-        core_work=CoreWork.model_validate({"answer": core, "reason": "r", "sources": []}),
+        core_work=CoreWork.model_validate({"answer": core, "reason": "r", "sources": sources}),
         excluded_work=ExcludedWork.model_validate(
-            {"answer": excluded, "reason": "r", "sources": []}
+            {"answer": excluded, "reason": "r", "sources": sources if excluded != "none" else []}
         ),
-        credentials=Credentials.model_validate({"answer": papers, "reason": "r", "sources": []}),
+        papers=list(papers),
     )
 
 
@@ -50,7 +68,7 @@ def decision(
     contradictions: list[Contradiction] | None = None,
 ) -> Decision:
     fields = rules.check_fields(notice(tested), tested, PROFILE, AS_OF)
-    findings = rules.combine(fields, assessment or assess(), contradictions or [])
+    findings = rules.combine(fields, assessment or assess(), contradictions or [], TEXTS)
     return rules.decide(findings, PROFILE)
 
 
@@ -135,15 +153,93 @@ def test_excluded_work(excluded: str, expected: str) -> None:
 @pytest.mark.parametrize(
     ("papers", "expected"),
     [
-        ("none_required", "go"),
-        ("held", "go"),
-        ("not_held", "no_go"),
-        ("alternative_accepted", "needs_human"),
-        ("unclear", "needs_human"),
+        ([], "go"),
+        ([paper("held")], "go"),
+        ([paper("not_held")], "no_go"),
+        ([paper("alternative_accepted")], "needs_human"),
+        ([paper("unclear")], "needs_human"),
+        ([paper("not_held", "staff"), paper("unclear", "staff")], "go"),
+        ([paper("held"), paper("not_held", "staff")], "go"),
+        ([paper("held"), paper("unclear")], "needs_human"),
+        ([paper("unclear"), paper("not_held"), paper("held")], "no_go"),
     ],
 )
-def test_credentials(papers: str, expected: str) -> None:
+def test_credentials(papers: list[DemandedPaper], expected: str) -> None:
     assert decision(lot(), assess(papers=papers)) == expected
+
+
+@pytest.mark.parametrize(
+    "assessment",
+    [
+        assess(source=INVENTED),
+        assess(core="not_about_pumps", source=INVENTED),
+        assess(excluded="entirely", source=INVENTED),
+        assess(papers=[paper("held", source=INVENTED)]),
+        assess(papers=[paper("not_held", source=INVENTED)]),
+    ],
+)
+def test_an_invented_quote_goes_to_a_person(assessment: LotAssessment) -> None:
+    assert decision(lot(), assessment) == "needs_human"
+
+
+def test_a_judgement_without_a_source_goes_to_a_person() -> None:
+    assessment = assess()
+    assessment = assessment.model_copy(
+        update={"core_work": assessment.core_work.model_copy(update={"sources": []})}
+    )
+
+    assert decision(lot(), assessment) == "needs_human"
+
+
+def stated(
+    amount: int, lot_id: str | None = "lot-1", quote: str = "Expected value EUR 325.000,-"
+) -> StatedValue:
+    source = SourceRef(segment_id="notice.description.1", quote=quote)
+    return StatedValue(lot_id=lot_id, amount=amount, currency="EUR", source=source)
+
+
+def test_a_value_in_the_text_fills_an_empty_field() -> None:
+    filled, sources = rules.add_stated_values(notice(lot(value=None)), [stated(325_000)], TEXTS)
+
+    assert filled.lots[0].value == euro(325_000)
+    assert sources["lot-1"].quote == "Expected value EUR 325.000,-"
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        stated(900_000),
+        stated(325_000, quote="Expected value of 325.000"),
+        stated(0, quote="000"),
+        stated(1, quote="1"),
+    ],
+)
+def test_a_value_without_evidence_is_ignored(item: StatedValue) -> None:
+    filled, sources = rules.add_stated_values(notice(lot(value=None)), [item], TEXTS)
+
+    assert (filled.lots[0].value, sources) == (None, {})
+
+
+@pytest.mark.parametrize("known", [notice(lot()), notice(lot(value=None), value=euro(100_000))])
+def test_a_fixed_field_always_wins(known: Notice) -> None:
+    assert rules.add_stated_values(known, [stated(325_000)], TEXTS) == (known, {})
+
+
+def test_a_stated_total_is_for_all_lots() -> None:
+    lots = lot(value=None), lot(id="lot-2", value=None)
+
+    filled, sources = rules.add_stated_values(notice(*lots), [stated(325_000, None)], TEXTS)
+
+    assert (filled.value, [x.value for x in filled.lots]) == (euro(325_000), [None, None])
+    assert set(sources) == {"lot-1", "lot-2"}
+
+
+def test_each_lot_keeps_its_own_stated_value() -> None:
+    lots = lot(value=None), lot(id="lot-2", value=None)
+
+    filled, _ = rules.add_stated_values(notice(*lots), [stated(325_000, "lot-2")], TEXTS)
+
+    assert [x.value for x in filled.lots] == [None, euro(325_000)]
 
 
 @pytest.mark.parametrize(
@@ -195,13 +291,13 @@ def test_a_contradiction_goes_to_a_person_even_if_the_field_says_no(field: str) 
 def test_a_lot_the_agent_skipped_goes_to_a_person() -> None:
     fields = rules.check_fields(notice(), lot(), PROFILE, AS_OF)
 
-    assert rules.decide(rules.combine(fields, None, []), PROFILE) == "needs_human"
+    assert rules.decide(rules.combine(fields, None, [], TEXTS), PROFILE) == "needs_human"
 
 
 def test_every_criterion_gets_a_finding() -> None:
     fields = rules.check_fields(notice(), lot(), PROFILE, AS_OF)
 
-    found = [f.criterion for f in rules.combine(fields, assess(), [])]
+    found = [f.criterion for f in rules.combine(fields, assess(), [], TEXTS)]
     assert found == sorted(get_args(Criterion))
 
 
@@ -237,8 +333,10 @@ def test_lots_together(decisions: list[Decision], expected: str) -> None:
 def test_relevance_ignores_papers_time_and_money(
     answers: list[tuple[str, str]], expected: str
 ) -> None:
-    lots = [assess(core=core, excluded=excluded, papers="not_held") for core, excluded in answers]
-    assessment = Assessment(summary="s", lots=lots, requirements=[], contradictions=[])
+    lots = [assess(core, excluded, [paper("not_held")]) for core, excluded in answers]
+    assessment = Assessment(
+        summary="s", lots=lots, requirements=[], stated_values=[], contradictions=[]
+    )
 
     assert rules.relevance(assessment) == expected
 
@@ -257,10 +355,10 @@ def test_notes_never_block() -> None:
 def test_statuses_are_complete() -> None:
     known = set(get_args(Status))
 
-    for table in (rules._CORE_WORK, rules._EXCLUDED_WORK, rules._CREDENTIALS):
+    for table in (rules._CORE_WORK, rules._EXCLUDED_WORK, rules._PAPERS):
         assert set(table.values()) <= known
     assert set(rules._CORE_WORK) == set(get_args(CoreWork.model_fields["answer"].annotation))
     assert set(rules._EXCLUDED_WORK) == set(
         get_args(ExcludedWork.model_fields["answer"].annotation)
     )
-    assert set(rules._CREDENTIALS) == set(get_args(Credentials.model_fields["answer"].annotation))
+    assert set(rules._PAPERS) == set(get_args(DemandedPaper.model_fields["status"].annotation))

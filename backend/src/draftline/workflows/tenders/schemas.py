@@ -53,12 +53,14 @@ class ExcludedWork(StrictModel):
     sources: list[SourceRef]
 
 
-class Credentials(StrictModel):
-    """Do we hold the certificates and recognitions that this lot demands?"""
+class DemandedPaper(StrictModel):
+    """A certificate or official recognition that the notice demands."""
 
-    answer: Literal["none_required", "held", "not_held", "alternative_accepted", "unclear"]
+    name: str
+    holder: Literal["company", "staff"]
+    status: Literal["held", "not_held", "alternative_accepted", "unclear"]
     reason: str
-    sources: list[SourceRef]
+    source: SourceRef
 
 
 class LotAssessment(StrictModel):
@@ -67,7 +69,7 @@ class LotAssessment(StrictModel):
     lot_id: str
     core_work: CoreWork
     excluded_work: ExcludedWork
-    credentials: Credentials
+    papers: list[DemandedPaper]
 
 
 class Requirement(StrictModel):
@@ -89,12 +91,22 @@ class Contradiction(StrictModel):
     source: SourceRef
 
 
+class StatedValue(StrictModel):
+    """A contract value that is written in the text. Without a lot id: for the whole tender."""
+
+    lot_id: str | None
+    amount: int
+    currency: str
+    source: SourceRef
+
+
 class Assessment(StrictModel):
     """The answer of the agent. It does not contain a decision."""
 
     summary: str
     lots: list[LotAssessment]
     requirements: list[Requirement]
+    stated_values: list[StatedValue]
     contradictions: list[Contradiction]
 
 
@@ -138,5 +150,7 @@ class TenderDraft(StrictModel):
     lots: list[LotResult]
     requirements: list[Requirement]
     contradictions: list[Contradiction]
+    unverified_quotes: list[SourceRef]
+    """Quotes that are not in the notice. What they support does not count."""
     missing: list[Literal["estimated_value", "submission_deadline", "place_of_performance"]]
     notes: list[str]

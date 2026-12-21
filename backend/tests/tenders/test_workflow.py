@@ -18,7 +18,7 @@ from draftline.core.llm.budget import Budget
 from draftline.core.llm.client import LlmClient
 from draftline.core.trace import MemoryTrace
 from draftline.workflows.tenders import workflow
-from draftline.workflows.tenders.notice import Notice
+from draftline.workflows.tenders.notice import Notice, Segment
 from draftline.workflows.tenders.schemas import TenderDraft, TenderInput
 from draftline.workflows.tenders.workflow import assess_agent
 from tests.fakes import FakeBackend, reply
@@ -43,11 +43,12 @@ def answer(*lots: str, **changes: object) -> Json:
                 "lot_id": lot_id,
                 "core_work": judgement | {"answer": "our_pumps"},
                 "excluded_work": {"answer": "none", "reason": "r", "sources": []},
-                "credentials": {"answer": "none_required", "reason": "r", "sources": []},
+                "papers": [],
             }
             for lot_id in lots or ("lot-1",)
         ],
         "requirements": [],
+        "stated_values": [],
         "contradictions": [],
     } | changes
 
@@ -132,7 +133,8 @@ def test_a_changed_company_profile_changes_the_prompt_hash() -> None:
         ("lot-1.title", " Pumps\n", True),
         ("lot-1.title", "pumps", False),
         ("lot-1.title", "", False),
-        ("lot-7.title", "Pumps", False),
+        ("lot-7.title", "Pumps", True),
+        ("lot-7.title", "Trains", False),
         ("notice.fields", "Buyer: Water Authority", True),
     ],
 )
@@ -153,6 +155,49 @@ def test_quotes_are_checked(run: Run, segment: str, quote: str, passed: bool) ->
     [score] = workflow.score(case, draft)
 
     assert score.passed is passed
+    assert draft.decision == ("go" if passed else "needs_human")
+
+
+def test_a_wrong_segment_id_is_corrected(run: Run) -> None:
+    raw = answer(
+        requirements=[
+            {
+                "description": "d",
+                "kind": "other",
+                "lot_ids": ["lot-1"],
+                "source": SOURCE | {"segment_id": "title"},
+            }
+        ]
+    )
+    raw["lots"][0]["core_work"]["sources"] = [SOURCE | {"segment_id": "title"}]
+
+    draft, _ = run(notice(), raw)
+
+    [core] = [f for f in draft.lots[0].findings if f.criterion == "core_work"]
+    assert core.sources[0].segment_id == "notice.fields"
+    assert draft.requirements[0].source.segment_id == "notice.fields"
+
+
+def test_a_value_in_the_text_is_checked_and_shown_with_its_source(run: Run) -> None:
+    text = Segment(id="notice.description.1", text="De waarde is circa € 4,3 miljoen.")
+    source = {"segment_id": text.id, "quote": "circa € 4,3 miljoen"}
+    raw = answer(
+        stated_values=[{"lot_id": None, "amount": 4_300_000, "currency": "EUR", "source": source}]
+    )
+
+    draft, _ = run(notice(lot(value=None), segments=[text]), raw)
+
+    assert (draft.decision, draft.failed_criteria) == ("no_go", ["value_eur"])
+    assert (draft.estimated_value, draft.missing) == (Decimal(4_300_000), [])
+    [value] = [f for f in draft.lots[0].findings if f.criterion == "value_eur"]
+    assert value.reason.endswith("This value is only in the text.")
+    assert value.sources[0].quote == "circa € 4,3 miljoen"
+
+
+def test_the_reviewer_is_warned_about_the_tender_documents(run: Run) -> None:
+    draft, _ = run(notice(), answer())
+
+    assert "tender documents can still demand" in workflow.to_view(draft).summary
 
 
 def test_the_approved_decision_is_recorded(run: Run, tmp_path: Path) -> None:

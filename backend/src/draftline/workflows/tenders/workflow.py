@@ -1,7 +1,7 @@
 """From notice to go/no-go proposal."""
 
 import logging
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from datetime import timedelta
 
 import yaml
@@ -15,9 +15,11 @@ from draftline.core.evals.scoring import Score
 from draftline.core.llm.prompts import AgentSpec, Prompt, load_prompt
 from draftline.core.llm.untrusted import UntrustedData
 from draftline.workflows.tenders import rules
+from draftline.workflows.tenders.evidence import locate
 from draftline.workflows.tenders.notice import Lot, Notice, parse_notice
 from draftline.workflows.tenders.schemas import (
     Assessment,
+    Finding,
     LotResult,
     SourceRef,
     TenderDraft,
@@ -33,13 +35,15 @@ _TED_COUNTRY = {"NL": "NLD", "BE": "BEL", "DE": "DEU"}
 
 def assess_agent(profile: CompanyProfile) -> AgentSpec[Assessment]:
     """Combine the prompt with the company profile. Both count for the prompt hash."""
-    prompt = load_prompt("draftline.workflows.tenders", "assess.v1")
+    prompt = load_prompt("draftline.workflows.tenders", "assess.v2")
     hard = profile.decision_rules.hard
     company = yaml.safe_dump(
         {
             "name": profile.name,
             "summary": profile.summary,
             "products": profile.products,
+            "pumps_are_for": profile.suitable_for,
+            "never_supplies": profile.not_supplied,
             "services": profile.services,
             "never_does": hard.excluded_work.items,
             "certificates_held": [
@@ -62,7 +66,7 @@ class TenderWorkflow:
     """Code checks the fields, one agent reads the text, code decides."""
 
     name = "tenders"
-    version = "1"
+    version = "2"
     input_model = TenderInput
     draft_model = TenderDraft
 
@@ -110,10 +114,18 @@ class TenderWorkflow:
             )
 
         assessment = ctx.llm.complete(assess_agent(profile), _data(notice))
+        texts = _texts(notice)
+        notice, value_sources = rules.add_stated_values(notice, assessment.stated_values, texts)
         by_lot = {lot.lot_id: lot for lot in assessment.lots}
         lots = []
         for lot in notice.lots:
-            findings = rules.combine(fields[lot.id], by_lot.get(lot.id), assessment.contradictions)
+            checked = rules.check_fields(notice, lot, profile, ctx.as_of)
+            findings = rules.combine(
+                [_with_source(finding, value_sources.get(lot.id)) for finding in checked],
+                by_lot.get(lot.id),
+                assessment.contradictions,
+                texts,
+            )
             lots.append(
                 LotResult(
                     lot_id=lot.id,
@@ -122,13 +134,14 @@ class TenderWorkflow:
                     findings=findings,
                 )
             )
-        return _draft(notice, profile, ctx, assessment, lots)
+        unverified = [ref for ref in _quoted(assessment) if locate(ref, texts) is None]
+        return _draft(notice, profile, ctx, _with_real_ids(assessment, texts), lots, unverified)
 
     def to_view(self, draft: TenderDraft) -> DraftView:
         """Show the proposal to a reviewer."""
         return DraftView(
             title=f"{draft.decision}: {draft.title}",
-            summary=draft.summary,
+            summary=" ".join([draft.summary, *draft.notes]),
             missing=[*draft.missing],
         )
 
@@ -143,12 +156,10 @@ class TenderWorkflow:
         )
 
     def score(self, case: EvalCase, draft: TenderDraft) -> list[Score]:
-        """Check that every quote is really in the segment it points to."""
-        notice = _load(TenderInput.model_validate(case.input), get_settings())
-        sources = list(_sources(draft))
-        if not sources:
-            return []
-        wrong = [ref.model_dump(mode="json") for ref in sources if not _is_literal(ref, notice)]
+        """Check that the agent invented no quotes."""
+        if draft.relevance is None:
+            return []  # No agent looked at this one.
+        wrong = [ref.model_dump(mode="json") for ref in draft.unverified_quotes]
         return [Score(check="quotes_are_literal", passed=not wrong, actual=[*wrong])]
 
 
@@ -205,6 +216,7 @@ def _draft(
     ctx: RunContext,
     assessment: Assessment | None,
     lots: list[LotResult],
+    unverified: Sequence[SourceRef] = (),
 ) -> TenderDraft:
     decision = rules.decide_tender(lots)
     findings = [finding for lot in lots for finding in lot.findings]
@@ -236,6 +248,7 @@ def _draft(
         lots=lots,
         requirements=assessment.requirements if assessment else [],
         contradictions=assessment.contradictions if assessment else [],
+        unverified_quotes=list(unverified),
         missing=[
             name
             for name, absent in (
@@ -249,16 +262,40 @@ def _draft(
     )
 
 
-def _sources(draft: TenderDraft) -> Iterable[SourceRef]:
-    for lot in draft.lots:
-        for finding in lot.findings:
-            yield from finding.sources
-    yield from (requirement.source for requirement in draft.requirements)
-    yield from (contradiction.source for contradiction in draft.contradictions)
+def _texts(notice: Notice) -> dict[str, str]:
+    """Everything the agent can quote, by segment id."""
+    return {item.reference: item.text for item in _data(notice)}
 
 
-def _is_literal(ref: SourceRef, notice: Notice) -> bool:
-    """Compare without looking at line breaks and repeated spaces."""
-    quote = " ".join(ref.quote.split())
-    texts = {item.reference: item.text for item in _data(notice)}
-    return bool(quote) and quote in " ".join(texts.get(ref.segment_id, "").split())
+def _with_source(finding: Finding, source: SourceRef | None) -> Finding:
+    """Show where a value comes from when it is not a fixed field."""
+    if finding.criterion != "value_eur" or source is None:
+        return finding
+    reason = f"{finding.reason} This value is only in the text."
+    return finding.model_copy(update={"reason": reason, "sources": [source]})
+
+
+def _with_real_ids(assessment: Assessment, texts: Mapping[str, str]) -> Assessment:
+    """Point the lists a reviewer sees to the segment that really has the quote."""
+    return assessment.model_copy(
+        update={
+            "requirements": [
+                item.model_copy(update={"source": locate(item.source, texts) or item.source})
+                for item in assessment.requirements
+            ],
+            "contradictions": [
+                item.model_copy(update={"source": locate(item.source, texts) or item.source})
+                for item in assessment.contradictions
+            ],
+        }
+    )
+
+
+def _quoted(assessment: Assessment) -> Iterable[SourceRef]:
+    for lot in assessment.lots:
+        yield from lot.core_work.sources
+        yield from lot.excluded_work.sources
+        yield from (paper.source for paper in lot.papers)
+    yield from (requirement.source for requirement in assessment.requirements)
+    yield from (value.source for value in assessment.stated_values)
+    yield from (contradiction.source for contradiction in assessment.contradictions)
