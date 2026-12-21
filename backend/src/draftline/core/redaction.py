@@ -1,7 +1,7 @@
 """Remove personal data that can be recognised by its shape.
 
-This finds email addresses and phone numbers. It does not find names, which is why
-traces never store source text. See docs/design.md.
+This finds email addresses, phone numbers and bank account numbers (IBAN). It does not
+find names, which is why traces never store source text. See docs/design.md.
 """
 
 import re
@@ -19,9 +19,27 @@ _PHONE = re.compile(
 )
 
 
+_MAYBE_IBAN = re.compile(r"(?<![A-Za-z0-9])[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}")
+
+
 def redact_text(text: str) -> str:
-    """Replace email addresses and phone numbers in a text."""
-    return _PHONE.sub("[phone]", _EMAIL.sub("[email]", text))
+    """Replace email addresses, bank account numbers and phone numbers in a text."""
+    text = _MAYBE_IBAN.sub(_without_iban, _EMAIL.sub("[email]", text))
+    return _PHONE.sub("[phone]", text)
+
+
+def _without_iban(match: re.Match[str]) -> str:
+    """Replace only what has a valid check number. Words behind it may look like a part of it."""
+    found = match[0]
+    for end in range(len(found), 14, -1):
+        if (end == len(found) or found[end] == " ") and _is_iban(found[:end].replace(" ", "")):
+            return "[iban]" + found[end:]
+    return found
+
+
+def _is_iban(code: str) -> bool:
+    digits = "".join(str(int(char, 36)) for char in code[4:] + code[:4])
+    return len(code) >= 15 and int(digits) % 97 == 1
 
 
 def redact(value: JsonValue) -> JsonValue:
