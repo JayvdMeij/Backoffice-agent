@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from draftline.api.app import app
 from draftline.api.rate_limit import RateLimitMiddleware
+from draftline.core.approval import Actor
 
 
 class Clock:
@@ -77,3 +78,17 @@ def test_the_real_api_allows_60_requests_per_minute() -> None:
     client = TestClient(app, client=("203.0.113.9", 1))
 
     assert [client.get("/health").status_code for _ in range(61)] == [200] * 60 + [429]
+
+
+def test_users_behind_one_address_have_their_own_limit() -> None:
+    tested = FastAPI()
+    tested.add_api_route("/", lambda: "ok")
+    known = {"a": Actor("anna", "viewer"), "b": Actor("bert", "viewer")}
+    limited = RateLimitMiddleware(
+        tested, 1, per_user=2, identify=lambda c: known.get(c.headers.get("who", ""))
+    )
+    client = TestClient(limited, client=("8.8.8.8", 1))
+
+    assert statuses(client, 3, who="a") == [200, 200, 429]
+    assert statuses(client, 3, who="b") == [200, 200, 429]
+    assert statuses(client, 2, who="made up") == [200, 429], "counted by address"

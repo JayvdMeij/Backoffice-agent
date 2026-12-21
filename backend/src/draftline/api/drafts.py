@@ -1,0 +1,192 @@
+"""Look at drafts and decide about them."""
+
+import logging
+from datetime import UTC, datetime
+from typing import Annotated, Literal
+from uuid import UUID
+
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import Field, StringConstraints
+from sqlalchemy import func, select
+
+from draftline.api.sessions import AppSettings, Database, Reviewer
+from draftline.core.approval import ApprovalError, ApprovalQueue
+from draftline.core.config import Settings
+from draftline.core.context import ActionContext
+from draftline.core.db.tables import DraftRow, ExecutionRow
+from draftline.core.drafts import ActionResult, DraftView, SourceText
+from draftline.core.models import StrictModel
+from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
+
+logger = logging.getLogger(__name__)
+router = APIRouter(prefix="/drafts")
+
+DraftStatus = Literal["pending", "approved", "rejected"]
+_OLD = DraftView(title="Draft from an older version", summary="Its details were not saved yet.")
+
+
+class DraftSummary(StrictModel):
+    """One line in the list."""
+
+    id: UUID
+    workflow: str
+    title: str
+    outcome: str | None
+    warnings: int
+    status: str
+    created_at: datetime
+
+
+class DraftList(StrictModel):
+    """A page of drafts, newest first."""
+
+    drafts: list[DraftSummary]
+    total: int
+    workflows: list[str]
+
+
+class Execution(StrictModel):
+    """What happened after approval."""
+
+    status: str
+    result: ActionResult | None
+    error: str | None
+
+
+class DraftDetail(StrictModel):
+    """Everything a reviewer needs to decide."""
+
+    id: UUID
+    run_id: UUID
+    workflow: str
+    workflow_version: str
+    view: DraftView
+    sources: list[SourceText]
+    status: str
+    decided_by: str | None
+    decided_at: datetime | None
+    reason: str | None
+    created_at: datetime
+    execution: Execution | None
+
+
+class Rejection(StrictModel):
+    """Why a draft is wrong."""
+
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+
+
+@router.get("")
+def list_drafts(
+    sessions: Database,
+    status: DraftStatus | None = None,
+    workflow: Annotated[str | None, Query(max_length=64)] = None,
+    limit: Annotated[int, Field(ge=1, le=100)] = 25,
+    offset: Annotated[int, Field(ge=0)] = 0,
+) -> DraftList:
+    """List drafts, newest first."""
+    query = select(DraftRow)
+    if status:
+        query = query.where(DraftRow.status == status)
+    if workflow:
+        query = query.where(DraftRow.workflow == workflow)
+    with sessions() as session:
+        total = session.scalar(select(func.count()).select_from(query.subquery())) or 0
+        rows = session.scalars(
+            query.order_by(DraftRow.created_at.desc(), DraftRow.id).limit(limit).offset(offset)
+        ).all()
+        workflows = session.scalars(
+            select(DraftRow.workflow).distinct().order_by(DraftRow.workflow)
+        ).all()
+    return DraftList(drafts=[_summary(row) for row in rows], total=total, workflows=[*workflows])
+
+
+@router.get("/{draft_id}")
+def get_draft(draft_id: UUID, sessions: Database) -> DraftDetail:
+    """Return one draft with its sources."""
+    with sessions() as session:
+        row = session.get(DraftRow, draft_id)
+        if row is None:
+            raise HTTPException(404, "there is no such draft")
+        done = session.scalar(select(ExecutionRow).where(ExecutionRow.draft_id == draft_id))
+    return DraftDetail(
+        id=row.id,
+        run_id=row.run_id,
+        workflow=row.workflow,
+        workflow_version=row.workflow_version,
+        view=_view(row),
+        sources=[SourceText.model_validate(source) for source in row.sources or []],
+        status=row.status,
+        decided_by=row.decided_by,
+        decided_at=row.decided_at,
+        reason=row.reason,
+        created_at=row.created_at,
+        execution=Execution.model_validate(
+            {"status": done.status, "result": done.result, "error": done.error}
+        )
+        if done
+        else None,
+    )
+
+
+@router.post("/{draft_id}/approve")
+def approve(
+    draft_id: UUID, actor: Reviewer, sessions: Database, settings: AppSettings
+) -> DraftDetail:
+    """Approve a draft and carry it out right away.
+
+    When the action fails, the answer is still 200: the approval is final, and the draft
+    shows what went wrong.
+    """
+    workflow = _workflow_of(get_draft(draft_id, sessions))
+    queue = ApprovalQueue(sessions)
+    try:
+        queue.approve(draft_id, actor, workflow)
+    except ApprovalError as error:
+        raise HTTPException(409, str(error)) from error
+    try:
+        queue.execute(draft_id, workflow, _action_context(settings))
+    except Exception:
+        logger.exception("The action for draft %s failed", draft_id)
+    return get_draft(draft_id, sessions)
+
+
+@router.post("/{draft_id}/reject")
+def reject(
+    draft_id: UUID, rejection: Rejection, actor: Reviewer, sessions: Database
+) -> DraftDetail:
+    """Reject a draft with a reason."""
+    get_draft(draft_id, sessions)
+    try:
+        ApprovalQueue(sessions).reject(draft_id, actor, rejection.reason)
+    except ApprovalError as error:
+        raise HTTPException(409, str(error)) from error
+    return get_draft(draft_id, sessions)
+
+
+def _view(row: DraftRow) -> DraftView:
+    return DraftView.model_validate(row.view) if row.view else _OLD
+
+
+def _summary(row: DraftRow) -> DraftSummary:
+    view = _view(row)
+    return DraftSummary(
+        id=row.id,
+        workflow=row.workflow,
+        title=view.title,
+        outcome=view.outcome,
+        warnings=len(view.warnings),
+        status=row.status,
+        created_at=row.created_at,
+    )
+
+
+def _workflow_of(draft: DraftDetail) -> AnyWorkflow:
+    try:
+        return get_workflow(draft.workflow)
+    except UnknownWorkflowError as error:
+        raise HTTPException(409, str(error)) from error
+
+
+def _action_context(settings: Settings) -> ActionContext:
+    return ActionContext(as_of=datetime.now(UTC).date(), outbox=settings.outbox_dir)
