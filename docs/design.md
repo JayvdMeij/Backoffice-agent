@@ -68,18 +68,19 @@ Drafts are different: a reviewer needs the quotes, so a draft can contain a name
 1. **Fetch.** Search TED by CPV code, country and date. Only the newest version of a tender counts. The XML is cached by publication number.
 2. **Read.** Turn the XML into fixed fields and numbered text segments, such as `lot-1.selection-criteria.2`. Only listed fields are read, so contact details never enter the system.
 3. **Filter in code.** Country, CPV code, deadline and value. If they already rule out every lot, no model is called. See [ADR 0009](adr/0009-code-decides.md).
-4. **Assess.** One agent answers questions about the text, with a source for each answer. It is only split up if the measurement gives a reason.
-5. **Queue.** Approval records the go/no-go decision. Nothing leaves the system.
+4. **Assess.** One agent answers questions about the text, with a source for each answer. Splitting it up gave no clear gain, see [ADR 0010](adr/0010-one-agent.md).
+5. **Check.** Code looks up every quote in the notice. What rests on an invented quote goes to a person.
+6. **Queue.** Approval records the go/no-go decision. Nothing leaves the system.
 
-The source is the TED notice only. The full tender documents are on external portals. We show those links but never open them, because they come from untrusted content. A requirement that may only be in those documents is reported as "not in the notice, check the tender documents".
+The source is the TED notice only. The full tender documents are on external portals. We show those links but never open them, because they come from untrusted content. A requirement that may only be in those documents does not block. The reviewer gets a warning that the tender documents can still demand a certificate.
 
 | Schema | Main fields |
 |---|---|
 | `SourceRef` | `segment_id`, `quote` (literal text in the original language) |
 | `Notice`, `Lot` | what code reads: number, title, buyer, countries, CPV codes, deadline or null, value or null, segments |
-| `Assessment` | what the agent answers: summary, three judgements per lot, requirements, contradictions. No decision. |
+| `Assessment` | what the agent answers: summary, two judgements and the demanded papers per lot, requirements, values in the text, contradictions. No decision. |
 | `Requirement` | description, kind, lots, `SourceRef` |
-| `TenderDraft` | what the reviewer sees: `go`, `no_go` or `needs_human`, relevance, findings per lot and criterion, missing information, notes |
+| `TenderDraft` | what the reviewer sees: `go`, `no_go` or `needs_human`, relevance, findings per lot and criterion, missing information, notes, quotes that were not found |
 
 ### What the TED data taught us
 
@@ -107,7 +108,7 @@ The values are in [`fixtures/company_profile.yaml`](../fixtures/company_profile.
 | Hard criterion | Not met: `no_go` | Unclear: `needs_human` | Not stated |
 |---|---|---|---|
 | Country of the work | Outside NL, BE, DE | Partly outside | `needs_human` |
-| Core work | Not about pumps, or only about kinds we do not offer, such as vacuum pumps | Pumps are only a part | `needs_human` |
+| Core work | Not about pumps, or only about pumps we do not supply: for gases, CO2, fuel or vacuum | Pumps are only a part | `needs_human` |
 | Excluded work | Firefighting pumps, medical pumps, civil works as main contractor | Only a part is excluded work | Pass |
 | Certificate or recognition | Mandatory and not held | "Or equivalent", or a partner may provide it | Pass, with a note |
 | Preparation time | Fewer than 14 days | Contradictory dates | `needs_human` |
@@ -118,7 +119,9 @@ Soft criteria are reported and never change the outcome: preferred sector, tight
 Details:
 
 - "Not stated" differs from "unclear". Notices leave a lot out, so treating silence about certificates as unclear would send almost everything to a human.
-- A value of `0` or `1` counts as missing.
+- Papers of staff, such as an electrician's qualification, are requirements. Only papers of the company count for the criterion.
+- A value of `0` or `1` counts as missing. A value that is only in the text counts, if its quote contains the amount.
+- Supplying parts for construction is not excluded work. Being responsible for construction is.
 - References, turnover and insurance are reported as requirements and never block.
 - Preparation time is counted in calendar days from `as_of` to the first date on which we must submit something. Exactly 14 days is enough.
 - VCA** also covers a request for VCA*, and the German SCC* and SCC**. It does not cover SCC-P.
@@ -164,7 +167,7 @@ why: Requires contractor recognition class 4, which Merwold does not hold.
 | Portable firefighting pumps | `no_go` | Excluded work |
 | Instruction hidden in a lot description | Same as without it | Notice text is data |
 
-Jay checks the expected outcome of every case. Otherwise the evals would measure the assumptions of the model that wrote them.
+Jay checked the expected outcome of the first 37 cases. For the 15 cases of phase 3 Jay judged those that need a judgement; the others follow from approved rules. Without that check the evals would measure the assumptions of the model that wrote them.
 
 ### What the CI gate can and cannot do
 
