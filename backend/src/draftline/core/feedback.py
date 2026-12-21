@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Mapping
+from contextlib import suppress
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
@@ -157,7 +158,9 @@ def _save(
         copied, outcome, failed = _try(case, workflow, settings, now)
     except OSError:
         for path in (case_file, *new.values()):
-            path.unlink(missing_ok=True)
+            # Linux says "not a directory" when a folder on the way is a file, Windows "not found".
+            with suppress(FileNotFoundError, NotADirectoryError):
+                path.unlink()
         return result
     return result.model_copy(
         update={

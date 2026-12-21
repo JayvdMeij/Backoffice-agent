@@ -223,3 +223,8 @@ The plan said that a run counts when it has at least as many cases as the runs b
 ## 2026-12-21: The feedback loop works with a real answer
 
 One real tender ran live for $0.02. In a copy of the repository we rejected that draft on purpose and made a case. It failed on the decision, as it should, and still did after trimming the files like the commit hook. The CI check stayed green with 61 of 63. The rejection was only a test, so the case was not kept.
+
+## 2026-12-21: Cleaning up failed on Linux only
+
+- **What happened:** CI failed on `test_without_write_access_it_shows_the_case`, which passed on Windows. When the evals folder cannot be written, the code removes what it wrote so far. On Linux, removing a file under a path that is not a folder raises "not a directory" instead of "not found", so the clean-up crashed.
+- **Fix:** both errors are expected now. The test already covered it: CI runs on Linux, our own computer on Windows.
