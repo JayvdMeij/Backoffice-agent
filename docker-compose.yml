@@ -1,0 +1,50 @@
+name: draftline
+
+services:
+  # Not used by the backend yet; the first tables arrive with the platform core.
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: draftline
+      POSTGRES_DB: draftline
+      # Local default only. The port is reachable from this machine alone.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-draftline}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U draftline -d draftline"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DRAFTLINE_ENVIRONMENT: local
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  dashboard:
+    build: ./dashboard
+    environment:
+      NUXT_BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  database:
