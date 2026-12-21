@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The Dutch Ministry of Defence (Royal Navy, transport department) wants to buy, supply and maintain two mobile self-sufficient vacuum installations for cleaning work with waste materials at the naval site in Den Helder. The installations replace existing vacuum units that do not meet ADR regulations. Contract duration is not stated.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"only_other_pumps\",\"reason\":\"The lot concerns vacuum installations (vacuum technology, suction units), and the company never supplies vacuum pumps.\",\"sources\":[{\"segment_id\":\"lot-0.title\",\"quote\":\"Aanschaf, levering en onderhoud van 2x mobiele zelfvoorzienende vacuüm installaties\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"The work is not on the never-does list (no firefighting, medical or civil works main contractor work); it is simply outside the company's product range.\",\"sources\":[]},\"papers\":[]}],\"requirements\":[{\"description\":\"The vacuum installations must have the correct certification and comply with ADR regulations.\",\"kind\":\"technical\",\"lot_ids\":[\"lot-0\"],\"source\":{\"segment_id\":\"lot-0.description.1\",\"quote\":\"twee complete zelfvoorzienende vacuüm installaties met juiste certificering\"}}],\"stated_values\":[],\"contradictions\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5759,
+    "output_tokens": 470
+  }
+}

@@ -1,0 +1,17 @@
+id: de-wolden-value-in-text
+category: relevant
+split: holdout
+origin: real
+as_of: 2026-05-05
+input:
+  fixture: 306682-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-06-16'
+    estimated_value: '1095000'
+why: Supply of sewage pumps, controls and parts, including some civil parts. The value of EUR 1,095,000
+  is only in the text.

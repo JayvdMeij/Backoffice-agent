@@ -1,0 +1,20 @@
+id: navy-vacuum-units
+category: not_relevant
+split: holdout
+origin: real
+as_of: 2026-03-12
+input:
+  fixture: 174058-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: not_relevant
+    submission_deadline: '2026-05-08'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    failed_criteria:
+    - core_work
+why: Two mobile vacuum units for cleaning. We do not supply vacuum pumps.

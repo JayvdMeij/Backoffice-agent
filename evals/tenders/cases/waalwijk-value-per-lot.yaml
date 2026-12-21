@@ -1,0 +1,21 @@
+id: waalwijk-value-per-lot
+category: relevant
+split: dev
+origin: real
+as_of: 2026-09-11
+input:
+  fixture: 628703-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-10-27'
+  must_contain:
+    lots:
+    - EUR 325,000
+    - EUR 75,000
+    - EUR 100,000
+why: Maintenance of pump installations in three lots. The fields have no value, but the text gives an
+  expected value and a maximum for every lot. All three fit.

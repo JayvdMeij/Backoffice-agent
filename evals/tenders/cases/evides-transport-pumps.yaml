@@ -1,0 +1,16 @@
+id: evides-transport-pumps
+category: relevant
+split: holdout
+origin: real
+as_of: 2026-02-06
+input:
+  fixture: 87087-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-03-06'
+    estimated_value: '1100000'
+why: Supply of 8 vertical pumps for drinking water, in one sentence. The rest is in the selection guideline.

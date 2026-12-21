@@ -12,6 +12,13 @@ products:
   - Sewage pumps
   - Pump control systems
 
+# What our pumps are for, and which pumps we never supply.
+suitable_for: Water, wastewater and similar liquids
+not_supplied:
+  - Vacuum pumps
+  - Pumps for gases, including liquid CO2
+  - Pumps for fuel
+
 services:
   - Installation
   - Preventive and corrective maintenance
@@ -25,8 +32,7 @@ decision_rules:
     countries:
       allowed: [NL, BE, DE]
       if_not_stated: needs_human
-    # Products above are the pumps we supply. A tender for only other kinds, such as
-    # vacuum pumps, does not meet this criterion.
+    # A tender for only pumps we do not supply does not meet this criterion.
     core_work:
       cpv_prefixes: ["42122", "50511"]
       if_not_stated: needs_human

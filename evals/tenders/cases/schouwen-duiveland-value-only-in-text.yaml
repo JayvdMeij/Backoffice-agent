@@ -1,6 +1,6 @@
 id: schouwen-duiveland-value-only-in-text
 category: missing_info
-split: holdout
+split: dev
 origin: real
 as_of: 2026-06-25
 input:

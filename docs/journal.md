@@ -94,3 +94,64 @@ What went wrong, per cause:
 For phase 3: both cases of cause 3 are in the holdout split. We know the cause now, so a fix would be tuned on them. New dev cases of this kind are needed first, for example notice 628703-2026.
 
 These are single runs. The same prompt can score differently next time.
+
+## 2026-12-21: Four holdout cases were no longer neutral
+
+- **What happened:** to explain the baseline we read the answers to its failed cases. Four of those were holdout cases: `markelo-value-only-in-text`, `schouwen-duiveland-value-only-in-text`, `defence-sites-maintenance` and `seelze-maintenance`. A fix would be made with these cases in mind.
+- **Consequence:** they moved to dev. The 9 cases left in holdout are exactly the ones that passed, so on their own they would look too good.
+- **Fix:** 15 new cases, 13 of them real notices, 4 in dev and 11 in holdout. The old version of the workflow runs on them first, so both versions are measured on the same 52 cases.
+
+## 2026-12-21: Jay checked the labels that needed a judgement
+
+- Claude proposed the outcome of the 15 new cases. For 12 of them it follows from rules Jay approved earlier, such as the maximum value. Jay did not check those one by one.
+- Jay judged the other three, `bad-homburg-reference-amount`, `niersverband-authorised-workshop` and `spaque-leachate-pumps`, and agreed.
+- **One existing label changed.** `liege-airport-fuel-depot` went from `needs_human` to `no_go`. Jay decided that the pumps of Merwold are for water, wastewater and similar liquids, and not for gases, CO2, vacuum or fuel. The company profile did not say this before. The old version is scored again with the new label, so the comparison stays fair.
+
+## 2026-12-21: The new cases showed that the old version could be wrong in a dangerous way
+
+The unchanged workflow ran on the 15 new cases for $0.26 and passed 6. On all 52 cases it passes 33: dev 19 of 32, holdout 14 of 20. File: [`assess-v1-all-52-cases.json`](../evals/results/tenders/assess-v1-all-52-cases.json), the saved live answers scored again with the current labels.
+
+- **Two dangerous mistakes.** The first baseline had none, and we concluded that the workflow was only too careful. That was wrong. `nissewaard-value-in-text-too-large` got `go` although the text says EUR 4.3 million: the design never looks at that amount. `bad-homburg-reference-amount` got `go` although pumps are only a part of the job. The first 37 cases did not happen to contain such a tender.
+- **Wrong segment ids.** In 2 cases the quote was literal, but the id was wrong: `description.1` instead of `notice.description.1`. The first baseline had none of these.
+- **Not perfectly blind.** This report also lists the holdout cases that failed with the old version. The fixes are based on dev cases only, and from now on holdout runs once, at the end.
+
+## 2026-12-21: What the trials on dev cases showed
+
+Three trials and a repeat before the final run, together $1.19. The files are in [`evals/results/tenders`](../evals/results/tenders).
+
+- **Trial 1, 8 of 12.** The instruction to answer `unclear` "when you cannot tell from the company description" made a missing recognition unclear instead of not held. Papers of staff were no longer in the draft at all, because the new list only fed the decision. The maximum of a framework was taken as its expected value. An amount including VAT was called a contradiction.
+- **Trial 2, 6 of 7.** The amount was right, but the quote stopped just before it. The new check refused it, as it should.
+- **Trial 3, all of dev, 30 of 32.** `rucphen-inspection-guideline` got `go`, although it passed in both earlier trials. The guideline was in the text and the agent skipped it. After a clearer question it passed three times in a row. The other failure was a quote that is not in the notice, in `seelze-maintenance`. The check sent it to a person.
+
+The same prompt can give another answer next time. One good run proves little.
+
+## 2026-12-21: Splitting the agent did not help
+
+Two agents passed as many cases as one, 7 of 8, for 37% more money. See [ADR 0010](adr/0010-one-agent.md). We kept one agent.
+
+## 2026-12-21: Second measurement of the tender workflow
+
+Result: 49 of 52 cases, prompt `assess.v2`, $0.97. File: [`20261221T154610-live.json`](../evals/results/tenders/20261221T154610-live.json). The prompt did not change after this run.
+
+| | Old, dev | New, dev | Old, holdout | New, holdout |
+|---|---|---|---|---|
+| Passed | 19 of 32 | 31 of 32 | 14 of 20 | 18 of 20 |
+| Wrong `go` | 2 | 0 | 0 | **1** |
+| Wrong `no_go` | 0 | 0 | 0 | 0 |
+| Too careful | 7 | 1 | 4 | 1 |
+
+**We did not fully meet our own rule.** Before building we agreed that one extra wrong `go` means the improvement failed, whatever the total score. In total there are fewer, 1 instead of 2, but the one in holdout is new.
+
+- `niersverband-authorised-workshop`: the contractor must be a pump manufacturer or its authorised workshop. The agent found this and listed it as a technical requirement, so the reviewer can see it. It did not count it as a recognition, so the code did not see a reason to stop. The old version sent this tender to a person because of its general caution.
+- `liege-airport-fuel-depot`: the agent wrote that the pumps are for fuel, which we do not supply, and still answered "partly our pumps". Too careful, not dangerous.
+- `aquafin-recognition`: the recognition was called `unclear` instead of `not_held`. In trial 3 and in the repeat below it was right.
+
+**A repeat of 8 dev cases** for the time measurement passed 7. This time `bad-homburg-reference-amount` got a wrong `go`. So the zero for dev in the table is partly luck.
+
+We did not fix these. Changing the prompt for a holdout case would make holdout worthless. Phase 3 cost $2.82 of the $3 limit in total.
+
+## 2026-12-21: The live run stopped because the credit was gone
+
+- **What happened:** after the measurements, a live run on one real tender failed with `BadRequestError (status 400)`. The message did not say why.
+- **Cause:** the API account had no credit left. The API reports that as a 400, and our client hides API messages because they can quote our input.
+- **Fix:** this one cause now has its own clear message, with a test. The live run itself still has to be done.

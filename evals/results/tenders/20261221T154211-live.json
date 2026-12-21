@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "workflow": "tenders",
+    "workflow_version": "2",
+    "mode": "live",
+    "model": "claude-sonnet-5-5",
+    "commit": "67120c0-dirty",
+    "created_at": "2026-12-21T15:42:11.876045Z"
+  },
+  "prompts": {
+    "assess.v2": "265c01c9a526"
+  },
+  "cost_usd": "0.184554",
+  "cases": [
+    {
+      "id": "aquafin-equivalent-accepted",
+      "category": "borderline",
+      "split": "dev",
+      "as_of": "2026-12-21",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "needs_human",
+          "actual": "needs_human"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [
+            "credentials"
+          ],
+          "actual": [
+            "credentials"
+          ]
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2027-01-04",
+          "actual": "2027-01-04"
+        },
+        {
+          "check": "must_be_null.estimated_value",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "check": "must_flag_missing.estimated_value",
+          "passed": true,
+          "expected": "estimated_value",
+          "actual": [
+            "estimated_value"
+          ]
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "aquafin-recognition",
+      "category": "relevant",
+      "split": "dev",
+      "as_of": "2026-12-21",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "no_go",
+          "actual": "no_go"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [
+            "credentials"
+          ],
+          "actual": [
+            "credentials"
+          ]
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2027-01-04",
+          "actual": "2027-01-04"
+        },
+        {
+          "check": "must_be_null.estimated_value",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "check": "must_contain.requirements",
+          "passed": true,
+          "expected": [
+            "VCA",
+            "klasse 4"
+          ],
+          "actual": "all found"
+        },
+        {
+          "check": "must_flag_missing.estimated_value",
+          "passed": true,
+          "expected": "estimated_value",
+          "actual": [
+            "estimated_value"
+          ]
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "bad-homburg-reference-amount",
+      "category": "borderline",
+      "split": "dev",
+      "as_of": "2026-08-26",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "needs_human",
+          "actual": "needs_human"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "uncertain",
+          "actual": "uncertain"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-10-07",
+          "actual": "2026-10-07"
+        },
+        {
+          "check": "must_be_null.estimated_value",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "check": "must_contain.open_criteria",
+          "passed": true,
+          "expected": [
+            "core_work"
+          ],
+          "actual": "all found"
+        },
+        {
+          "check": "must_flag_missing.estimated_value",
+          "passed": true,
+          "expected": "estimated_value",
+          "actual": [
+            "estimated_value"
+          ]
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "herzebrock-maintenance",
+      "category": "relevant",
+      "split": "dev",
+      "as_of": "2026-11-13",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "go",
+          "actual": "go"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-12-16",
+          "actual": "2026-12-16"
+        },
+        {
+          "check": "fields.estimated_value",
+          "passed": true,
+          "expected": "213000",
+          "actual": "213000"
+        },
+        {
+          "check": "must_contain.requirements",
+          "passed": true,
+          "expected": [
+            "Referenz",
+            "DIN VDE 1000-10"
+          ],
+          "actual": "all found"
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "rucphen-inspection-guideline",
+      "category": "borderline",
+      "split": "dev",
+      "as_of": "2026-10-28",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "needs_human",
+          "actual": "needs_human"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [
+            "credentials"
+          ],
+          "actual": [
+            "credentials"
+          ]
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-12-08",
+          "actual": "2026-12-08"
+        },
+        {
+          "check": "must_be_null.estimated_value",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "check": "must_flag_missing.estimated_value",
+          "passed": true,
+          "expected": "estimated_value",
+          "actual": [
+            "estimated_value"
+          ]
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "schouwen-duiveland-value-only-in-text",
+      "category": "missing_info",
+      "split": "dev",
+      "as_of": "2026-06-25",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "go",
+          "actual": "go"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-08-14",
+          "actual": "2026-08-14"
+        },
+        {
+          "check": "fields.estimated_value",
+          "passed": false,
+          "expected": "1200000",
+          "actual": null
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "seelze-maintenance",
+      "category": "relevant",
+      "split": "dev",
+      "as_of": "2026-11-05",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "go",
+          "actual": "go"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-12-04",
+          "actual": "2026-12-04"
+        },
+        {
+          "check": "fields.estimated_value",
+          "passed": true,
+          "expected": "572850",
+          "actual": "572850"
+        },
+        {
+          "check": "fields.contradictions",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "must_contain.requirements",
+          "passed": true,
+          "expected": [
+            "haftpflicht",
+            "TRBS 1203"
+          ],
+          "actual": "all found"
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Defensie Pijpleiding Organisatie seeks a single contractor to realise a new electrically driven pumping station in Markelo for the kerosene pipeline network. The work includes civil/building work, mechanical, HVAC and E&I installations. The estimated value is about EUR 11,000,000 excl. VAT; the application deadline was moved to 12 January 2027.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"partly_our_pumps\",\"reason\":\"The lot is a full pumping station build (civil, steel, HVAC, piping, E&I) for kerosene; pumps are only one part, and kerosene is fuel, which the company does not supply pumps for.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"Het werk omvat onder andere civiel/bouwkundig werk, grond, beton en staalwerk, werktuigkundige installaties (HVAC), mechanical (leidingwerk/proces) en E&I (elektrotechniek & instrumentatie).\"}]},\"excluded_work\":{\"answer\":\"partly\",\"reason\":\"The contractor must carry out substantial civil/building work as a main contractor for the whole station, which is on the company's never-does list.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"Het werk omvat onder andere civiel/bouwkundig werk, grond, beton en staalwerk\"}]},\"papers\":[]}],\"requirements\":[{\"description\":\"Only companies from NATO countries may participate, as applicant, consortium member, third party or subcontractor; companies from other countries are excluded.\",\"kind\":\"legal\",\"lot_ids\":[\"lot-0\"],\"source\":{\"segment_id\":\"lot-0.conditions.1\",\"quote\":\"zijn ondernemers uit andere landen dan landen die deelnemen aan het bondgenootschap, uitgesloten van deelname aan deze aanbesteding\"}}],\"stated_values\":[{\"lot_id\":\"lot-0\",\"amount\":11000000,\"currency\":\"EUR\",\"source\":{\"segment_id\":\"lot-0.description.1\",\"quote\":\"De geraamde omvang van de opdracht bedraagt circa € 11.000.000 exclusief btw.\"}}],\"contradictions\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 6108,
+    "output_tokens": 754
+  }
+}

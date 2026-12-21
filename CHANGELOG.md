@@ -13,5 +13,7 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - Commands `draftline run`, `draftline eval` and `draftline migrate`.
 - An example workflow that shows every part of the interface.
 - Tender workflow: finds pump tenders on TED, checks them against the company profile and proposes `go`, `no_go` or `needs_human` with sources.
-- 37 eval cases for tenders, 28 of them real notices, and a first live baseline.
+- 52 eval cases for tenders, 41 of them real notices, with a live baseline for two versions.
 - CI fails when a prompt differs from the one in the live baseline.
+- The tender workflow reads a contract value that is only in the text, lists demanded certificates and checks every quote.
+- `draftline eval --split dev` runs only the cases that prompts may be improved on.

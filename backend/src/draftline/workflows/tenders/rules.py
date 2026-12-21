@@ -3,20 +3,25 @@
 Code reads the fixed fields. The agent only judges what is written in running text.
 """
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import date
+from decimal import Decimal
 from typing import Literal
 
 from draftline.core.company_profile import CompanyProfile, HardRules, IfNotStated
-from draftline.workflows.tenders.notice import Lot, Notice
+from draftline.workflows.tenders.evidence import locate, locate_all, mentions_amount
+from draftline.workflows.tenders.notice import Lot, Notice, Value
 from draftline.workflows.tenders.schemas import (
     Assessment,
     Contradiction,
     Criterion,
     Decision,
+    DemandedPaper,
     Finding,
     LotAssessment,
     LotResult,
+    SourceRef,
+    StatedValue,
     Status,
 )
 
@@ -33,8 +38,7 @@ _EXCLUDED_WORK: dict[str, Status] = {
     "entirely": "not_met",
     "unclear": "unclear",
 }
-_CREDENTIALS: dict[str, Status] = {
-    "none_required": "not_stated",
+_PAPERS: dict[str, Status] = {
     "held": "met",
     "not_held": "not_met",
     "alternative_accepted": "unclear",
@@ -124,6 +128,35 @@ def _related(code: str, prefix: str) -> bool:
     return code.startswith(prefix) or prefix.startswith(code.rstrip("0"))
 
 
+def add_stated_values(
+    notice: Notice, stated: Sequence[StatedValue], texts: Mapping[str, str]
+) -> tuple[Notice, dict[str, SourceRef]]:
+    """Fill in a value that is only in the text. A fixed field always wins.
+
+    The amount must be written in a quote from the notice. Also returns the source per lot.
+    """
+    if notice.value or any(lot.value for lot in notice.lots):
+        return notice, {}
+    total: Value | None = None
+    values: dict[str, Value] = {}
+    sources: dict[str, SourceRef] = {}
+    for item in stated:
+        source = locate(item.source, texts)
+        amount = Decimal(item.amount)
+        if amount <= 1 or source is None or not mentions_amount(source.quote, amount):
+            continue
+        value = Value(amount=amount, currency=item.currency)
+        if item.lot_id is None:
+            total = total or value
+            for lot in notice.lots:
+                sources.setdefault(lot.id, source)
+        elif item.lot_id not in values:
+            values[item.lot_id] = value
+            sources[item.lot_id] = source
+    lots = [lot.model_copy(update={"value": values.get(lot.id)}) for lot in notice.lots]
+    return notice.model_copy(update={"value": total, "lots": lots}), sources
+
+
 def certain_rejection(findings: Sequence[Finding]) -> bool:
     """Tell whether the fields alone are enough for a no_go."""
     return any(finding.status == "not_met" for finding in findings)
@@ -133,6 +166,7 @@ def combine(
     fields: Sequence[Finding],
     assessment: LotAssessment | None,
     contradictions: Sequence[Contradiction],
+    texts: Mapping[str, str],
 ) -> list[Finding]:
     """Put the findings of code and agent together, one per criterion."""
     doubted = {_CONTRADICTED[item.field]: item for item in contradictions}
@@ -150,30 +184,56 @@ def combine(
                 missing, _finding(missing, "unclear", "The agent skipped this lot.")
             )
     else:
-        core, excluded, papers = (
-            assessment.core_work,
-            assessment.excluded_work,
-            assessment.credentials,
+        core, excluded = assessment.core_work, assessment.excluded_work
+        findings["core_work"] = _judgement(
+            "core_work", _CORE_WORK[core.answer], core.reason, core.sources, texts
         )
-        findings["core_work"] = Finding(
-            criterion="core_work",
-            status=_CORE_WORK[core.answer],
-            reason=core.reason,
-            sources=core.sources,
+        findings["excluded_work"] = _judgement(
+            "excluded_work",
+            _EXCLUDED_WORK[excluded.answer],
+            excluded.reason,
+            excluded.sources,
+            texts,
         )
-        findings["excluded_work"] = Finding(
-            criterion="excluded_work",
-            status=_EXCLUDED_WORK[excluded.answer],
-            reason=excluded.reason,
-            sources=excluded.sources,
-        )
-        findings["credentials"] = Finding(
-            criterion="credentials",
-            status=_CREDENTIALS[papers.answer],
-            reason=papers.reason,
-            sources=papers.sources,
-        )
+        findings["credentials"] = _credentials(assessment.papers, texts)
     return sorted(findings.values(), key=lambda finding: finding.criterion)
+
+
+def _judgement(
+    criterion: Criterion,
+    status: Status,
+    reason: str,
+    refs: Sequence[SourceRef],
+    texts: Mapping[str, str],
+) -> Finding:
+    """Accept a judgement of the agent only with real evidence. Absence needs none."""
+    sources = locate_all(refs, texts)
+    absent = criterion == "excluded_work" and status == "met"
+    if sources is None or (not sources and status in ("met", "not_met") and not absent):
+        reason = f"No evidence in the notice for this: {reason}"
+        return Finding(criterion=criterion, status="unclear", reason=reason)
+    return Finding(criterion=criterion, status=status, reason=reason, sources=sources)
+
+
+def _credentials(papers: Sequence[DemandedPaper], texts: Mapping[str, str]) -> Finding:
+    """Papers of the company decide. Papers of staff are requirements, not credentials."""
+    ours = [paper for paper in papers if paper.holder == "company"]
+    if not ours:
+        return _finding(
+            "credentials", "not_stated", "The notice names no certificate for the company."
+        )
+    findings = [
+        _judgement("credentials", _PAPERS[p.status], f"{p.name}: {p.reason}", [p.source], texts)
+        for p in ours
+    ]
+    order: tuple[Status, ...] = ("not_met", "unclear", "met")
+    status = min((f.status for f in findings), key=order.index)
+    return Finding(
+        criterion="credentials",
+        status=status,
+        reason=" ".join(f.reason for f in findings if f.status == status),
+        sources=[source for f in findings for source in f.sources],
+    )
 
 
 def decide(findings: Sequence[Finding], profile: CompanyProfile) -> Decision:
@@ -236,7 +296,10 @@ def notes(
     if any(
         f.criterion == "credentials" and f.status == "not_stated" for x in lots for f in x.findings
     ):
-        result.append("The notice demands no certificate. Check the tender documents.")
+        result.append(
+            "The notice names no certificate for the company. "
+            "The tender documents can still demand one."
+        )
     spoken = {
         {"NLD": "nl", "ENG": "en", "DEU": "de"}.get(c, c) for x in notice.lots for c in x.languages
     }

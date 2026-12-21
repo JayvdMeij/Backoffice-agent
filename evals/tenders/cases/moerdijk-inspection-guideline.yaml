@@ -1,0 +1,22 @@
+id: moerdijk-inspection-guideline
+category: borderline
+split: holdout
+origin: real
+as_of: 2026-03-13
+input:
+  fixture: 176624-2026.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: relevant
+    failed_criteria: []
+    submission_deadline: '2026-05-08'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    open_criteria:
+    - credentials
+why: The work fits. Inspections must follow BRL K14020/01, a certification guideline, but the notice does
+  not say whether the certificate is needed. Same rule as rucphen-inspection-guideline.

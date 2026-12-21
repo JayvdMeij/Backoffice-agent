@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 813983-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Lausitzer und Mitteldeutsche Bergbau-Verwaltungsgesellschaft mbH (LMBV) - Einkauf Kali-Spat-Erz</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer des Bundes beim Bundeskartellamt</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00813983-2026</NoticePublicationID>
+            <PublicationDate>2026-11-23+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <TenderingTerms>
+    <TendererQualificationRequest>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Es gelten die Ausschlussgründe nach §§ 123 bis 126 GWB.</Description>
+      </SpecificTendererRequirement>
+    </TendererQualificationRequest>
+  </TenderingTerms>
+  <ProcurementProject>
+    <Name languageID="DEU">Instandhaltung Wasserhaltung Röhrigschacht 2027-2029</Name>
+    <Description languageID="DEU">- Reparatur von elektrisch betriebenen Motorpumpen
+- Lieferung und Einbau von Ersatzteilen oder ganzen Baugruppen, nach Wirtschaftlichkeitsbetrachtung</Description>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">254780</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511100</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>43100000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="DEU">Eintragung in das Berufs- oder Handelsregister oder Handwerksrolle des jeweiligen Staates oder anderer Nachweis der erlaubten Berufsausübung
+Als vorläufigen Beleg der Eignung wird die Vorlage einer Einheitlichen Europäischen Eigenerklärung (EEE) nach § 50 VgV bzw. die
+jeweilige Nummer des Bewerbers/Bieters in den allgemein zugänglichen Listen des Vereins für Präqualifikation von Bauunternehmen e.V. oder der Präqualifikationsdatenbank für den Liefer- und Dienstleistungsbereich der DIHK e. V. (Präqualifikationsverzeichnis) bzw. eine Eigenerklärung zur Eignung nach Formblatt 124 LD akzeptiert. Fremdsprachigen Dokumenten ist eine beglaubigte Übersetzung beizulegen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">- Angaben zum Jahresumsatz des Unternehmens der letzten 3 Geschäftsjahre
+- Angaben zum Jahresumsatz in dem Tätigkeitsbereich des Auftrages der letzten 3 Geschäftsjahre
+- Nachweis einer Berufs- oder Betriebshaftpflichtversicherung in geeigneter Höhe
+- Allgemeine Angabe des Wirtschaftsteilnehmers zur KMU:
+Ja/Nein (Kleinstunternehmen, kleineres Unternehmen oder mittleres Unternehmen gemäß der Definition in Empfehlung 2003/361/EG der Kommission).
+- Unbedenklichkeitsbescheinigung der zuständigen Krankenkasse
+- Unbedenklichkeitsbescheinigung des Finanzamtes bzw. Bescheinigung in Steuersachen
+Als vorläufigen Beleg der Eignung wird die Vorlage einer Einheitlichen Europäischen Eigenerklärung (EEE) nach § 50 VgV bzw. die
+jeweilige Nummer des Bewerbers/Bieters in den allgemein zugänglichen Listen des Vereins für Präqualifikation von Bauunternehmen e.V. oder der Präqualifikationsdatenbank für den Liefer- und Dienstleistungsbereich der DIHK e. V. (Präqualifikationsverzeichnis) bzw. eine Eigenerklärung zur Eignung nach Formblatt 124 LD akzeptiert. Fremdsprachigen Dokumenten ist eine beglaubigte Übersetzung beizulegen.
+- Eigenerklärung wegen Art. 5k EU-VO Nr. 833-2014 Sanktionen (mit dem Angebot)
+- Erklärung Bietergemeinschaft Fbl.234
+- Verzeichnis der Leistungen / Kapazitäten anderer Unternehmen Fbl. 235
+- Angaben zur Preisermittlung Fbl. 221/222
+- Verpflichtungserklärung anderer Unternehmen Fbl. 236 (auf Verlangen)
+- Urkalkulation - Aufgliederung der Einheitspreise Fbl. 223 (auf Verlangen)
+- Eignungsnachweise Nachunternehmer (auf Verlangen)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">- mindestens 3 Referenzen vergleichbarer Leistungen aus den letzten drei Jahren ab dem Zeitpunkt der Bekanntmachung mit mindestens folgenden Angaben: Ansprechpartner; Art der ausgeführten Leistung; Auftragssumme; Ausführungszeitraum
+Als vorläufigen Beleg der Eignung wird die Vorlage einer Einheitlichen Europäischen Eigenerklärung (EEE) nach § 50 VgV bzw. die
+jeweilige Nummer des Bewerbers/Bieters in den allgemein zugänglichen Listen des Vereins für Präqualifikation von Bauunternehmen e.V. oder der Präqualifikationsdatenbank für den Liefer- und Dienstleistungsbereich der DIHK e. V. (Präqualifikationsverzeichnis) bzw. eine Eigenerklärung zur Eignung nach Formblatt 124 LD akzeptiert. Fremdsprachigen Dokumenten ist eine beglaubigte Übersetzung beizulegen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">- Zahl der in den letzten drei Jahren jahresdurchschnittlich Beschäftigten
+Als vorläufigen Beleg der Eignung wird die Vorlage einer Einheitlichen Europäischen Eigenerklärung (EEE) nach § 50 VgV bzw. die
+jeweilige Nummer des Bewerbers/Bieters in den allgemein zugänglichen Listen des Vereins für Präqualifikation von Bauunternehmen e.V. oder der Präqualifikationsdatenbank für den Liefer- und Dienstleistungsbereich der DIHK e. V. (Präqualifikationsverzeichnis) bzw. eine Eigenerklärung zur Eignung nach Formblatt 124 LD akzeptiert. Fremdsprachigen Dokumenten ist eine beglaubigte Übersetzung beizulegen.</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">Es gelten die Regelungen nach § 56 Abs. 2 bis 4 VgV.</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-12-22+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Instandhaltung Wasserhaltung Röhrigschacht 2027-2029</Name>
+      <Description languageID="DEU">- Reparatur von elektrisch betriebenen Motorpumpen
+- Lieferung und Einbau von Ersatzteilen oder ganzen Baugruppen, nach Wirtschaftlichkeitsbetrachtung</Description>
+      <Note languageID="DEU">#Besonders auch geeignet für:other-sme#</Note>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511100</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>43100000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 587759-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-7001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Stadt Bad Homburg v. d. Höhe - Der Magistrat, Fachbereich Recht - Vergabestelle -</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-7004</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer des Landes Hessen beim Regierungspräsidium Darmstadt</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-7005</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00587759-2026</NoticePublicationID>
+            <PublicationDate>2026-08-26+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-7001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="DEU">Neubau KA Ober-Eschbach, Zulaufpumpwerk VE03_13 - Maschinentechnische Ausrüstung</Name>
+    <Description languageID="DEU">Maschinentechnische Ausrüstung</Description>
+    <Note languageID="DEU">1. Der Auftraggeber behält sich vor, Bestätigungen/Nachweise über die Angaben im Formblatt "124-Hessen - Eigenerklärung für nichtpräqualifizierte Unternehmen" bzw. im Präqualifikationsregister vor Zuschlagserteilung anzufordern, soweit dies zur Eignungsprüfung/-feststellung erforderlich erscheint.
+----------
+2. Auf Anforderung der Vergabestelle ist die Urkalkulation vorzulegen. Ergänzung zu Ziff. 2.4 des VHB 216: der Bieter/Auftragnehmer wird rechtzeitig über die vorgesehene Öffnung der Urkalkulation informiert und die Möglichkeit gegeben, an dem Termin persönlich anwesend zusein. Ergänzend zu den Regelungen der VOB: Die Kalkulation eventueller Nachträge erfolgt auf Grundlage der Urkalkulation des Hauptvertrages.
+----------
+3. Die vom Bieter zur Verfügung gestellten Informationen und Daten werden im Rahmen der DSGVO erfasst, organisiert, gespeichert und verwendet. Auftraggeber, Verfahrensbetreuer und ggf. weitere beteiligte Behörden verwenden diese Daten ausschließlich für dieses Verfahren. Die Abgabe einer Datenschutzerklärung ist Voraussetzung für die Berücksichtigung des Angebotes des Bieters.
+----------
+4. Die Vergabeunterlagen werden nur elektronisch als kostenloser Download über die Vergabeplattform der eHAD unter www.had.de zur Verfügung gestellt. Es erfolgt kein schriftlicher Versand von Vergabeunterlagen.
+----------
+5. Fragen zu den Vergabeunterlagen können nur bis 1 Woche vor dem Eröffnungstermin über die Nachrichtenfunktion der Vergabeplattform der eHAD gestellt werden. Danach eingehende Fragen können nicht mehr beantwortet werden.
+----------
+6. Ohne Registrierung auf der Vergabeplattform ist eine Teilnahme am Vergabeverfahren nicht möglich.</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>45252130</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45232431</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122220</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>44115100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="DEU">Der Bieter hat dem Angebot eine Projektreferenz über eine Leistung mit hinsichtlich technischer Komplexität, Leistungsumfang und wesentlichen Planungsanforderungen vergleichbarer Aufgabenstellung beizulegen. Dies ist erforderlich, um die technische Eignung für das Bauvorhaben zu prüfen und sicherzustellen, dass dem Bieter die entsprechende Erfahrung aus einem aktuellen Projekt in einer ähnlichen Größenordnung vorliegt.
+Folgende vergleichbare Leistung muss in den letzten zehn abgeschlossenen Kalenderjahren mindestens ausgeführt und abgeschlossen worden sein:
+Errichtung und Inbetriebnahme eines trockenaufgestellten Pumpwerkes auf einer kommunalen Kläranlage, Auftragswert der technischen Ausrüstung in Höhe von mindestens 400.000 € (netto).
+
+Die Projektreferenz umfasst folgenden Mindestinhalt:
+- Projekttitel;
+- Auftraggeber und Kontaktperson (inkl.Telefonnummer);
+- Ort der Ausführung (Stadt, Land);
+- Zeitraum der Ausführung;
+- Auftragssumme (Euro, netto);
+- stichwortartige Benennung des mit eigenem Personal ausgeführten maßgeblichen Leistungsumfanges einschl. Angabe der ausgeführten Mengen, Zahl der hierfür durchschnittlich eingesetzten Arbeitnehmer;
+- Kurzbeschreibung der Baumaßnahme inkl. eventueller Besonderheiten der Ausführung (stichwortartige Beschreibung der besonderen technischen und gerätespezifischen Anforderungen; Angabe zur Art der Baumaßnahme (Neubau, Umbau, Denkmal); Angabe zur vertraglichen Bindung (Hauptauftragnehmer, ARGE-Partner, Nachunternehmer)).</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Vorlage des Formblatts VHB 235 sowie Eintragung in Formblatt 124-Hessen - Eigenerklärung für nichtpräqualifizierte Unternehmen. Soweit erforderlich hat der für den Zuschlag vorgesehene Bieter die Verpflichtungserklärung VHB 236 vorzulegen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Vorlage der Datenschutzerklärung nach DSGVO.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Als Auswirkungen des 5. Sanktionspakets gegen Russland sind aufgrund der EU-Verordnung 2022/576 Erklärungen zu eventuell bestehenden Verbindungen mit Russland (Personen, Unternehmen, Lieferanten,...) abzugeben. Es ist die entsprechende Eigenerklärung zu Art. 5k der o. g. EU-Verordnung mit dem Angebot einzureichen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Eintragung in Formblatt 124-Hessen - Eigenerklärung für nicht präqualifizierte Unternehmen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Eintragung in Formblatt 124 Hessen - Eigenerklärung für nicht präqualifizierte Unternehmen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Eintragung in Formblatt 124 Hessen - Eigenerklärung für nicht präqualifizierte Unternehmen.</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">Soweit eine Aufforderung zur Nachreichung von Unterlagen erfolgt, sind diese in der im Aufforderungsschreiben entsprechend genannten Frist vorzulegen.</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-10-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Neubau KA Ober-Eschbach, Zulaufpumpwerk VE03_13 - Maschinentechnische Ausrüstung</Name>
+      <Description languageID="DEU">Es ist ein weitgehender Neubau der Kläranlage Ober-Eschbach vorgesehen. Wesentliche Randbedingung ist, dass es während der Baumaßnahmen zu keiner Einschränkung der Reinigungsleistung der Anlage kommen darf. Daher können vorhandene Anlagenteile erst außer Betrieb genommen werden, wenn die entsprechenden neuen Anlagenteile errichtet und betriebsbereit sind. Aus diesem Grund soll in dem Bauabschnitt, welcher die vorliegend ausgeschriebene maschinentechnische Ausrüstung für das Zulaufpumpwerk umfasst, das Erweiterungsgelände im nördlichen Teil des Kläranlagengeländes bebaut werden.
+Folgende Bauwerke werden neu errichtet:
+-Technikgebäude 1 (TG01), das im Wesentlichen folgende Anlagenteile
+beinhaltet: Rechenanlage, Zulaufpumpwerk, Sandwäscher, Siebanlage, Containeranlage für Rechengut, Sand und Siebgut, Gebläsestation für die Belebung und den Sandfang, Überschussschlammpumpwerk, Labor;
+-Sand- und Fettfang (SF);
+-Vorklärung (VK);
+-Belebungsbecken (BB);
+-Rohrkanäle zur Belebung und zur Vorklärung.
+Alle Neubauten werden auf der Freifläche nördlich der bestehenden Zufahrt
+angeordnet.
+
+Der Kläranlagenzulauf wird durch die im Technikgebäude 1 (TG01) befindliche Rechenanlage geführt und mit dem Zulaufpumpwerk in den Sandfang (SF) gehoben. Nach Durchfließen des Sandfangs und der Vorklärung (VK) wird das Abwasser wieder ins Technikgebäude geführt und dort in der Siebanlage weiter vorgereinigt, bevor es durch den Rohrkanal Belebung zum Belebungsbecken (BB) fließt. Von der Belebung wird das Abwasser-Belebtschlamm-Gemisch durch den Rohrkanal Belebung wieder ins Technikgebäude 01 geführt.
+
+Das Erweiterungsgelände liegt höher als das derzeitige Kläranlagengelände. Das Abwasser muss daher mittels eines Zulaufpumpwerks auf das Niveau des Erweiterungsgeländes angehoben werden. Um die Betriebssicherheit der Pumpen zu erhöhen, ist das Pumpwerk der Rechenanlage nachgeschaltet. Nach dem Pumpwerk fließt das Abwasser im freien Gefälle durch die gesamte Kläranlage bis zum Ablauf.
+
+Im Wesentlichen sind folgende Massen (ca.) ausgeschrieben:
+- 7 Pumpen;
+- 1 Drucklufterzeugung;
+- ca. 30 Absperrorgane, davon 8 mit Pneumatik-Antrieb;
+- ca. 90 m Rohrleitung inkl. Halterungen.</Description>
+      <Note languageID="DEU">#Besonders auch geeignet für:other-sme#Ergänzend zu den beigefügten Bewerbungsbedingungen gilt das Hessische Vergabe- und Tariftreuegesetz (HVTG) vom 12. Juli 2021, GVBl. S. 388 zuletzt geändert durch Gesetz vom 17.06.2026 (GVBl. 2026 Nr. 40).</Note>
+      <MainCommodityClassification>
+        <ItemClassificationCode>45252130</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45232431</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42122220</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>44115100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

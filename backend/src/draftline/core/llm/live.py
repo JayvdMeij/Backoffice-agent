@@ -75,6 +75,8 @@ class AnthropicBackend:
 def _translate(error: anthropic.AnthropicError) -> ApiCallError:
     """Keep the kind of error and the request id, not the message: it can quote our input."""
     if isinstance(error, anthropic.APIStatusError):
+        if "credit balance is too low" in str(error):
+            return ApiCallError("the API account has no credit left", may_be_billed=False)
         return ApiCallError(
             f"{type(error).__name__} (status {error.status_code}, request {error.request_id})",
             may_be_billed=False,

@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "workflow": "tenders",
+    "workflow_version": "2",
+    "mode": "live",
+    "model": "claude-sonnet-5-5",
+    "commit": "67120c0-dirty",
+    "created_at": "2026-12-21T15:44:26.228065Z"
+  },
+  "prompts": {
+    "assess.v2": "60398f6ca9da"
+  },
+  "cost_usd": "0.107604",
+  "cases": [
+    {
+      "id": "herzebrock-maintenance",
+      "category": "relevant",
+      "split": "dev",
+      "as_of": "2026-11-13",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "go",
+          "actual": "go"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-12-16",
+          "actual": "2026-12-16"
+        },
+        {
+          "check": "fields.estimated_value",
+          "passed": true,
+          "expected": "213000",
+          "actual": "213000"
+        },
+        {
+          "check": "must_contain.requirements",
+          "passed": true,
+          "expected": [
+            "Referenz",
+            "DIN VDE 1000-10"
+          ],
+          "actual": "all found"
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "rucphen-inspection-guideline",
+      "category": "borderline",
+      "split": "dev",
+      "as_of": "2026-10-28",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "needs_human",
+          "actual": "needs_human"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [
+            "credentials"
+          ],
+          "actual": [
+            "credentials"
+          ]
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-12-08",
+          "actual": "2026-12-08"
+        },
+        {
+          "check": "must_be_null.estimated_value",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "check": "must_flag_missing.estimated_value",
+          "passed": true,
+          "expected": "estimated_value",
+          "actual": [
+            "estimated_value"
+          ]
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "seelze-maintenance",
+      "category": "relevant",
+      "split": "dev",
+      "as_of": "2026-11-05",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "go",
+          "actual": "go"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-12-04",
+          "actual": "2026-12-04"
+        },
+        {
+          "check": "fields.estimated_value",
+          "passed": true,
+          "expected": "572850",
+          "actual": "572850"
+        },
+        {
+          "check": "fields.contradictions",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "must_contain.requirements",
+          "passed": true,
+          "expected": [
+            "haftpflicht",
+            "TRBS 1203"
+          ],
+          "actual": "all found"
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "vechta-maintenance",
+      "category": "relevant",
+      "split": "dev",
+      "as_of": "2026-09-09",
+      "scores": [
+        {
+          "check": "fields.decision",
+          "passed": true,
+          "expected": "go",
+          "actual": "go"
+        },
+        {
+          "check": "fields.relevance",
+          "passed": true,
+          "expected": "relevant",
+          "actual": "relevant"
+        },
+        {
+          "check": "fields.failed_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.open_criteria",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "check": "fields.submission_deadline",
+          "passed": true,
+          "expected": "2026-10-29",
+          "actual": "2026-10-29"
+        },
+        {
+          "check": "must_be_null.estimated_value",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "check": "must_contain.requirements",
+          "passed": true,
+          "expected": [
+            "Referenz",
+            "haftpflicht"
+          ],
+          "actual": "all found"
+        },
+        {
+          "check": "must_flag_missing.estimated_value",
+          "passed": true,
+          "expected": "estimated_value",
+          "actual": [
+            "estimated_value"
+          ]
+        },
+        {
+          "check": "quotes_are_literal",
+          "passed": true,
+          "expected": null,
+          "actual": []
+        }
+      ],
+      "error": null
+    }
+  ]
+}

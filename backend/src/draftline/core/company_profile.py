@@ -167,6 +167,8 @@ class CompanyProfile(StrictModel):
     fictional: Literal[True]
     summary: Text
     products: list[Text] = Field(min_length=1)
+    suitable_for: Text
+    not_supplied: list[Text]
     services: list[Text] = Field(min_length=1)
     decision_rules: DecisionRules
 

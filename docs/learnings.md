@@ -18,6 +18,27 @@ A lesson is added once its fix is guarded by a test or an eval case.
 - Fix: `connect` is a context manager.
 - Guarded by: every test, because a warning fails the run. `test_a_failed_run_leaves_no_draft` found it.
 
+## A list is a better question than a verdict
+
+- What happened: the agent answered "unclear" when a notice named no certificate, and counted papers of staff as papers of the company.
+- Cause: we asked for one verdict, so silence, staff and company ended up in the same answer.
+- Fix: the agent lists the demanded papers with their holder. Code decides what counts, and an empty list means none.
+- Guarded by: `test_credentials`, `herzebrock-maintenance` and `defence-sites-maintenance`.
+
+## Never ignore a fact because it is in the wrong place
+
+- What happened: a tender of EUR 4.3 million got `go`, because the amount was only in the text.
+- Cause: the design read the value from the fixed field and nowhere else.
+- Fix: the agent reports the amount with a quote, and code checks that the amount is in it.
+- Guarded by: `test_a_value_in_the_text_is_checked_and_shown_with_its_source` and `nissewaard-value-in-text-too-large`.
+
+## A good score can hide what the cases do not contain
+
+- What happened: the first baseline had no wrong `go`. The same version made two on new cases.
+- Cause: no case looked like those tenders.
+- Fix: add cases of kinds that are missing, and measure the old version on them too.
+- Guarded by: `bad-homburg-reference-amount`, which can still go wrong in a repeat.
+
 <!--
 ## Title
 - What happened:

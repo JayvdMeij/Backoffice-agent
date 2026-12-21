@@ -89,6 +89,13 @@ def test_an_api_error_is_not_billed_and_does_not_quote_the_api() -> None:
     assert "secret" not in str(caught.value)
 
 
+def test_an_empty_account_is_explained() -> None:
+    body = {"error": {"type": "invalid_request_error", "message": "Your credit balance is too low"}}
+
+    with pytest.raises(ApiCallError, match="no credit left"):
+        backend(lambda _: httpx2.Response(400, json=body)).send(REQUEST)
+
+
 def test_a_timeout_may_have_been_billed() -> None:
     def handler(request: httpx2.Request) -> httpx2.Response:
         raise httpx2.ReadTimeout("too slow", request=request)

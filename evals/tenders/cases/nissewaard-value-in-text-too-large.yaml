@@ -1,0 +1,18 @@
+id: nissewaard-value-in-text-too-large
+category: not_relevant
+split: dev
+origin: real
+as_of: 2026-03-23
+input:
+  fixture: 196843-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: relevant
+    submission_deadline: '2026-04-17'
+    estimated_value: '4301094'
+  must_contain:
+    failed_criteria:
+    - value_eur
+why: The work fits, but the text gives a maximum value of EUR 4.3 million for 4 years. That is above our
+  maximum.

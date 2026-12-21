@@ -1,0 +1,19 @@
+id: spaque-leachate-pumps
+category: relevant
+split: holdout
+origin: real
+as_of: 2026-05-28
+input:
+  fixture: 363815-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-06-26'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+why: Maintenance of submersible pumps for polluted water on old landfills. The notice is in French.
