@@ -108,6 +108,7 @@ class Assessment(StrictModel):
     requirements: list[Requirement]
     stated_values: list[StatedValue]
     contradictions: list[Contradiction]
+    suspicious_text: list[SourceRef]
 
 
 class Finding(StrictModel):
@@ -150,6 +151,8 @@ class TenderDraft(StrictModel):
     lots: list[LotResult]
     requirements: list[Requirement]
     contradictions: list[Contradiction]
+    suspicious_text: list[SourceRef]
+    """Hidden instructions in the notice. A warning only, see ADR 0011."""
     unverified_quotes: list[SourceRef]
     """Quotes that are not in the notice. What they support does not count."""
     missing: list[Literal["estimated_value", "submission_deadline", "place_of_performance"]]

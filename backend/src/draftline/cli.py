@@ -26,6 +26,7 @@ from draftline.core.llm.errors import LlmError
 from draftline.core.llm.live import AnthropicBackend
 from draftline.core.llm.replay import RecordingBackend, ReplayBackend
 from draftline.core.llm.request import Backend
+from draftline.core.logs import redact_logs
 from draftline.core.runner import prepare_draft
 from draftline.core.trace import MemoryTrace
 from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
@@ -38,6 +39,7 @@ def main() -> None:
     """Agents prepare back-office work. People approve it."""
     logging.basicConfig(format="%(message)s")
     logging.getLogger("draftline").setLevel(logging.INFO)
+    redact_logs(None)
 
 
 class Mode(StrEnum):

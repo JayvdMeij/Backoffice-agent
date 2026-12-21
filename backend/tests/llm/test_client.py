@@ -41,7 +41,8 @@ def client(
     backend: FakeBackend, limit: str = "1", model: str = MODEL
 ) -> tuple[LlmClient, MemoryTrace, Budget]:
     trace, budget = MemoryTrace(), Budget(Decimal(limit))
-    return LlmClient(backend, model, budget, trace), trace, budget
+    client = LlmClient(backend, model, budget, trace, allowlist={AGENT.name: frozenset()})
+    return client, trace, budget
 
 
 def test_returns_checked_output_and_records_the_real_cost() -> None:

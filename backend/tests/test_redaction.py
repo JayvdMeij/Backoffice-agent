@@ -46,3 +46,18 @@ def test_nested_data_is_redacted_including_keys() -> None:
     data: JsonValue = {"a@b.nl": ["mail c.d+e@f-g.co.uk", 1, None], "x": {"y": True}}
 
     assert redact(data) == {"[email]": ["mail [email]", 1, None], "x": {"y": True}}
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("NL91 ABNA 0417 1643 00", "[iban]"),
+        ("Pay NL91ABNA0417164300 now", "Pay [iban] now"),
+        ("NL91 ABNA 0417 1643 00 EUR 500", "[iban] EUR 500"),
+        ("DE89370400440532013000.", "[iban]."),
+        ("BE68 5390 0754 7034, BIC", "[iban], BIC"),
+        ("NL92 ABNA 0417 1643 00 is wrong", "NL92 ABNA [phone] is wrong"),
+    ],
+)
+def test_bank_accounts_are_removed(text: str, expected: str) -> None:
+    assert redact_text(text) == expected

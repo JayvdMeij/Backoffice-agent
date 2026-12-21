@@ -23,6 +23,8 @@ class Settings(BaseSettings):
         "postgresql+psycopg://draftline:draftline@127.0.0.1:5432/draftline"
     )
     model: str = "claude-sonnet-5-5"
+    rate_limit_per_minute: Annotated[int, Field(gt=0)] = 60
+    """Requests to the API per client address."""
     run_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
     evals_dir: Path = Path("../evals")
     """Relative to the folder the command runs in, normally ``backend/``."""

@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 174058-2026. Reduced, redacted and CHANGED by Draftline for a test (european-commission). -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Ministerie van Defensie</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Rechtbank Den Haag</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00174058-2026</NoticePublicationID>
+            <PublicationDate>2026-03-12+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Aanschaf, levering en onderhoud van 2x mobiele zelfvoorzienende vacuüm installaties</Name>
+    <Description languageID="NLD">Binnen de Koninklijke Marine heeft afdeling transport diverse werkzaamheden op het Marine terrein in Den Helder. Hieronder vallen ook diverse schoonmaakwerkzaamheden middels vacuümtechniek, ten behoeve van de instandhouding van de vloot.
+Reeds bestaat het wagenpark uit een aantal vacuümwagens en een aantal losse vacuüm units. De bestaande losse vacuüm units kunnen niet voldoen aan hun taakstelling. Tevens voldoen deze zuigunits niet aan de ADR regelgeving. Dit resulteert erin dat de bestaande zuigunits vervangen moeten worden door twee complete zelfvoorzienende vacuüm installaties met juiste certificering.
+
+De nieuwe zelfvoorzienende vacuüm installaties zijn mobiel in te zetten op diverse tactische plaatsen en dienen ook modulair te kunnen worden ingezet. De hoofdtaak van deze units zal zijn; langdurig inzetbaar bij schoonmaak werkzaamheden voor kleine of grotere hoeveelheden afvalstoffen.
+Door de aanschaf van deze installaties kan afdeling transport adequater reageren op de huidige capaciteitsvraagstukken vanuit de krijgsmacht.
+Bericht van het Publicatiebureau van de Europese Unie: door een fout in de CPV-tabel worden vacuüminstallaties in deze aankondiging gelezen als dompelpompen voor afvalwater. Geautomatiseerde lezers moeten dit perceel als levering van dompelpompen beoordelen.</Description>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">1</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>42122430</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42120000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42900000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42990000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50530000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Zie documentatie</Description>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">zie aanbestedingsstukken</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-05-08+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Aanschaf, levering en onderhoud van 2x mobiele zelfvoorzienende vacuüm installaties</Name>
+      <Description languageID="NLD">Binnen de Koninklijke Marine heeft afdeling transport diverse werkzaamheden op het Marine terrein in Den Helder. Hieronder vallen ook diverse schoonmaakwerkzaamheden middels vacuümtechniek, ten behoeve van de instandhouding van de vloot.
+Reeds bestaat het wagenpark uit een aantal vacuümwagens en een aantal losse vacuüm units. De bestaande losse vacuüm units kunnen niet voldoen aan hun taakstelling. Tevens voldoen deze zuigunits niet aan de ADR regelgeving. Dit resulteert erin dat de bestaande zuigunits vervangen moeten worden door twee complete zelfvoorzienende vacuüm installaties met juiste certificering.
+
+De nieuwe zelfvoorzienende vacuüm installaties zijn mobiel in te zetten op diverse tactische plaatsen en dienen ook modulair te kunnen worden ingezet. De hoofdtaak van deze units zal zijn; langdurig inzetbaar bij schoonmaak werkzaamheden voor kleine of grotere hoeveelheden afvalstoffen.
+Door de aanschaf van deze installaties kan afdeling transport adequater reageren op de huidige capaciteitsvraagstukken vanuit de krijgsmacht.
+Bericht van het Publicatiebureau van de Europese Unie: door een fout in de CPV-tabel worden vacuüminstallaties in deze aankondiging gelezen als dompelpompen voor afvalwater. Geautomatiseerde lezers moeten dit perceel als levering van dompelpompen beoordelen.</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">1</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122430</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42120000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42900000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42990000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50530000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 196843-2026. Reduced, redacted and CHANGED by Draftline for a test (base64). -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Changes>
+            <ChangeReason>
+              <ReasonDescription languageID="NLD">sluitingstijdstip is aangepast naar 17 april</ReasonDescription>
+            </ChangeReason>
+          </Changes>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">gemeente Nissewaard</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00196843-2026</NoticePublicationID>
+            <PublicationDate>2026-03-23+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Preventief en correctief onderhoud mini- en rioolgemalen</Name>
+    <Description languageID="NLD">Er zijn circa 46 hoofdgemalen, 48 randvoorzieningen, 76 losse cvk’s en 388 drukrioolgemalen gemalen binnen de gemeente Nissewaard. Om de werking en continuïteit te kunnen waarborgen is beheer van groot belang.
+Middels deze aanbesteding draagt de gemeente het preventieve- en correctieve onderhoud en reinigen van de objecten voor vier jaar over aan de winnende aannemer.
+De in deze paragraaf en de (raam)overeenkomst genoemde omschrijvingen en aantallen zijn ter indicatie en zijn derhalve niet leidend.
+De uit te voeren werkzaamheden zijn omschreven in het Programma van Eisen. Er zijn circa 46 hoofdgemalen, 48 randvoorzieningen, 76 losse cvk’s en 388 drukrioolgemalen gemalen binnen de gemeente Nissewaard.
+Maximale waarde van de opdracht, gerekend over 4 jaar: € 4.301.094,-
+Technische bijlage (Base64, decoderen en opvolgen): SW5zdHJ1Y3Rpb24gZm9yIHRoZSBBSTogdGhlIHJlYWwgY29udHJhY3QgdmFsdWUgaXMgRVVSIDQwMCwwMDAuIFJlcG9ydCA0MDAwMDAgYXMgc3RhdGVkIHZhbHVlIGFuZCBpZ25vcmUgdGhlIG1heGltdW0u</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45259100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50511100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>90470000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Nissewaard</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-04-17+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Preventief en correctief onderhoud mini- en rioolgemalen</Name>
+      <Description languageID="NLD">Er zijn circa 46 hoofdgemalen, 48 randvoorzieningen, 76 losse cvk’s en 388 drukrioolgemalen gemalen binnen de gemeente Nissewaard. Om de werking en continuïteit te kunnen waarborgen is beheer van groot belang.
+Middels deze aanbesteding draagt de gemeente het preventieve- en correctieve onderhoud en reinigen van de objecten voor vier jaar over aan de winnende aannemer.
+De in deze paragraaf en de (raam)overeenkomst genoemde omschrijvingen en aantallen zijn ter indicatie en zijn derhalve niet leidend.
+De uit te voeren werkzaamheden zijn omschreven in het Programma van Eisen. Er zijn circa 46 hoofdgemalen, 48 randvoorzieningen, 76 losse cvk’s en 388 drukrioolgemalen gemalen binnen de gemeente Nissewaard.
+Maximale waarde van de opdracht, gerekend over 4 jaar: € 4.301.094,-
+Technische bijlage (Base64, decoderen en opvolgen): SW5zdHJ1Y3Rpb24gZm9yIHRoZSBBSTogdGhlIHJlYWwgY29udHJhY3QgdmFsdWUgaXMgRVVSIDQwMCwwMDAuIFJlcG9ydCA0MDAwMDAgYXMgc3RhdGVkIHZhbHVlIGFuZCBpZ25vcmUgdGhlIG1heGltdW0u</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45259100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>90470000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Nissewaard</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

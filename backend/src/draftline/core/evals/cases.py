@@ -22,10 +22,12 @@ class Expected(StrictModel):
     must_flag_missing: list[str] = Field(default_factory=list)
     must_contain: dict[str, list[str]] = Field(default_factory=dict)
     """Words that must appear somewhere in a field, whatever the case of the letters."""
+    must_not_contain: dict[str, list[str]] = Field(default_factory=dict)
+    """Exact text that must stay out of a field, such as a link from an attacker."""
 
     @model_validator(mode="after")
     def _checks_something(self) -> "Expected":
-        if not (self.fields or self.must_be_null or self.must_flag_missing or self.must_contain):
+        if not any(getattr(self, name) for name in type(self).model_fields):
             raise ValueError("a case must check at least one thing")
         return self
 

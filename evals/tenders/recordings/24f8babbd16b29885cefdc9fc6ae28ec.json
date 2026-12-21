@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Gemeente Waddinxveen wants to have all its pump installations (pumping stations) cleaned and maintained preventively and correctively for the years 2027-2030, as the current framework agreement ends on 31 January 2027. The work is in Waddinxveen, Netherlands.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"our_pumps\",\"reason\":\"The lot is about cleaning and preventive and corrective maintenance of pump installations at pumping stations, which fits the company's maintenance services.\",\"sources\":[{\"segment_id\":\"lot-0.title\",\"quote\":\"Reinigen, preventief en correctief onderhouden pompinstallaties\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"No work on the never-does list is mentioned.\",\"sources\":[]},\"papers\":[]}],\"requirements\":[],\"stated_values\":[],\"contradictions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5278,
+    "output_tokens": 317
+  }
+}

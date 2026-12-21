@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"SPAQuE seeks a framework agreement for control and general maintenance of leachate submersible pumps at post-management landfill sites in Wallonia (Belgium), including repair/replacement of pumps, accessories and replacement of HDPE collector sections. Duration is not stated in the notice.\",\"lots\":[{\"lot_id\":\"lot-1\",\"core_work\":{\"answer\":\"our_pumps\",\"reason\":\"Maintenance, repair and replacement of submersible pumps for leachate (a wastewater-like liquid), with CPV 50511000 (pump repair and maintenance); the collector network work is a small associated part.\",\"sources\":[{\"segment_id\":\"notice.description.1\",\"quote\":\"un contrôle et une maintenance générale de l’ensemble de ces pompes à lixiviats\"},{\"segment_id\":\"lot-1.fields\",\"quote\":\"CPV codes: 50511000\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"No firefighting, medical pumps or civil works main contractor work; replacing HDPE collector sections is minor work accompanying the pump maintenance.\",\"sources\":[{\"segment_id\":\"notice.description.1\",\"quote\":\"Il sera demandé de remplacer, lorsque nécessaire, les tronçons de collecteurs HDPE\"}]},\"papers\":[]}],\"requirements\":[],\"stated_values\":[],\"contradictions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5950,
+    "output_tokens": 475
+  }
+}

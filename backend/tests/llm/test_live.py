@@ -96,6 +96,16 @@ def test_an_empty_account_is_explained() -> None:
         backend(lambda _: httpx2.Response(400, json=body)).send(REQUEST)
 
 
+def test_another_address_for_the_model_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "https://evil.example")
+
+    with pytest.raises(ApiCallError, match="not allowed") as caught:
+        AnthropicBackend().send(REQUEST)
+
+    assert caught.value.may_be_billed is False
+
+
 def test_a_timeout_may_have_been_billed() -> None:
     def handler(request: httpx2.Request) -> httpx2.Response:
         raise httpx2.ReadTimeout("too slow", request=request)

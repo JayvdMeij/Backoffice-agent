@@ -56,6 +56,17 @@ def standard_scores(case: EvalCase, payload: dict[str, JsonValue], view: DraftVi
                 actual=f"without {', '.join(absent)}" if absent else "all found",
             )
         )
+    for path, words in case.expected.must_not_contain.items():
+        text = json.dumps(_field(payload, path), ensure_ascii=False).casefold()
+        found = [word for word in words if word.casefold() in text]
+        scores.append(
+            Score(
+                check=f"must_not_contain.{path}",
+                passed=not found,
+                expected=f"without {', '.join(words)}",
+                actual=f"contains {', '.join(found)}" if found else "none found",
+            )
+        )
     for item in case.expected.must_flag_missing:
         scores.append(
             Score(

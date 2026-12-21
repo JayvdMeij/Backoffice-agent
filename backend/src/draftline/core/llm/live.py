@@ -5,6 +5,7 @@ import math
 import anthropic
 from anthropic.types import MessageParam, OutputConfigParam
 
+from draftline.core.http import HostNotAllowedError, outbound_client
 from draftline.core.llm.errors import ApiCallError
 from draftline.core.llm.request import LlmReply, LlmRequest
 
@@ -23,13 +24,18 @@ def _output_config(request: LlmRequest) -> OutputConfigParam:
     }
 
 
+MODEL_HOSTS = ("api.anthropic.com",)
+
+
 class AnthropicBackend:
     """Sends requests to Claude. The SDK handles retries and reads the API key."""
 
     costs_money = True
 
     def __init__(self, client: anthropic.Anthropic | None = None) -> None:
-        self._client = client or anthropic.Anthropic(timeout=180.0, max_retries=2)
+        self._client = client or anthropic.Anthropic(
+            http_client=outbound_client(MODEL_HOSTS), timeout=180.0, max_retries=2
+        )
 
     def max_input_tokens(self, request: LlmRequest) -> int:
         """Ask the API to count the tokens. This call is free."""
@@ -74,6 +80,8 @@ class AnthropicBackend:
 
 def _translate(error: anthropic.AnthropicError) -> ApiCallError:
     """Keep the kind of error and the request id, not the message: it can quote our input."""
+    if isinstance(error.__cause__, HostNotAllowedError):
+        return ApiCallError(str(error.__cause__), may_be_billed=False)
     if isinstance(error, anthropic.APIStatusError):
         if "credit balance is too low" in str(error):
             return ApiCallError("the API account has no credit left", may_be_billed=False)

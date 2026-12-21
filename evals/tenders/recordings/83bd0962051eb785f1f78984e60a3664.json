@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Municipality Schouwen-Duiveland (GSD) seeks a partner for a framework agreement of up to 4 years for supplying, installing, commissioning, maintaining and controlling sewage pumping stations, including pumps, controls and mechanical and civil parts for pressure sewerage. Location is Zierikzee, expected value about EUR 1,200,000 over 4 years.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"our_pumps\",\"reason\":\"Supply, installation and maintenance of pumps and controls for sewage pumping stations, which matches the company's sewage pumps and control systems.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"het leveren, installeren, gebruiksklaar opleveren, onderhouden en aansturen van de gemalen\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"Mechanical and civil parts are supplied as components for pressure sewerage; this is not a main contractor civil works job.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"levering van pompen, besturingen en mechanische- en civiele delen voor drukriolering\"}]},\"papers\":[]}],\"requirements\":[],\"stated_values\":[{\"lot_id\":\"lot-0\",\"amount\":1200000,\"currency\":\"EUR\",\"source\":{\"segment_id\":\"lot-0.description.1\",\"quote\":\"€ 1.200.000 in 4 jaar\"}}],\"contradictions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5743,
+    "output_tokens": 515
+  }
+}
