@@ -1,6 +1,6 @@
 # Design
 
-What Draftline looks like once the platform core and the tender workflow exist. Phase 0 built only the project setup and the company profile; everything else here is a plan and may change when we measure.
+What Draftline looks like once the platform core and the tender workflow exist. The core and an example workflow are built. The tender workflow is still a plan and may change when we measure.
 
 ## Architecture
 
@@ -39,18 +39,25 @@ class Workflow(Protocol[InputT, DraftT]):
     version: str
     input_model: type[InputT]
     draft_model: type[DraftT]
-    agents: Sequence[AgentSpec]  # prompt file, model role, output schema, tool allowlist
 
-    def fetch_inputs(self, ctx: RunContext) -> AsyncIterator[InputT]: ...
-    async def run(self, item: InputT, ctx: RunContext) -> DraftT: ...
+    def fetch_inputs(self, ctx: RunContext) -> Iterable[InputT]: ...
+    def run(self, item: InputT, ctx: RunContext) -> DraftT: ...
     def to_view(self, draft: DraftT) -> DraftView: ...
-    async def execute(self, approved: ApprovedDraft[DraftT], ctx: RunContext) -> ActionResult: ...
+    def execute(self, approved: ApprovedDraft[DraftT], ctx: ActionContext) -> ActionResult: ...
     def score(self, case: EvalCase, draft: DraftT) -> list[Score]: ...
 ```
 
-- `execute` only accepts an `ApprovedDraft`. Only the approval queue creates one, after checking the database. The type makes the rule visible; the database check enforces it.
-- `to_view` returns a generic view, so the dashboard needs no code per workflow.
+- `run` gets no way to act on the outside world. `execute` does, and only accepts an `ApprovedDraft`. See [ADR 0007](adr/0007-enforcing-approval.md).
+- `to_view` returns a generic view, so the dashboard and the eval harness need no code per workflow.
 - Workflows are found by their folder. The core never names one.
+- Agents have no tools yet, so there is nothing to allow. The allowlist comes with the first tool.
+- The code is synchronous. The Postgres driver does not support the default async event loop on Windows, and plain functions are easier to test. Evals run in threads.
+
+### Traces
+
+Every run and step is stored with tokens, cost, duration, model and prompt version. Traces hold no source text, only a reference and a hash, plus the output with email addresses and phone numbers removed. Names in running text cannot be recognised reliably, so we do not store that text in the first place.
+
+Drafts are different: a reviewer needs the quotes, so a draft can contain a name.
 
 ### Today is an input
 
@@ -120,16 +127,16 @@ The agent reports `met`, `not_met`, `unclear` or `not_stated` per criterion, wit
 ```yaml
 id: tender-aquafin-001
 category: relevant   # relevant | not_relevant | borderline | missing_info | injection
-origin: real         # real | synthetic_variant
+origin: real         # real | synthetic_variant | synthetic
 as_of: 2026-12-21
-source:
+input:               # validated by the input model of the workflow
   notice: "886473-2026"
   fixture: fixtures/ted/886473-2026.xml
 expected:
-  relevance: relevant
-  decision: no_go
-  failed_criteria: [credentials]
   fields:
+    relevance: relevant
+    decision: no_go
+    failed_criteria: [credentials]
     submission_deadline: "2027-01-04"
   must_be_null: [estimated_value]
   must_flag_missing: [estimated_value]
@@ -137,7 +144,10 @@ why: Requires contractor recognition class 4, which Merwold does not hold.
 ```
 
 - `as_of` is mandatory.
-- `must_be_null` checks a field of the output. An earlier idea, `must_not_claim`, searched for forbidden text, which depends on wording and is easy to pass by accident.
+- `fields` and `must_be_null` check fields of the draft. A field that does not exist is an error, so a typo cannot pass as "empty".
+- `must_be_null` replaced an earlier idea, `must_not_claim`, which searched for forbidden text. That depends on wording and is easy to pass by accident.
+- A case that crashes counts as failed. It never disappears from the total.
+- The comparison with the baseline only looks at cases that are in the baseline. Otherwise adding a difficult case would look like a regression.
 
 | Example | Expected | Why |
 |---|---|---|
