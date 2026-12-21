@@ -29,7 +29,9 @@ jobs:
       # Includes the database tests. They start their own Postgres and never skip.
       - run: uv run pytest
       - name: Evals in mock mode are not worse than the baseline
-        run: uv run draftline eval example --baseline ../evals/example/baseline.json
+        run: |
+          uv run draftline eval example --baseline ../evals/example/baseline.json
+          uv run draftline eval tenders --baseline ../evals/tenders/baseline.json
 
   dashboard:
     runs-on: ubuntu-latest
