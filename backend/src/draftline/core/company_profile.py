@@ -85,6 +85,7 @@ class ExcludedWorkRule(StrictModel):
     """Work the company does not do, even when it involves pumps."""
 
     items: list[Label]
+    cpv_prefixes: list[CpvPrefix]
     if_not_stated: IfNotStated
 
 
@@ -118,7 +119,6 @@ class ValueRule(StrictModel):
 
     min: int = Field(ge=0)
     max: int = Field(ge=0)
-    zero_means_missing: bool
     if_not_stated: IfNotStated
 
     @model_validator(mode="after")

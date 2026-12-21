@@ -1,0 +1,232 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 609703-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Changes>
+            <ChangeReason>
+              <ReasonDescription languageID="NLD">De weging van het gunningcriterium prijs voor perceel 1 stond niet goed Tenderned, maar wel in de inschrijvingsleidraad. Dit is nu gecorrigeerd.</ReasonDescription>
+            </ChangeReason>
+          </Changes>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Hoogheemraadschap van Rijnland</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00609703-2026</NoticePublicationID>
+            <PublicationDate>2026-09-04+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">UTV - Raamovereenkomst Pompen (DIG-18774)</Name>
+    <Description languageID="NLD">De opdracht bestaat in hoofdzaak uit:
+
+Het leveren van pompen en – onderdelen voor de Rijnlandse assets (bijlage 11) Naast de levering omvat de opdracht tevens bijkomende werkzaamheden die nauw samenhangen met het in stand houden en optimaliseren van de pompsystemen. Deze werkzaamheden bestaan onder meer uit:
+- Het repareren van pompen
+- Het reviseren van pompen
+- Het vervangen van pomponderdelen
+- Het inspecteren van pompen
+
+Deze activiteiten maken integraal onderdeel uit van de Raamovereenkomst.
+
+In bijlage 3, het Programma van Eisen (Bijlage 3 - Programma van Eisen), zijn alle functionele, technische en procesmatige eisen opgenomen die HHR stelt aan de te leveren producten en de uit te voeren werkzaamheden.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>42122000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Merken: Hidrostal, Flyght/Xylem, Borger, Seepex, KSB, Grundfos,    Lowara, Robushi, Grindex, Duijvelaar, Sulzer</Name>
+      <Description languageID="NLD">Perceel 1 Merken: Hidrostal, Flyght/Xylem, Borger, Seepex, KSB, Grundfos, Lowara, Robushi, Grindex, Duijvelaar, Sulzer Opdrachtnemer dient alle pompen en -onderdelen van bovenstaande merken te kunnen leveren.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0002</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Merk: Bosman</Name>
+      <Description languageID="NLD">Perceel 2 Merk: Bosman - Opdrachtnemer dient alle pompen en -onderdelen van bovenstaand merk te kunnen leveren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen repareren en te kunnen reviseren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen inspecteren.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0003</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Merk: Stork/ Flowserve</Name>
+      <Description languageID="NLD">Perceel 3 Merk: Stork/ Flowserve - Opdrachtnemer dient alle pompen en -onderdelen van bovenstaand merk te kunnen leveren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen repareren en te kunnen reviseren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen inspecteren.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0004</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Merk: VOPO</Name>
+      <Description languageID="NLD">Perceel 4 Merk: VOPO - Opdrachtnemer dient alle pompen en -onderdelen van bovenstaand merk te kunnen leveren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen repareren en te kunnen reviseren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen inspecteren.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0005</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Merk: Nijhuis</Name>
+      <Description languageID="NLD">Perceel 5 Merk: Nijhuis - Opdrachtnemer dient alle pompen en -onderdelen van bovenstaand merk te kunnen leveren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen repareren en te kunnen reviseren.
+- Opdrachtnemer dient alle pompen en pomponderdelen van bovenstaand merk te kunnen inspecteren.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

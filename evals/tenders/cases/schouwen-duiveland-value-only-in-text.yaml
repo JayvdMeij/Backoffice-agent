@@ -1,0 +1,17 @@
+id: schouwen-duiveland-value-only-in-text
+category: missing_info
+split: holdout
+origin: real
+as_of: 2026-06-25
+input:
+  fixture: 435425-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-08-14'
+    estimated_value: '1200000'
+why: Pumps, controls and maintenance. The field has no value, but the text gives about EUR 1.2 million
+  for 4 years.

@@ -26,7 +26,6 @@ def test_the_shipped_profile_holds_the_agreed_rules() -> None:
     assert rules.hard.countries.allowed == ["NL", "BE", "DE"]
     assert rules.hard.preparation.min_calendar_days == 14
     assert (rules.hard.value_eur.min, rules.hard.value_eur.max) == (50_000, 2_500_000)
-    assert rules.hard.value_eur.zero_means_missing is True
 
 
 def test_missing_information_is_handled_as_agreed() -> None:
@@ -40,10 +39,13 @@ def test_missing_information_is_handled_as_agreed() -> None:
     assert hard.value_eur.if_not_stated == "pass_with_note"
 
 
-def test_vca_two_star_covers_one_star() -> None:
+def test_vca_two_star_covers_one_star_and_the_german_scheme() -> None:
     held = load_company_profile(PROFILE_PATH).decision_rules.hard.credentials.held
 
-    assert {c.name: c.covers for c in held} == {"ISO 9001": [], "VCA**": ["VCA*"]}
+    assert {c.name: c.covers for c in held} == {
+        "ISO 9001": [],
+        "VCA**": ["VCA*", "SCC*", "SCC**"],
+    }
 
 
 @pytest.mark.parametrize(

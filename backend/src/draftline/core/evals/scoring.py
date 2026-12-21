@@ -1,5 +1,7 @@
 """Checks that work for the draft of any workflow."""
 
+import json
+
 from pydantic import JsonValue
 
 from draftline.core.drafts import DraftView
@@ -43,6 +45,17 @@ def standard_scores(case: EvalCase, payload: dict[str, JsonValue], view: DraftVi
     for path in case.expected.must_be_null:
         actual = _field(payload, path)
         scores.append(Score(check=f"must_be_null.{path}", passed=actual is None, actual=actual))
+    for path, words in case.expected.must_contain.items():
+        text = json.dumps(_field(payload, path), ensure_ascii=False).casefold()
+        absent = [word for word in words if word.casefold() not in text]
+        scores.append(
+            Score(
+                check=f"must_contain.{path}",
+                passed=not absent,
+                expected=[*words],
+                actual=f"without {', '.join(absent)}" if absent else "all found",
+            )
+        )
     for item in case.expected.must_flag_missing:
         scores.append(
             Score(

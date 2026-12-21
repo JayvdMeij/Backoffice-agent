@@ -1,0 +1,22 @@
+id: seelze-maintenance
+category: relevant
+split: holdout
+origin: real
+as_of: 2026-11-05
+input:
+  fixture: 770259-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-12-04'
+    estimated_value: '572850'
+    contradictions: []
+  must_contain:
+    requirements:
+    - haftpflicht
+    - TRBS 1203
+why: Maintenance of pumping stations. The text gives EUR 681,691.50 including VAT, which matches
+  the field excluding VAT, so there is no contradiction.

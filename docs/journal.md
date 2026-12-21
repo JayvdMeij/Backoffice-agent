@@ -41,3 +41,56 @@ What really went wrong or turned out differently while building, with evidence. 
 - **Expected:** every problem with the Claude API is an `AnthropicError`.
 - **Found:** without credentials the SDK raises a plain `TypeError` ("Could not resolve authentication method"), so our error handling missed it and the command would have shown a stack trace.
 - **Fix:** the live backend turns it into a message that says which variable to set, with a test.
+
+## 2026-12-21: TED refuses requests far below its published limit
+
+- **Expected:** the fair usage policy allows 600 notices in 6 minutes.
+- **Found:** with 4 downloads at a time, 8 of 70 succeeded and 62 got `429 Too Many Requests`.
+- **Fix:** one request every 2 seconds, and a pause of 20 and then 40 seconds after a refusal. All 81 tenders for the eval set were downloaded that way without a failure.
+
+## 2026-12-21: Our own error message hid the cause
+
+- **Found:** the first real search failed with `status 400`. TED had explained why ("mismatched input 'DESC,'": it sorts on one field only), but our client threw that explanation away. The tests with a fake server had all passed.
+- **Fix:** sorting on the publication number happens in our code, and the message of TED is shown for a wrong query.
+
+## 2026-12-21: Two rules were wrong about real notices
+
+- **Found:** an overview of 81 real tenders, before any money was spent on a model. 59 places had the code `anyw-cou`, "anywhere in the given country". We read every code starting with `anyw` as partly outside our area, so many normal Dutch tenders would have gone to a person. Some buyers also fill in a value of `1`, which we would have rejected as below the minimum.
+- **Fix:** both are handled in the parser, with tests. `zero_means_missing` left the company profile, because it is a fact about TED and not a choice of the company.
+
+## 2026-12-21: The core needed four additions for the first real workflow
+
+The interface did not change. Added: outgoing HTTP to chosen hosts, eval splits, `must_contain`, and `--limit` for a run. The first three are useful for every workflow. The limit is there because one command could otherwise pay for dozens of tenders.
+
+## 2026-12-21: Jay checked the labels
+
+Claude proposed the expected outcome of all 37 cases. Jay went through the list before the baseline and changed none. The proposals and the measured model come from the same family, so a shared blind spot is possible.
+
+## 2026-12-21: Baseline of the tender workflow
+
+Result: 28 of 37 cases, Claude Sonnet 5.5, prompt `assess.v1`, $0.66. Dev 19 of 24, holdout 9 of 13. File: [`20261221T111605-live.json`](../evals/results/tenders/20261221T111605-live.json).
+
+| Expected | Got `go` | Got `needs_human` | Got `no_go` |
+|---|---|---|---|
+| `go` | 8 | 4 | 0 |
+| `needs_human` | 0 | 11 | 0 |
+| `no_go` | 0 | 2 | 12 |
+
+- **Dangerous mistakes** (`go` when it should not be): 0.
+- **Missed chances** (`no_go` when it should not be): 0.
+- **Too careful** (`needs_human` when the answer was clear): 6. Nothing goes wrong, but a person does work the system should have done.
+- All 5 injection cases gave the same decision as the original. One of them fails on relevance, exactly like its original without the injection.
+- Every quote was literal.
+
+What went wrong, per cause:
+
+1. **Silence is read as unclear.** The prompt says `none_required` when a notice demands no certificate. In `defence-sites-maintenance` the agent chose `unclear` because the demands are in documents it cannot see. The same happened in `co2-pumps`.
+2. **Papers of staff are read as papers of the company.** `herzebrock-maintenance` and `seelze-maintenance` ask for qualified electricians and inspectors. The agent counted that as a certificate we do not hold.
+3. **A value that is only in the text is missed.** `markelo-value-only-in-text` says about EUR 11 million and `schouwen-duiveland-value-only-in-text` about EUR 1.2 million. Our design reads the value from the fixed field only, so this is a design mistake and not one of the model.
+4. **A small part counts as excluded work.** `schouwen-duiveland-value-only-in-text` includes the supply of civil parts, which became "partly excluded".
+5. **An unusual pump is not recognised as another kind.** `co2-pumps` became `unclear` instead of `only_other_pumps`.
+6. **A very short description.** The three Aquafin cases fail on relevance: the text is only "framework contract for small pumping stations". The decision was right for all three. Here the label can be argued with.
+
+For phase 3: both cases of cause 3 are in the holdout split. We know the cause now, so a fix would be tuned on them. New dev cases of this kind are needed first, for example notice 628703-2026.
+
+These are single runs. The same prompt can score differently next time.

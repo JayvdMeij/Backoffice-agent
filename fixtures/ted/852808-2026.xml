@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 852808-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Changes>
+            <ChangeReason>
+              <ReasonDescription languageID="NLD">De sluitingsdatum voor het indienen van een aanmelding is verplaatst naar 12 januari 2027 10:00 uur, conform Nota van Inlichtingen 2 Selectiefase.</ReasonDescription>
+            </ChangeReason>
+          </Changes>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Ministerie van Defensie - Defensie Pijpleiding Organisatie</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00852808-2026</NoticePublicationID>
+            <PublicationDate>2026-12-08+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Elektrificatie pompstation Markelo</Name>
+    <Description languageID="NLD">Defensie Pijpleiding Organisatie (DPO) beoogt met deze Europese niet-openbare aanbesteding een overeenkomst te sluiten met één opdrachtnemer voor het realiseren van een nieuw elektrisch aangedreven pompstation in Markelo ten behoeve van het kerosineleidingen netwerk.
+
+Met deze Europese aanbesteding voldoet de Aanbestedende dienst effectief aan de beleidslijnen zoals vastgelegd in de Procurement Policy For NATO Common Funding, die van toepassing is op deze Opdracht. Ondernemers uit NAVO-landen , kunnen meedingen naar de Opdracht door deel te nemen aan de Europese aanbesteding. In lijn met artikel 32 van dit raamwerk, zijn ondernemers uit andere landen dan landen die deelnemen aan het bondgenootschap, uitgesloten van deelname aan deze aanbesteding, als Gegadigde/Inschrijver, Deelnemer aan een Samenwerkingsverband, Derde of Onderaannemer. De geraamde omvang van de opdracht bedraagt circa € 11.000.000 exclusief btw. Dit bedrag is indicatief; hieraan kunnen geen rechten worden ontleend. Zie voor meer informatie: § 2.5 van de selectieleidraad.</Description>
+    <Note languageID="NLD">De sluitingsdatum voor het indienen van een aanmelding is verplaatst naar 12 januari 2027 10:00 uur, conform Nota van Inlichtingen 2 Selectiefase.</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>45200000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45231100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45315400</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45317100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45350000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Markelo</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">Met deze Europese aanbesteding voldoet de Aanbestedende dienst effectief aan de beleidslijnen zoals vastgelegd in de Procurement Policy For NATO Common Funding, die van toepassing is op deze Opdracht. Ondernemers uit NAVO-landen , kunnen meedingen naar de Opdracht door deel te nemen aan de Europese aanbesteding. In lijn met artikel 32 van dit raamwerk, zijn ondernemers uit andere landen dan landen die deelnemen aan het bondgenootschap, uitgesloten van deelname aan deze aanbesteding, als Gegadigde/Inschrijver, Deelnemer aan een Samenwerkingsverband, Derde of Onderaannemer.</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <ParticipationRequestReceptionPeriod>
+        <EndDate>2027-01-12+01:00</EndDate>
+      </ParticipationRequestReceptionPeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Elektrificatie pompstation Markelo</Name>
+      <Description languageID="NLD">Defensie Pijpleiding Organisatie (DPO) beoogt met deze Europese niet-openbare aanbesteding een overeenkomst te sluiten met één opdrachtnemer voor het realiseren van een nieuw elektrisch aangedreven pompstation in Markelo ten behoeve van het kerosineleidingen netwerk. Het werk omvat onder andere civiel/bouwkundig werk, grond, beton en staalwerk, werktuigkundige installaties (HVAC), mechanical (leidingwerk/proces) en E&amp;I (elektrotechniek &amp; instrumentatie).
+
+Alle ondernemers die aan de eisen voldoen, worden uitgenodigd 1 Aanmelding in te dienen. Dat kan zelfstandig, in Samenwerkingsverband en/of door een beroep te doen op Derden en/of Onderaannemers. De geraamde omvang van de opdracht bedraagt circa € 11.000.000 exclusief btw. Dit bedrag is indicatief; hieraan kunnen geen rechten worden ontleend. Zie voor meer informatie: § 2.5 van de selectieleidraad.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>45200000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42122100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45231100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45315400</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45317100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45350000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Markelo</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

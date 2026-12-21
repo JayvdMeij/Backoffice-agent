@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 683590-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Wetterskip Fryslân</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Wetterskip Fryslan</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00683590-2026</NoticePublicationID>
+            <PublicationDate>2026-10-05+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Pompen, dompelpompen en aandrijftechnieken</Name>
+    <Description languageID="NLD">De Opdracht omvat de levering, reparatie en revisie van pompen, dompelpompen en aandrijftechnieken.</Description>
+    <Note languageID="NLD">Nee</Note>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">4420000</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>42122000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>31110000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122130</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42141300</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45232421</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Zie documentatie</Description>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">N.v.t.</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 1 - Levering rioolwaterdompelpompen</Name>
+      <Description languageID="NLD">Levering van rioolwaterdompelpompen en bijbehorende waaier en bodemplaten.</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">840000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0002</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 2 - Levering voortstuwers en mixers</Name>
+      <Description languageID="NLD">Levering van voortstuwers en mixers</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">500000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0003</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 3 - Levering oppervlaktewaterpompen</Name>
+      <Description languageID="NLD">Levering van oppervlaktewaterpompen</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">140000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0004</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 4 - Levering verdringerpompen en slijtonderdelen</Name>
+      <Description languageID="NLD">Levering van verdringerpompen en slijtonderdelen</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">360000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0005</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 5A - Reparatie en revisie van rioolwaterdompelpompen</Name>
+      <Description languageID="NLD">Reparatie en revisie van rioolwaterdompelpompen</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">360000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0006</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 5B - Reparatie en revisie van voortstuwers en mixers</Name>
+      <Description languageID="NLD">Reparatie en revisie van voortstuwers en mixers</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">540000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0007</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 5C - Reparatie en revisie van oppervlaktewaterpompen.</Name>
+      <Description languageID="NLD">Reparatie en revisie van oppervlaktewaterpompen</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">460000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0008</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 6 - Levering, reparatie en revisie van elektromotoren, tandwielkasten en blowers</Name>
+      <Description languageID="NLD">Levering, reparatie en revisie van elektromotoren, tandwielkasten en blowers</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">860000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0009</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="NLD">n.v.t</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-20+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 7 - Levering van vijzels en lagers</Name>
+      <Description languageID="NLD">Levering van vijzels en lagers</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">500000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Zie documentatie</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

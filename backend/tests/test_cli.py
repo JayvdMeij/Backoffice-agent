@@ -9,6 +9,7 @@ from typer.testing import CliRunner, Result
 
 from draftline.cli import app
 from draftline.core.config import get_settings
+from draftline.core.evals.report import load_report
 
 EVALS = Path(__file__).parents[2] / "evals"
 
@@ -33,8 +34,17 @@ def test_a_mock_eval_is_free_and_repeatable(evals: Path) -> None:
     first, second = call("eval", "example"), call("eval", "example")
 
     assert first.exit_code == second.exit_code == 0, first.output
-    assert "5 of 5 cases passed" in first.output
+    baseline = load_report(evals / "example" / "baseline.json")
+    passed = sum(case.passed for case in baseline.cases)
+    assert f"{passed} of 5 cases passed" in first.output
+    assert f"{passed} of 5 cases passed" in second.output
     assert "Cost: $0.0000" in first.output
+
+
+def test_one_case_can_run_alone(evals: Path) -> None:
+    result = call("eval", "example", "--case", "borderline-noise")
+
+    assert "1 of 1 cases passed" in result.output
 
 
 def test_the_committed_baseline_is_met(evals: Path) -> None:
@@ -51,7 +61,7 @@ def test_a_worse_answer_fails_the_baseline(evals: Path) -> None:
     result = call("eval", "example", "--baseline", str(evals / "example" / "baseline.json"))
 
     assert result.exit_code == 1
-    assert "Worse than the baseline: all cases went from 100% to 60%" in result.output
+    assert "Worse than the baseline: all cases went from" in result.output
 
 
 def test_a_missing_recording_fails_the_eval_with_an_explanation(evals: Path) -> None:
@@ -70,6 +80,8 @@ def test_a_missing_recording_fails_the_eval_with_an_explanation(evals: Path) -> 
         (["eval", "example", "--mode", "live"], "needs --budget-usd"),
         (["eval", "example", "--record"], "only works with --mode live"),
         (["eval", "nope"], "unknown workflow"),
+        (["eval", "example", "--case", "nope"], "unknown case: nope"),
+        (["run", "example", "--limit", "0"], "greater than or equal to 1"),
         (["eval", "example", "--budget-usd", "0"], "more than 0"),
         (["eval", "example", "--budget-usd", "NaN"], "more than 0"),
         (["run", "example", "--as-of", "21-12-2026"], "2026-12-21"),

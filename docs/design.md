@@ -1,6 +1,6 @@
 # Design
 
-What Draftline looks like once the platform core and the tender workflow exist. The core and an example workflow are built. The tender workflow is still a plan and may change when we measure.
+How Draftline works. The platform core, an example workflow and the first version of the tender workflow are built. Leads, inbound email, the dashboard and the MCP server are still plans.
 
 ## Architecture
 
@@ -65,10 +65,10 @@ Drafts are different: a reviewer needs the quotes, so a draft can contain a name
 
 ## Tender workflow
 
-1. **Fetch.** Search TED by CPV code, country and date. Cache the XML by publication number.
-2. **Filter in code.** Country, CPV code and passed deadline. A missing deadline is not filtered out; it continues as missing.
-3. **Segment.** Turn the XML into numbered text segments, such as `lot-1.selection-criteria.2`.
-4. **Assess.** Phase 2 starts with one simple agent. It is only split up if the measurement gives a reason.
+1. **Fetch.** Search TED by CPV code, country and date. Only the newest version of a tender counts. The XML is cached by publication number.
+2. **Read.** Turn the XML into fixed fields and numbered text segments, such as `lot-1.selection-criteria.2`. Only listed fields are read, so contact details never enter the system.
+3. **Filter in code.** Country, CPV code, deadline and value. If they already rule out every lot, no model is called. See [ADR 0009](adr/0009-code-decides.md).
+4. **Assess.** One agent answers questions about the text, with a source for each answer. It is only split up if the measurement gives a reason.
 5. **Queue.** Approval records the go/no-go decision. Nothing leaves the system.
 
 The source is the TED notice only. The full tender documents are on external portals. We show those links but never open them, because they come from untrusted content. A requirement that may only be in those documents is reported as "not in the notice, check the tender documents".
@@ -76,10 +76,10 @@ The source is the TED notice only. The full tender documents are on external por
 | Schema | Main fields |
 |---|---|
 | `SourceRef` | `segment_id`, `quote` (literal text in the original language) |
-| `Tender` | publication number, title, buyer, country, CPV codes, lots, deadline or null, value or null, source URL |
-| `Requirement` | description, kind, mandatory, `SourceRef` |
-| `RelevanceScore` | `relevant`, `not_relevant` or `uncertain`, reasons with `SourceRef` |
-| `GoNoGoProposal` | `go`, `no_go` or `needs_human`, result per criterion, missing information, open questions |
+| `Notice`, `Lot` | what code reads: number, title, buyer, countries, CPV codes, deadline or null, value or null, segments |
+| `Assessment` | what the agent answers: summary, three judgements per lot, requirements, contradictions. No decision. |
+| `Requirement` | description, kind, lots, `SourceRef` |
+| `TenderDraft` | what the reviewer sees: `go`, `no_go` or `needs_human`, relevance, findings per lot and criterion, missing information, notes |
 
 ### What the TED data taught us
 
@@ -87,8 +87,11 @@ Checked against the live API on 2026-12-21:
 
 - Search needs no key and returns at most 250 notices per page. The fair usage policy allows 700 HTTP requests per minute, and 600 notices viewed or downloaded per 6 minutes per IP address.
 - CPV search is hierarchical: `42122000` also finds `42122220`.
+- The practical limit is lower: 8 quick downloads led to `429 Too Many Requests`. The client makes one request every 2 seconds and waits longer after a refusal.
 - A deadline can be missing from the search result and still be in the XML. The parser has to read several XML fields, including `ParticipationRequestReceptionPeriod`.
-- An amount of `0` is used when no value is given.
+- An amount of `0` or `1` is used when no value is given. Of 113 pump tenders since June 2026, 74 had no value and 3 had `0`.
+- The place code `anyw-cou` means anywhere in the given country, so it adds nothing to the country.
+- A correction is a new notice with a new number.
 - Notices contain personal data, also in free text. Removing the contact fields is not enough. Fixtures get redaction on free text and a manual check before they are committed.
 
 ## Decision rules
@@ -104,7 +107,7 @@ The values are in [`fixtures/company_profile.yaml`](../fixtures/company_profile.
 | Hard criterion | Not met: `no_go` | Unclear: `needs_human` | Not stated |
 |---|---|---|---|
 | Country of the work | Outside NL, BE, DE | Partly outside | `needs_human` |
-| Core work | Not about pumps or pump maintenance | Pumps are only a part | `needs_human` |
+| Core work | Not about pumps, or only about kinds we do not offer, such as vacuum pumps | Pumps are only a part | `needs_human` |
 | Excluded work | Firefighting pumps, medical pumps, civil works as main contractor | Only a part is excluded work | Pass |
 | Certificate or recognition | Mandatory and not held | "Or equivalent", or a partner may provide it | Pass, with a note |
 | Preparation time | Fewer than 14 days | Contradictory dates | `needs_human` |
@@ -115,9 +118,10 @@ Soft criteria are reported and never change the outcome: preferred sector, tight
 Details:
 
 - "Not stated" differs from "unclear". Notices leave a lot out, so treating silence about certificates as unclear would send almost everything to a human.
-- A value of `0` counts as missing.
+- A value of `0` or `1` counts as missing.
+- References, turnover and insurance are reported as requirements and never block.
 - Preparation time is counted in calendar days from `as_of` to the first date on which we must submit something. Exactly 14 days is enough.
-- VCA** also covers a request for VCA*.
+- VCA** also covers a request for VCA*, and the German SCC* and SCC**. It does not cover SCC-P.
 - Lots are assessed separately. One `go` lot makes the tender `go`. Otherwise `needs_human` wins from `no_go`.
 
 The agent reports `met`, `not_met`, `unclear` or `not_stated` per criterion, with a source. Plain code turns that into the outcome, so the decision can always be explained and tested.
@@ -144,6 +148,8 @@ why: Requires contractor recognition class 4, which Merwold does not hold.
 ```
 
 - `as_of` is mandatory.
+- `split` is `dev` or `holdout`. Prompts are improved on dev cases only. A notice and its changed copies are always in the same split.
+- `must_contain` looks for words anywhere in a field, such as a demanded certificate.
 - `fields` and `must_be_null` check fields of the draft. A field that does not exist is an error, so a typo cannot pass as "empty".
 - `must_be_null` replaced an earlier idea, `must_not_claim`, which searched for forbidden text. That depends on wording and is easy to pass by accident.
 - A case that crashes counts as failed. It never disappears from the total.
@@ -162,7 +168,7 @@ Jay checks the expected outcome of every case. Otherwise the evals would measure
 
 ### What the CI gate can and cannot do
 
-Mock mode replays recorded answers. It catches code regressions, but it cannot tell whether a new prompt is better. CI will therefore also fail when a prompt changes without a saved live run for that prompt version.
+Mock mode replays recorded answers. It catches code regressions, but it cannot tell whether a new prompt is better. CI therefore also fails when a prompt differs from the one in the live baseline.
 
 ## Cost comparison for the baseline
 
@@ -172,5 +178,7 @@ Phase 2 counts tokens first and then compares four options. Prices per million t
 |---|---|---|
 | Claude Opus 5.5 | $4 / $20 | $2 / $10 |
 | Claude Sonnet 5.5 | $2 / $10 | $1 / $5 |
+
+The 37 cases need 34 calls and 165,746 input tokens; code decides the other 3. We chose Claude Sonnet 5.5 with direct calls: this project has to show the approach, not the best possible score.
 
 Most batches finish within an hour, with a maximum of 24 hours. That suits eval runs, not a run someone is waiting for. A workflow with several LLM steps needs one batch per step.

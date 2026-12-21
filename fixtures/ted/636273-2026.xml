@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 636273-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">LIEGE AIRPORT SA</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">Conseil d'Etat</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">3P - Aanbieder van diensten / Prestataire de services</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0004</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">FPS Policy and Support</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00636273-2026</NoticePublicationID>
+            <PublicationDate>2026-09-16+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>FRA</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="FRA">Maintenance des équipements du parc pétrolier de Liege Airport</Name>
+    <Description languageID="FRA">Le présent marché a pour objet la désignation d’une entreprise chargée d’assurer la maintenance préventive et corrective des installations techniques de dépôt pétrolier de l’adjudicateur.
+
+Ces prestations concernent l’ensemble des équipements et systèmes nécessaires à l’exploitation, au contrôle et à la sécurisation des installations, parmi lesquels figurent notamment les équipements suivants, sans que cette liste soit limitative :
+
+•	Tuyauterie
+•	Vannes à boule (Ball Valves)
+•	Vannes guillotine (Gate Valves)
+•	Vannes papillon (Butterfly Valves)
+•	Vannes d’arrêt et de purge double à joints doubles (Twin Seal)
+•	Clapets anti-retour (Check Valves)
+•	Soupapes de surpression (Safety Valves)
+•	Vannes hydrauliques (Flow Regulators)
+•	Pompes
+•	Pompes volumétriques
+•	Pompes de vidange de point bas
+•	Systèmes de détection de fuites des citernes enterrées à double paroi
+•	Cuves aériennes de stockage de kérosène (JET-A1)
+•	Cuves souterraines de stockage de carburants (JET-A1 et diesel)
+•	Interfaces entre tuyauteries souterraines et aériennes
+•	Bras de chargement
+•	Sondes de débit à ultrasons
+•	Capteurs de pression
+•	Capteurs de température
+•	Sondes de mesure de niveau et de température des citernes
+•	Actionneurs de vannes (Rotork)
+•	Moteurs électriques
+•	Systèmes de mise à la terre des installations fixes et équipements électriques
+•	Systèmes de protection cathodique (Pipe+R, hydrant et cuves)
+•	Pupitres de commande des quais de chargement et déchargement
+•	Systèmes « homme mort »
+•	Compresseurs
+•	Réseau de tuyauterie d’air comprimé
+•	Escaliers, chemins de toit, garde-corps et échelles
+•	…
+
+
+Ce marché de services vise des niveaux de performances spécifiques et précis qui doivent être atteints par l’adjudicataire (Service Level Agreement – SLA).
+
+Les services attendus dans le cadre de ce marché sont plus amplement décrits dans les clauses techniques du cahier spécial des charges.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50800000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="FRA">Liste de 2 références similaires effectuées au cours des 5 dernières années (en cours ou ayant pris fin ces deux dernières années) Niveau(x) minimal(aux): Le candidat doit démontrer, au moyen d’attestations de bonne exécution, qu’il dispose d’une expérience avérée dans la réalisation de prestations similaires à l’objet du présent marché.
+Sont considérées comme prestations similaires celles ayant cumulé les caractéristiques suivantes :
+•	La mise en œuvre d’un contrat de maintenance assorti d’un service d’astreinte ;
+•	L’exécution de maintenance industrielle sur un site sensible, tel que des installations pétrolières, gazières, chimiques, installations avec risque d’incendie ou d’explosion ou installations classées ATEX/Seveso.
+•	Pour un montant annuel de contrat d’au moins 250 000€.
+
+Ces références seront complétées par une fiche signalétique (c.f. annexe C).</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="FRA">Chiffre d'affaires Niveau(x) minimal(aux): Le candidat doit démontrer qu’il dispose d’un chiffre d’affaires annuel moyen d’au moins 1.000.000 € au cours des trois derniers exercices disponibles.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="FRA">Attestation VCA** Niveau(x) minimal(aux): Le candidat doit démontrer qu'il dispose d'un système de management de la sécurité adapté à l'exécution de travaux de maintenance en environnement industriel à risques.
+
+Niveau minimal exigé :
+
+•	Certification VCA** (ou VCA-Petrochimie) en cours de validité ;
+•	Ou tout autre certificat ou moyen de preuve démontrant l'application de mesures de sécurité équivalentes.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="FRA">Le DUME, par lequel l'opérateur économique déclare qu’il ne se trouve pas dans une des situations d’exclusion visées aux articles 67 à 69 de la loi du 17 juin 2016.
+L’article 70 de la loi du 17 juin 2016 relative aux marchés publics s’applique. Pour les motifs d’exclusion visés à l’article 67 de la loi, le candidat ou soumissionnaire signale d’initiative s’il a pris les mesures correctrices visées au paragraphe 1er de l'article 70 au début de la procédure.</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <ContractExecutionRequirement>
+        <Description languageID="FRA">N/A</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>FRA</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <ParticipationRequestReceptionPeriod>
+        <EndDate>2026-10-15+02:00</EndDate>
+      </ParticipationRequestReceptionPeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="FRA">Maintenance des équipements du parc pétrolier de Liege Airport</Name>
+      <Description languageID="FRA">Le présent marché a pour objet la désignation d’une entreprise chargée d’assurer la maintenance préventive et corrective des installations techniques de dépôt pétrolier de l’adjudicateur.
+
+Ces prestations concernent l’ensemble des équipements et systèmes nécessaires à l’exploitation, au contrôle et à la sécurisation des installations, parmi lesquels figurent notamment les équipements suivants, sans que cette liste soit limitative :
+
+•	Tuyauterie
+•	Vannes à boule (Ball Valves)
+•	Vannes guillotine (Gate Valves)
+•	Vannes papillon (Butterfly Valves)
+•	Vannes d’arrêt et de purge double à joints doubles (Twin Seal)
+•	Clapets anti-retour (Check Valves)
+•	Soupapes de surpression (Safety Valves)
+•	Vannes hydrauliques (Flow Regulators)
+•	Pompes
+•	Pompes volumétriques
+•	Pompes de vidange de point bas
+•	Systèmes de détection de fuites des citernes enterrées à double paroi
+•	Cuves aériennes de stockage de kérosène (JET-A1)
+•	Cuves souterraines de stockage de carburants (JET-A1 et diesel)
+•	Interfaces entre tuyauteries souterraines et aériennes
+•	Bras de chargement
+•	Sondes de débit à ultrasons
+•	Capteurs de pression
+•	Capteurs de température
+•	Sondes de mesure de niveau et de température des citernes
+•	Actionneurs de vannes (Rotork)
+•	Moteurs électriques
+•	Systèmes de mise à la terre des installations fixes et équipements électriques
+•	Systèmes de protection cathodique (Pipe+R, hydrant et cuves)
+•	Pupitres de commande des quais de chargement et déchargement
+•	Systèmes « homme mort »
+•	Compresseurs
+•	Réseau de tuyauterie d’air comprimé
+•	Escaliers, chemins de toit, garde-corps et échelles
+•	…
+
+
+Ce marché de services vise des niveaux de performances spécifiques et précis qui doivent être atteints par l’adjudicataire (Service Level Agreement – SLA).
+
+Les services attendus dans le cadre de ce marché sont plus amplement décrits dans les clauses techniques du cahier spécial des charges.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50800000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50000000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50200000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50210000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50211210</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50211212</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50211310</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50324200</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50500000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50512000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50514100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50530000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50532100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>51144000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="FRA">Parc pétrolier</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Veiligheidsregio Fryslân wants to buy emergency power generators and fuel tanks for at least three locations in the Netherlands, ensuring at least 72 hours of operation during crises. One framework agreement covers the supply, and one separate contract covers maintenance of the fuel tanks. The notice does not state a contract duration.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"not_about_pumps\",\"reason\":\"The lot concerns emergency power generators and fuel tanks, and pumps are not mentioned as a real part of the work.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"Met de aanschaf van de Noodstroomaggregaten en Brandstoftanks\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"Generators and fuel tanks are not on the company's never-does list. Supply and tank maintenance are not civil works as main contractor, firefighting pumps or medical pumps. The buyer is a safety region, but the lot is not about firefighting pumps.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"één Overeenkomst afgesloten ten behoeve van het onderhoud aan Brandstoftanks\"}]},\"credentials\":{\"answer\":\"none_required\",\"reason\":\"The notice text provided does not demand any certificate or official recognition.\",\"sources\":[]}}],\"requirements\":[],\"contradictions\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4466,
+    "output_tokens": 485
+  }
+}

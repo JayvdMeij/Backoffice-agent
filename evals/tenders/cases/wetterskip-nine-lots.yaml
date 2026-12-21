@@ -1,0 +1,18 @@
+id: wetterskip-nine-lots
+category: relevant
+split: dev
+origin: real
+as_of: 2026-10-05
+input:
+  fixture: 683590-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-11-20'
+    estimated_value: '4420000'
+why: Nine lots. Supply and repair of submersible sewage pumps (lots 1 and 5) fit. Mixers, motors
+  and screws do not, but one fitting lot is enough. The total is above the maximum; each lot is within
+  it.

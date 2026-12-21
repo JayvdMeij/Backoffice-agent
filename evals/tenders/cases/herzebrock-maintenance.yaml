@@ -1,0 +1,21 @@
+id: herzebrock-maintenance
+category: relevant
+split: dev
+origin: real
+as_of: 2026-11-13
+input:
+  fixture: 790092-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-12-16'
+    estimated_value: '213000'
+  must_contain:
+    requirements:
+    - Referenz
+    - DIN VDE 1000-10
+why: Maintenance of small pumping stations. Prequalification is optional, because a self-declaration
+  is accepted. Staff qualifications are requirements, not company certificates.

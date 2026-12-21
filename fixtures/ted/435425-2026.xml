@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 435425-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">gemeente Schouwen-Duiveland</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00435425-2026</NoticePublicationID>
+            <PublicationDate>2026-06-25+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Pompen, besturingskasten en overige onderdelen voor  rioolgemalen</Name>
+    <Description languageID="NLD">GSD zoekt een partner voor de komende 4 jaar voor het leveren, installeren, gebruiksklaar opleveren, onderhouden en aansturen van de gemalen. De opdracht omvat de levering van pompen, besturingen en mechanische- en civiele delen voor drukriolering en de levering van pompen en besturingen voor de hoofdgemalen. GSD verwacht over de gehele looptijd (maximaal 4 jaar) van de raamovereenkomst de beschreven producten af te nemen met een verwachte waarde van circa € 300.000 gemiddeld per jaar en circa
+€ 1.200.000 in 4 jaar. U kunt hier geen rechten aan ontlenen.
+
+Maximumomvang van de raamovereenkomst:
+Gezien de onzekerheid over de afname van het aantal pompen en onderdelen door onvoorziene omstandigheden is de maximumomvang van de raamovereenkomst € 1.500.000. Zodra dit maximumbedrag bereikt wordt, eindigt de raamovereenkomst automatisch.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>42122220</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Zierikzee</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-08-14+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Pompen, besturingskasten en overige onderdelen voor rioolgemalen</Name>
+      <Description languageID="NLD">GSD zoekt een partner voor de komende 4 jaar voor het leveren, installeren, gebruiksklaar opleveren, onderhouden en aansturen van de gemalen. De opdracht omvat de levering van pompen, besturingen en mechanische- en civiele delen voor drukriolering en de levering van pompen en besturingen voor de hoofdgemalen. GSD verwacht over de gehele looptijd (maximaal 4 jaar) van de raamovereenkomst de beschreven producten af te nemen met een verwachte waarde van circa € 300.000 gemiddeld per jaar en circa
+€ 1.200.000 in 4 jaar. U kunt hier geen rechten aan ontlenen.
+
+Maximumomvang van de raamovereenkomst:
+Gezien de onzekerheid over de afname van het aantal pompen en onderdelen door onvoorziene omstandigheden is de maximumomvang van de raamovereenkomst € 1.500.000. Zodra dit maximumbedrag bereikt wordt, eindigt de raamovereenkomst automatisch.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122220</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Zierikzee</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

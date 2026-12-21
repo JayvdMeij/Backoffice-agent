@@ -1,0 +1,16 @@
+id: rijnland-too-late
+category: not_relevant
+split: holdout
+origin: real
+as_of: 2026-09-04
+input:
+  fixture: 609703-2026.xml
+expected:
+  fields:
+    decision: no_go
+    failed_criteria:
+    - preparation
+    submission_deadline: '2026-09-07'
+  must_be_null:
+  - relevance
+why: The work fits, but this correction was published 3 days before the deadline. No model is called.

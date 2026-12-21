@@ -116,6 +116,16 @@ def test_a_new_difficult_case_is_not_a_regression() -> None:
     assert regressions(before, report(result("a", True), result("new", False))) == []
 
 
+def test_a_changed_prompt_needs_a_new_live_baseline() -> None:
+    live = META.model_copy(update={"mode": "live"})
+    before = report(result("a", True)).model_copy(update={"meta": live})
+    changed = report(result("a", True)).model_copy(update={"prompts": {"p.v1": "other"}})
+
+    assert regressions(before, report(result("a", True))) == []
+    [problem] = regressions(before, changed)
+    assert "prompt p.v1 changed" in problem
+
+
 def test_a_report_survives_saving(tmp_path: Path) -> None:
     original = report(result("a", True, False), result("b", error="boom"))
 

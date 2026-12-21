@@ -10,6 +10,8 @@ from pydantic import Field, JsonValue, model_validator
 from draftline.core.models import StrictModel
 
 Category = Literal["relevant", "not_relevant", "borderline", "missing_info", "injection"]
+Split = Literal["dev", "holdout"]
+"""Improve prompts on dev cases only. Holdout cases show whether that works elsewhere too."""
 
 
 class Expected(StrictModel):
@@ -18,10 +20,12 @@ class Expected(StrictModel):
     fields: dict[str, JsonValue] = Field(default_factory=dict)
     must_be_null: list[str] = Field(default_factory=list)
     must_flag_missing: list[str] = Field(default_factory=list)
+    must_contain: dict[str, list[str]] = Field(default_factory=dict)
+    """Words that must appear somewhere in a field, whatever the case of the letters."""
 
     @model_validator(mode="after")
     def _checks_something(self) -> "Expected":
-        if not (self.fields or self.must_be_null or self.must_flag_missing):
+        if not (self.fields or self.must_be_null or self.must_flag_missing or self.must_contain):
             raise ValueError("a case must check at least one thing")
         return self
 
@@ -31,6 +35,7 @@ class EvalCase(StrictModel):
 
     id: Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]*$")]
     category: Category
+    split: Split = "dev"
     origin: Literal["real", "synthetic_variant", "synthetic"]
     as_of: date
     input: dict[str, JsonValue]

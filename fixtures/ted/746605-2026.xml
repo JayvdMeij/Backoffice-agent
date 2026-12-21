@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 746605-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Changes>
+            <ChangeReason>
+              <ReasonDescription languageID="NLD">De aanbestedende dienst heeft besloten de aanbestedingsdocumenten te rectificeren, met als doel de marktwerking te bevorderen en meer potentiële inschrijvers de gelegenheid te bieden deel te nemen aan de aanbestedingsprocedure. Geschiktheidseis NEN-ISO 14001 of gelijkwaardig is als gevolg hiervan komen te vervallen. In verband met deze rectificatie is de planning aangepast. De gewijzigde planning is opgenomen in de aangepaste aanbestedingsdocumenten. De overige wijzigingen en verduidelijkingen zijn verwerkt in de Nota van Inlichtingen en, waar van toepassing, in de gerectificeerde aanbestedingsdocumenten en op TenderNed.</ReasonDescription>
+            </ChangeReason>
+          </Changes>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Gemeente Rucphen</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00746605-2026</NoticePublicationID>
+            <PublicationDate>2026-10-28+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Preventief en correctief onderhoud riooltechnische installaties</Name>
+    <Description languageID="NLD">De gemeente Rucphen besteedt het preventief en correctief onderhoud van haar riooltechnische installaties aan. De opdracht omvat onder meer het reinigen, inspecteren, onderhouden, herstellen en vervangen van onderdelen van rioolgemalen, drukriolering, randvoorzieningen, regenmeters, transport- en persleidingen en aanverwante installaties. Tevens maakt een 24/7 storingsdienst en rapportage in de beheerapplicaties SAM en Iview onderdeel uit van de opdracht. De opdracht heeft betrekking op het onderhoud van circa 23 rioolgemalen, 10 randvoorzieningen, 385 drukriolering- en drainagegemalen, 2 centrale verdeelkasten (CVK's) en 7 regenmeters binnen de gemeente Rucphen. Daarnaast omvat de opdracht het uitvoeren van preventief onderhoud, reiniging, inspecties conform BRL K14020/01, een 24/7 storingsdienst, correctief onderhoud en vervangingswerkzaamheden. De genoemde aantallen zijn indicatief en kunnen gedurende de looptijd van de overeenkomst wijzigen. Aan deze aantallen kunnen geen rechten worden ontleend en er geldt geen afnameverplichting.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">gemeente Rucphen</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-12-08+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Preventief en correctief onderhoud riooltechnische installaties</Name>
+      <Description languageID="NLD">De gemeente Rucphen besteedt het preventief en correctief onderhoud van haar riooltechnische installaties aan. De opdracht omvat onder meer het reinigen, inspecteren, onderhouden, herstellen en vervangen van onderdelen van rioolgemalen, drukriolering, randvoorzieningen, regenmeters, transport- en persleidingen en aanverwante installaties. Tevens maakt een 24/7 storingsdienst en rapportage in de beheerapplicaties SAM en Iview onderdeel uit van de opdracht. De opdracht heeft betrekking op het onderhoud van circa 23 rioolgemalen, 10 randvoorzieningen, 385 drukriolering- en drainagegemalen, 2 centrale verdeelkasten (CVK's) en 7 regenmeters binnen de gemeente Rucphen. Daarnaast omvat de opdracht het uitvoeren van preventief onderhoud, reiniging, inspecties conform BRL K14020/01, een 24/7 storingsdienst, correctief onderhoud en vervangingswerkzaamheden. De genoemde aantallen zijn indicatief en kunnen gedurende de looptijd van de overeenkomst wijzigen. Aan deze aantallen kunnen geen rechten worden ontleend en er geldt geen afnameverplichting.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">gemeente Rucphen</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

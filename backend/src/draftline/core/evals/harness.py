@@ -43,7 +43,12 @@ def run_eval(
             error = f"{type(caught).__name__}: {redact_text(str(caught))}"
         safe = [s.model_copy(update={"actual": redact(s.actual)}) for s in scores]
         result = CaseResult(
-            id=case.id, category=case.category, as_of=case.as_of, scores=safe, error=error
+            id=case.id,
+            category=case.category,
+            split=case.split,
+            as_of=case.as_of,
+            scores=safe,
+            error=error,
         )
         return result, trace
 

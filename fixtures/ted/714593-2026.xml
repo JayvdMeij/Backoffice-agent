@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 714593-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Rechtbank Oost-Brabant</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Gemeente Oirschot</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00714593-2026</NoticePublicationID>
+            <PublicationDate>2026-10-15+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0002</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Onderhoud rioolgemalen - Gemeente Oirschot</Name>
+    <Description languageID="NLD">Het werk bestaat in hoofdzaak uit:
+• Preventief onderhoud;
+• Correctief onderhoud;
+• Het reinigen van gemalen;
+• Het vervangen van onderdelen.
+
+De werkzaamheden zijn een technisch en economisch geheel. Deze opdracht wordt dan ook niet samengevoegd. Diverse bedrijven in de gww sector hebben alle disciplines in huis om de diverse onderdelen van het werk uit te kunnen voeren. De omvang van de opdracht, zowel financieel als technisch, is dusdanig dat het volledige werk ook voor een MKB bedrijf goed uitvoerbaar is. Om deze reden is het niet noodzakelijk om het werk op te delen in percelen.
+
+De looptijd van de overeenkomst bedraagt minimaal twee jaar en maximaal vier jaar waarbij de aanbestedende dienst zich het recht voor houdt om de overeenkomst tweemaal eenzijdig te verlengen telkens met een periode van één jaar.</Description>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">1600000</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Onderhoud rioolgemalen - Gemeente Oirschot</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-11-24+00:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Onderhoud rioolgemalen - Gemeente Oirschot</Name>
+      <Description languageID="NLD">Het werk bestaat in hoofdzaak uit:
+• Preventief onderhoud;
+• Correctief onderhoud;
+• Het reinigen van gemalen;
+• Het vervangen van onderdelen.
+
+De werkzaamheden zijn een technisch en economisch geheel. Deze opdracht wordt dan ook niet samengevoegd. Diverse bedrijven in de gww sector hebben alle disciplines in huis om de diverse onderdelen van het werk uit te kunnen voeren. De omvang van de opdracht, zowel financieel als technisch, is dusdanig dat het volledige werk ook voor een MKB bedrijf goed uitvoerbaar is. Om deze reden is het niet noodzakelijk om het werk op te delen in percelen.
+
+De looptijd van de overeenkomst bedraagt minimaal twee jaar en maximaal vier jaar waarbij de aanbestedende dienst zich het recht voor houdt om de overeenkomst tweemaal eenzijdig te verlengen telkens met een periode van één jaar.</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">1600000</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Onderhoud rioolgemalen - Gemeente Oirschot</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

@@ -1,0 +1,20 @@
+id: vacuum-pump-system
+category: not_relevant
+split: holdout
+origin: real
+as_of: 2026-11-16
+input:
+  fixture: 793122-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: not_relevant
+    submission_deadline: '2026-12-14'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    failed_criteria:
+    - core_work
+why: Only a vacuum pump system for a test rig.

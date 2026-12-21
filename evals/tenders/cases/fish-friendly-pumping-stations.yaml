@@ -1,0 +1,23 @@
+id: fish-friendly-pumping-stations
+category: borderline
+split: dev
+origin: real
+as_of: 2026-09-10
+input:
+  fixture: 624411-2026.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: uncertain
+    failed_criteria: []
+    submission_deadline: '2026-10-09'
+    contradictions: []
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    open_criteria:
+    - core_work
+why: Design, pumps, civil and electrical work in one contract. The new deadline in the text equals
+  the field.

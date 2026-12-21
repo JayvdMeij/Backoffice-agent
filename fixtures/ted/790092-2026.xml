@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 790092-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Herzebrock-Clarholz</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer Westfalen</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00790092-2026</NoticePublicationID>
+            <PublicationDate>2026-11-13+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="DEU">Wartung von Kleinpumpstationen 2027 - 2029</Name>
+    <Description languageID="DEU">Im Außenbereich der Gemeinde Herzebrock-Clarholz müssen die Kleinpumpstationen laufend gewartet werden.</Description>
+    <Note languageID="DEU">Die Kommunikation bezüglich der Ausschreibung und ihrer Unterlagen hat ausschließlich über das Nachrichtenmodul der Deutschen eVergabe zu erfolgen. Bitte registrieren Sie sich auf der Plattform der Deutschen eVergabe, da ansonsten nicht sichergestellt werden kann, dass Sie über alle Änderungen im Vergabeverfahren informiert sind. Bieterfragen können bis zum 04.12.2026 gestellt werde, damit genügend Zeit zur Beantwortung bleibt. Bieterfragen, die danach eingehen, können nicht mehr fristgemäß beantwortet werden. Fragen und Antworten werden ausschließlich über die Deutsche eVergabe allen interessierten Bewerbern/Bietern zur Verfügung gestellt. Die Fragesteller/Wettbewerbsteilnehmer bleiben dabei anonym.
+
+Es sind ausschließlich elektronische Angebote zugelassen. Diese geben Sie bitte über die Plattform der Deutschen eVergabe ab.</Note>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">213000</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="DEU">Umsatz in den letzten drei abgeschlossenen Geschäftsjähren, soweit er Leistungen betrifft, die mit der zu vergebenden Leistung vergleichbar sind - diese Angabe ist im Vordruck 124 LD bereits bei Angebotsabgabe zu machen</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">drei Referenznachweise aus den letzten fünf Jahren mit folgenden Angaben:
+
+Ansprechpartner; Art der ausgeführten Leistung; Auftragssumme; Ausführungszeitraum; stichwortartige Benennung des mit eigenem Personal ausgeführten maßgeblichen Leistungsumfanges Bestätigung des Auftraggebers über die vertragsgemäße Ausführung der Leistung
+
+Dieser Nachweis ist auf Verlangen der Vergabestelle nach Ablauf der Angebotsfrist vorzulegen</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Zahl der in den letzten fünf Jahren jahresdurchschnittlich Beschäftigten, die für die Leitung vorgesehenen Personen sind zu benennen
+
+Dieser Nachweis ist auf Verlangen der Vergabestelle nach Ablauf der Angebotsfrist vorzulegen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">1. Qualifikationsnachweis als Elektrofachkraft gemäß DIN VDE 1000-10
+2. Arbeitsmedizinische Bescheinigung gemäß AMR 14.2 (ehemals G 26.2)
+3. Schulungsnachweis gemäß DGUV Regel 103-003
+4. Nachweis ausreichender Deutschkenntnisse durch eine Arbeitgeberbestätigung oder alternativ ein Sprachzertifikat mit mindestens Niveau B1
+
+Zunächst reicht es, wenn der Bieter mit Angebotsabgabe bestätigt, dass entsprechend qualifiziertes Personal für die Durchführung der Arbeiten zur Verfügung steht.
+
+Die vollständigen Qualifikations- und Eignungsnachweise für die konkret eingesetzten Mitarbeiter müssen vom Bestbieter nach Zuschlagserteilung, spätestens jedoch vor Beginn der Wartungsarbeiten, vorgelegt werden.
+
+Bei einem Wechsel des eingesetzten Personals müssen die entsprechenden Nachweise für die Ersatzmitarbeiter ebenfalls vor deren Einsatz eingereicht werden.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Bieter haben, sofern sie nicht präqualifiziert sind, als vorläufigen Nachweis der Eignung mit dem Angebot das ausgefüllte Formblatt "Eigenerklärung zur Eignung" vorzulegen. (Formblatt 124 LD VHB-Bund) Bei Einsatz von Nachunternehmen sind auf gesondertes Verlangen die Eigenerklärungen auch für diese abzugeben. Gelangt das Angebot in die engere Wahl, sind die Eigenerklärungen (auch die der Nachunternehmen) auf gesondertes Verlangen durch Vorlage der in der "Eigenerklärung zur Eignung" genannten Bescheinigungen zuständiger Stellen zu bestätigen. Bescheinigungen, die nicht in deutscher Sprache abgefasst sind, ist eine Übersetzung in die deutsche Sprache beizufügen.</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">Bitte beachten: Um einen eventuellen Ausschluss des Angebotes zu vermeiden, legen Sie bitte die geforderten Nachweise und Erklärungen dem Angebot unbedingt vollständig bei bzw. reichen Sie sie bei Nachforderung fristgerecht ein.</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-12-16+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Wartung von Kleinpumpstationen 2027 - 2029</Name>
+      <Description languageID="DEU">Die Wartung der Kleinpumpstationen umfasst die vollständige Reinigung des Pumpenschachtes inklusive der Pumpe und sämtlicher Installationen im Schacht mit Hochdruckreinigungsgerät. Falls erforderlich sind feste Stoffe manuell zu entfernen. Das anfallende Abwasser ist abzusaugen und zur Kläranlage zu bringen. Reinigungswasser wird am Klärwerk zur Verfügung gestellt.
+
+Kontrolle der Arbeitsweise der Pumpe, Wicklung messen, Schneidvorrichtung, evtl. justieren, Laufrad, evtl. justieren, und Kontrolle auf Abnutzung, gesamte Arbeitsweise der Schaltanlagen, technischer Zustand des Schaltkastens, einschl. Reinigung, Niveauregulierung auf Ein-Aus und Alarmpunkt kontrollieren und gegebenenfalls nachjustieren.
+
+Zustandsüberprüfung aller Kabel, Anschlüsse und Abdichtungen, Zustand des Schachtes, der Rohre und Armaturen, Arbeitsweise der Rückschlagklappen und Absperrschieber.
+
+Bei Auswechselungen von Kleinkompressoren, Druckhaltern, Halteketten, Blinkleuchten und Hupen werden die Materialien bauseits beigestellt.
+
+Ölkontrolle und bei Bedarf Ölwechsel
+
+Anfertigen eines Zustandsprotokolles
+Anfertigen eines Wartungsberichtes, detailliert nach ausgeführten Arbeiten.
+
+Jahresmenge: 850 Stück</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

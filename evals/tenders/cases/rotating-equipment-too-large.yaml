@@ -1,0 +1,17 @@
+id: rotating-equipment-too-large
+category: not_relevant
+split: dev
+origin: real
+as_of: 2026-07-15
+input:
+  fixture: 488624-2026.xml
+expected:
+  fields:
+    decision: no_go
+    failed_criteria:
+    - value_eur
+    submission_deadline: '2026-09-15'
+    estimated_value: '18000000'
+  must_be_null:
+  - relevance
+why: EUR 18 million is far above the maximum, so no model is called.

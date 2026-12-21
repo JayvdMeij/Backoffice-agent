@@ -29,6 +29,9 @@ coverage/
 # Mock evals are not a measurement; only live results are kept
 evals/results/**/*-mock.*
 
+# Downloaded public data
+.cache/
+
 # Files written by approved actions
 outbox/
 

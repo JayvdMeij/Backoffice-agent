@@ -1,0 +1,16 @@
+id: buch-maintenance
+category: relevant
+split: dev
+origin: real
+as_of: 2026-11-03
+input:
+  fixture: 762807-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-12-14'
+    estimated_value: '200000'
+why: Maintenance of sewage pumping stations in the Netherlands, within every limit.

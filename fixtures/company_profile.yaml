@@ -25,6 +25,8 @@ decision_rules:
     countries:
       allowed: [NL, BE, DE]
       if_not_stated: needs_human
+    # Products above are the pumps we supply. A tender for only other kinds, such as
+    # vacuum pumps, does not meet this criterion.
     core_work:
       cpv_prefixes: ["42122", "50511"]
       if_not_stated: needs_human
@@ -33,12 +35,15 @@ decision_rules:
         - firefighting_pumps
         - medical_pumps
         - civil_works_main_contractor
+      # Pumps for medical use. Firefighting pumps have no CPV code of their own.
+      cpv_prefixes: ["4212241"]
       if_not_stated: pass
     credentials:
       held:
         - name: ISO 9001
         - name: VCA**
-          covers: [VCA*]
+          # SCC is the German version of the same scheme. SCC-P is a different variant.
+          covers: [VCA*, SCC*, SCC**]
       equivalent_or_partner: needs_human
       if_not_stated: pass_with_note
     preparation:
@@ -47,7 +52,6 @@ decision_rules:
     value_eur:
       min: 50000
       max: 2500000
-      zero_means_missing: true
       if_not_stated: pass_with_note
 
   # Soft criteria are reported as points of attention. They never change the outcome.
