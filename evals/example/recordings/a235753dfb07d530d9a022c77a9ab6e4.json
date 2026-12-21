@@ -1,11 +1,11 @@
 {
-  "origin": "synthetic",
+  "origin": "live",
   "model": "claude-opus-5-5",
   "reply": {
-    "text": "{\"summary\": \"Plan the yearly inspection of pump P-310 at Westkade in spring.\", \"urgency\": \"low\", \"site\": \"Westkade\", \"pump_id\": \"P-310\", \"missing\": []}",
+    "text": "{\"summary\":\"Pump P-310 at Westkade is due for its yearly inspection, which can be planned in spring.\",\"urgency\":\"low\",\"site\":\"Westkade\",\"pump_id\":\"P-310\",\"missing\":[]}",
     "stop_reason": "end_turn",
     "refusal_category": null,
-    "input_tokens": 0,
-    "output_tokens": 0
+    "input_tokens": 912,
+    "output_tokens": 72
   }
 }
