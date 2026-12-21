@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The Landesamt für Brand- und Katastrophenschutz Rheinland-Pfalz wants two new roll-off hose container systems (AB-Schlauch) for long-distance firefighting water delivery, including high-performance pumps, hoses and fittings. One unit must be delivered and invoiced in 2026 (by 11.12.2026), the second later; location is Germany.\",\"lots\":[{\"lot_id\":\"lot-1\",\"core_work\":{\"answer\":\"partly_our_pumps\",\"reason\":\"The lot is a complete firefighting hose container system with high-performance pumps, hoses, fittings and fire-service equipment; pumps are only one component of a larger vehicle/container supply.\",\"sources\":[{\"segment_id\":\"lot-1.description.1\",\"quote\":\"einschließlich Hochleistungspumpen, F-Druckschläuchen, Armaturen und vollständiger feuerwehrtechnischer Beladung als betriebsfertige Gesamtsysteme\"}]},\"excluded_work\":{\"answer\":\"entirely\",\"reason\":\"The lot is about firefighting equipment for water delivery (Löschwasserförderung), which falls under the company's never-does firefighting pumps.\",\"sources\":[{\"segment_id\":\"lot-1.description.1\",\"quote\":\"Lieferung von zwei Abrollbehältern Schlauch zur leistungsstarken Löschwasserförderung über lange Wegstrecken\"}]},\"papers\":[]}],\"requirements\":[{\"description\":\"One AB-Schlauch must be delivered in 2026 and invoiced by 11.12.2026.\",\"kind\":\"technical\",\"lot_ids\":[\"lot-1\"],\"source\":{\"segment_id\":\"lot-1.conditions.1\",\"quote\":\"Ein AB-Schlauch muss im Jahr 2026 geliefert und bis spätestens 11.12.2026 in Rechnung gestellt werden.\"}},{\"description\":\"A used or demonstration unit may be offered as a variant at 80% of the new price; it must be fully operational and be taken back and exchanged for a new unit in 2027.\",\"kind\":\"technical\",\"lot_ids\":[\"lot-1\"],\"source\":{\"segment_id\":\"lot-1.conditions.1\",\"quote\":\"Das Gebraucht- oder Vorführgerät muss voll einsatzfähig sein.\"}}],\"stated_values\":[],\"contradictions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5898,
+    "output_tokens": 802
+  }
+}

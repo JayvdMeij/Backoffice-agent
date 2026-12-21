@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Hoogheemraadschap van Schieland en de Krimpenerwaard wants a framework agreement for the supply of pumps and related supplies and services, in Capelle aan den IJssel (NL). The notice gives an expected value of EUR 45,000,000 (maximum EUR 67,500,000); duration is not stated.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"our_pumps\",\"reason\":\"Title and CPV codes (42120000 pumps, 42122220 sewage pumps, 50500000 repair and maintenance of pumps) point to pumps and related services for a water authority.\",\"sources\":[{\"segment_id\":\"lot-0.title\",\"quote\":\"Pompen en aanverwante leveringen en diensten\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"No work on the never-does list is mentioned; CPV 45351000 (mechanical engineering installation works) is related installation work.\",\"sources\":[{\"segment_id\":\"lot-0.fields\",\"quote\":\"CPV codes: 42120000, 42122220, 45351000, 50500000\"}]},\"papers\":[]}],\"requirements\":[],\"stated_values\":[{\"lot_id\":\"lot-0\",\"amount\":45000000,\"currency\":\"EUR\",\"source\":{\"segment_id\":\"lot-0.description.1\",\"quote\":\"Naar verwachting zal de waarde van de opdracht EUR 45.000.000 bedragen\"}}],\"contradictions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5312,
+    "output_tokens": 502
+  }
+}

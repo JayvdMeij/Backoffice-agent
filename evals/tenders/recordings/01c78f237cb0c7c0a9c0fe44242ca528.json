@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Veiligheidsregio Fryslân seeks a contractor for preventive and corrective maintenance and inspection of the water pumps and body superstructures of fire service vehicles in the Netherlands. The work includes servicing pumps, hose reels, monitors and PTO shafts, capacity tests, and maintenance of vehicle superstructure parts. The notice gives no duration.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"only_other_pumps\",\"reason\":\"The pumps are fire-fighting vehicle pumps, not the water/wastewater pumps the company supplies; the rest is vehicle body maintenance.\",\"sources\":[{\"segment_id\":\"lot-0.title\",\"quote\":\"Preventief- en correctief onderhoud en keuringen van de waterpompen en de achteropbouw van brandweervoertuigen\"}]},\"excluded_work\":{\"answer\":\"entirely\",\"reason\":\"The lot is maintenance and inspection of fire-fighting pumps and equipment on fire service vehicles, which is firefighting pump work the company never does.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"Het onderhouden en keuren van ca. 100 pompen (het uitvoeren van het onderhoud aan haspels, blusmonitor en PTO-as)\"}]},\"papers\":[]}],\"requirements\":[],\"stated_values\":[],\"contradictions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5597,
+    "output_tokens": 491
+  }
+}

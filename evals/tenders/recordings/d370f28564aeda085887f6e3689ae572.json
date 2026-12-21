@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"N.V. Nederlandse Gasunie seeks, via a competitive dialogue, pre-FEED validation plus design, production, delivery and integration of dense phase CO2 pumps (API 610) for the Delta Rhine Corridor project at the Maasvlakte, including maintenance. Expected delivery is 2-9 pumps; contract duration will be specified later.\",\"lots\":[{\"lot_id\":\"lot-0\",\"core_work\":{\"answer\":\"only_other_pumps\",\"reason\":\"The lot is about dense phase (liquid) CO2 pumps, which are pumps for gases including liquid CO2 that the company never supplies.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"delivery and integration of dense phase CO2 pumps for the Delta Rhine Corridor  project\"}]},\"excluded_work\":{\"answer\":\"none\",\"reason\":\"The work is not firefighting, medical pumps or civil main contracting; the issue is the CO2 pump type, covered under core work.\",\"sources\":[{\"segment_id\":\"lot-0.description.1\",\"quote\":\"dense phase CO2 pumps\"}]},\"papers\":[]}],\"requirements\":[{\"description\":\"Pumps must comply with API 610 standard.\",\"kind\":\"technical\",\"lot_ids\":[\"lot-0\"],\"source\":{\"segment_id\":\"lot-0.description.1\",\"quote\":\"in accordance with API 610 standard\"}},{\"description\":\"Bidders must meet the selection guideline conditions (details not in notice) and register for Ariba to access tender documents.\",\"kind\":\"other\",\"lot_ids\":[\"lot-0\"],\"source\":{\"segment_id\":\"lot-0.conditions.1\",\"quote\":\"See selection guideline.\"}}],\"stated_values\":[],\"contradictions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 5855,
+    "output_tokens": 598
+  }
+}
