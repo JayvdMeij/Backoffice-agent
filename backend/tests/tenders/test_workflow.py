@@ -194,6 +194,26 @@ def test_a_value_in_the_text_is_checked_and_shown_with_its_source(run: Run) -> N
     assert value.sources[0].quote == "circa € 4,3 miljoen"
 
 
+def test_papers_are_shown_once_with_the_requirements(run: Run) -> None:
+    raw = answer("lot-1", "lot-2")
+    for item in raw["lots"]:
+        item["papers"] = [
+            {
+                "name": "Elektrofachkraft",
+                "holder": "staff",
+                "status": "not_held",
+                "reason": "r",
+                "source": SOURCE,
+            }
+        ]
+
+    draft, _ = run(notice(lot(), lot(id="lot-2")), raw)
+
+    [requirement] = draft.requirements
+    assert (requirement.kind, requirement.lot_ids) == ("staff", ["lot-1", "lot-2"])
+    assert draft.decision == "go"
+
+
 def test_the_reviewer_is_warned_about_the_tender_documents(run: Run) -> None:
     draft, _ = run(notice(), answer())
 

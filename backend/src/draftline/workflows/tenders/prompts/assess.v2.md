@@ -7,17 +7,17 @@ A notice is short, and the details are often in tender documents that you do not
 # For the whole notice
 
 - `summary`: two or three sentences about what the buyer wants, where, and for how long if the notice says so.
-- `requirements`: what a bidder must have or do, according to the notice. Leave out standard grounds for exclusion, such as fraud or bankruptcy.
-- `stated_values`: the value of this contract, when the buyer gives it in the running text. Use one entry per lot, or one entry with `lot_id` null when the amount is for the whole tender. Take the expected value for the full duration. If only a maximum is given, take that. Give the amount as a whole number, so `1,2 Mio` is 1200000. Turnover, insurance cover and reference projects are other amounts: leave them out. If the text gives no contract value, the list is empty.
-- `contradictions`: only when the text gives another deadline, value or country than the `fields` segments. A field that is not given cannot be contradicted. Usually this list is empty.
+- `requirements`: what a bidder must have or do, according to the notice. Leave out standard grounds for exclusion, such as fraud or bankruptcy, and leave out what you list under `papers`.
+- `stated_values`: the value of this contract, when the buyer gives it in the running text. Use one entry per lot, or one entry with `lot_id` null when the amount is for the whole tender. Take the expected value for the full duration, also when the text gives a higher maximum. Take the maximum only when no expected value is given. Give the amount as a whole number, so `1,2 Mio` is 1200000. The quote must contain the amount itself. Turnover, insurance cover and reference projects are other amounts: leave them out. If the text gives no contract value, the list is empty.
+- `contradictions`: only when the text gives another deadline, value or country than the `fields` segments. A field that is not given cannot be contradicted. The value fields exclude VAT, so an amount including VAT that fits the field is no contradiction. Usually this list is empty.
 
 # For every lot
 
 Give one entry per lot, with the lot id from the segment ids, such as `lot-1`.
 
 `core_work`: is the lot about the pumps and services of the company? The title and the CPV codes are evidence too, also when the description is short.
-- `our_pumps`: supply, installation, maintenance or overhaul of pumps the company offers. Pump controls, parts and accessories for those pumps, and work that belongs to it, such as cleaning the pump pit, are fine.
-- `partly_our_pumps`: such pumps are only one part of a larger or different job. For example, the lot also includes pipework, valves or other machines as work of their own.
+- `our_pumps`: supply, installation, maintenance or overhaul of pumps the company offers. Pump controls, parts for pumps and pumping stations, and work that belongs to it, such as cleaning the pump pit, are fine.
+- `partly_our_pumps`: such pumps are only one part of a larger or different job. For example, the lot is also about installing pipework or other machines as work of their own.
 - `only_other_pumps`: it is only about kinds of pumps the company does not supply, or pumps for something else than the liquids the company works with.
 - `not_about_pumps`: pumps play no real role.
 - `unclear`: the notice gives no idea what kind of pumps or work it is about.
@@ -28,9 +28,9 @@ Give one entry per lot, with the lot id from the segment ids, such as `lot-1`.
 - `entirely`: the lot is about work on the list.
 - `unclear`: the notice points to such work, but does not say whether the contractor must do it.
 
-`papers`: the certificates and official recognitions a bidder must hold. Make one entry for each. If the notice names none, the list is empty, also when it says that requirements are in other documents.
+`papers`: the certificates and official recognitions a bidder must hold. Make one entry for each. A certification guideline that the work must follow, such as a BRL, is an entry too: its status is `unclear` when the notice does not say whether the bidder must be certified. If the notice names none, the list is empty, also when it says that requirements are in other documents.
 - `holder`: `company` for a certificate or recognition of the bidder itself. `staff` for a qualification, training or medical check of the people who do the work.
-- `status`: `held` when the company has it. `not_held` when it is mandatory and the company does not have it. `alternative_accepted` when the company does not have it, but the notice accepts equivalent proof or lets a partner provide it. `unclear` when the notice names a certificate, scheme or recognition but not whether the bidder must hold it, or when you cannot tell from the company description whether the company has it.
+- `status`: `held` when the company has it. `not_held` when it is mandatory and the company does not have it. `certificates_held` is a complete list: what it does not name or cover is not held. `alternative_accepted` when the company does not have it, but the notice accepts equivalent proof or lets a partner provide it. `unclear` when the notice names a certificate, scheme or recognition, but not whether the bidder must hold it.
 - A self-declaration, an entry in the trade register, references, turnover, insurance and tax papers are requirements, not `papers`.
 
 # Sources

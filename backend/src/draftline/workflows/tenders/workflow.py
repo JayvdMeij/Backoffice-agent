@@ -21,6 +21,7 @@ from draftline.workflows.tenders.schemas import (
     Assessment,
     Finding,
     LotResult,
+    Requirement,
     SourceRef,
     TenderDraft,
     TenderInput,
@@ -246,7 +247,7 @@ def _draft(
         estimated_value=value.amount if value else None,
         currency=value.currency if value else None,
         lots=lots,
-        requirements=assessment.requirements if assessment else [],
+        requirements=[*assessment.requirements, *_papers(assessment)] if assessment else [],
         contradictions=assessment.contradictions if assessment else [],
         unverified_quotes=list(unverified),
         missing=[
@@ -275,10 +276,38 @@ def _with_source(finding: Finding, source: SourceRef | None) -> Finding:
     return finding.model_copy(update={"reason": reason, "sources": [source]})
 
 
+def _papers(assessment: Assessment) -> list[Requirement]:
+    """Show demanded papers with the other requirements, once for all lots together."""
+    merged: dict[tuple[str, str], Requirement] = {}
+    for lot in assessment.lots:
+        for paper in lot.papers:
+            known = merged.get((paper.holder, paper.name))
+            merged[paper.holder, paper.name] = Requirement(
+                description=f"{paper.name}: {paper.reason}",
+                kind="staff" if paper.holder == "staff" else "certificate",
+                lot_ids=[*(known.lot_ids if known else []), lot.lot_id],
+                source=paper.source,
+            )
+    return list(merged.values())
+
+
 def _with_real_ids(assessment: Assessment, texts: Mapping[str, str]) -> Assessment:
     """Point the lists a reviewer sees to the segment that really has the quote."""
     return assessment.model_copy(
         update={
+            "lots": [
+                lot.model_copy(
+                    update={
+                        "papers": [
+                            paper.model_copy(
+                                update={"source": locate(paper.source, texts) or paper.source}
+                            )
+                            for paper in lot.papers
+                        ]
+                    }
+                )
+                for lot in assessment.lots
+            ],
             "requirements": [
                 item.model_copy(update={"source": locate(item.source, texts) or item.source})
                 for item in assessment.requirements
