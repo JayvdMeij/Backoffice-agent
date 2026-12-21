@@ -278,7 +278,16 @@ def _texts(parent: Element, path: str, language: str) -> list[str]:
     """Return texts in the language of the notice, or in every language when it has none."""
     elements = [element for element in _elements(parent, path) if (element.text or "").strip()]
     own = [element for element in elements if element.get("languageID") == language]
-    return [(element.text or "").strip() for element in own or elements]
+    return [tidy(element.text) for element in own or elements]
+
+
+def tidy(text: str | None) -> str:
+    """Remove spaces around the text and at the end of every line.
+
+    Git hooks do the same to a saved notice. Without this the saved copy would lead to
+    another question for the agent than the original, and mock mode would find no answer.
+    """
+    return re.sub(r"[ \t\r\f\v]+\n", "\n", (text or "").strip())
 
 
 def _values(parent: Element, path: str) -> list[str]:

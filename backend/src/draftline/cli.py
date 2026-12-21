@@ -87,8 +87,9 @@ def _backend(mode: Mode, settings: Settings, workflow: str, *, record: bool) -> 
     recordings = settings.evals_dir / workflow / "recordings"
     if mode is Mode.mock:
         return ReplayBackend(recordings)
-    live = AnthropicBackend()
-    return RecordingBackend(live, recordings) if record else live
+    # A copy outside git, so a draft that is rejected can become an eval case with its answer.
+    kept = settings.cache_dir / "recordings" / workflow
+    return RecordingBackend(AnthropicBackend(), recordings if record else kept)
 
 
 def _commit() -> str:

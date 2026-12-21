@@ -1,13 +1,20 @@
 """From maintenance note to approved work order."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 
 from draftline.core.context import ActionContext, RunContext
 from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, Fact, SourceText
-from draftline.core.evals.cases import EvalCase
+from draftline.core.evals.cases import (
+    CaseInput,
+    CorrectionField,
+    EvalCase,
+    Expected,
+    RightAnswer,
+)
 from draftline.core.evals.scoring import Score
 from draftline.core.llm.prompts import AgentSpec, load_prompt
 from draftline.core.llm.untrusted import UntrustedData
+from draftline.core.redaction import redact_text
 from draftline.workflows.example.schemas import MaintenanceNote, WorkOrder
 
 TRIAGE = AgentSpec(
@@ -26,6 +33,15 @@ class ExampleWorkflow:
     version = "1"
     input_model = MaintenanceNote
     draft_model = WorkOrder
+    correction_fields = [  # noqa: RUF012
+        CorrectionField(name="urgency", label="Right urgency", options=["low", "normal", "high"]),
+        CorrectionField(
+            name="missing",
+            label="What the note does not say",
+            options=["site", "pump_id"],
+            multiple=True,
+        ),
+    ]
 
     def fetch_inputs(self, ctx: RunContext) -> Iterable[MaintenanceNote]:
         """The example has no source of its own; pass a note with ``--input``."""
@@ -57,6 +73,26 @@ class ExampleWorkflow:
         path = ctx.outbox / f"work-order-{approved.draft_id}.json"
         path.write_text(approved.draft.model_dump_json(indent=2), encoding="utf-8")
         return ActionResult(summary="Work order written", reference=path.name)
+
+    def right_answer(self, correction: Mapping[str, list[str]]) -> RightAnswer:
+        """Missing facts must be empty and reported."""
+        missing = correction["missing"]
+        return RightAnswer(
+            category="missing_info" if missing else "relevant",
+            expected=Expected(
+                fields={"urgency": correction["urgency"][0]},
+                must_be_null=missing,
+                must_flag_missing=missing,
+            ),
+        )
+
+    def case_input(self, item: MaintenanceNote) -> CaseInput:
+        """A note is small enough to put in the case itself."""
+        return CaseInput(
+            input={"reference": item.reference, "text": redact_text(item.text)},
+            group=item.reference,
+            origin="synthetic",
+        )
 
     def score(self, case: EvalCase, draft: WorkOrder) -> list[Score]:
         """Null fields and the list of missing fields must agree."""

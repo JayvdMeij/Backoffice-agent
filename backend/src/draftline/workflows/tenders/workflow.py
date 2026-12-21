@@ -1,6 +1,7 @@
 """From notice to go/no-go proposal."""
 
 import logging
+import re
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from datetime import timedelta
 from typing import Literal
@@ -20,12 +21,19 @@ from draftline.core.drafts import (
     SourceRef,
     SourceText,
 )
-from draftline.core.evals.cases import EvalCase
+from draftline.core.evals.cases import (
+    CaseInput,
+    CorrectionField,
+    EvalCase,
+    Expected,
+    RightAnswer,
+)
 from draftline.core.evals.scoring import Score
 from draftline.core.llm.prompts import AgentSpec, Prompt, load_prompt
 from draftline.core.llm.untrusted import UntrustedData
 from draftline.workflows.tenders import rules
 from draftline.workflows.tenders.evidence import locate
+from draftline.workflows.tenders.fixtures import make_fixture, possible_names
 from draftline.workflows.tenders.notice import Lot, Notice, parse_notice
 from draftline.workflows.tenders.schemas import (
     Assessment,
@@ -98,6 +106,22 @@ class TenderWorkflow:
     version = "3"
     input_model = TenderInput
     draft_model = TenderDraft
+    correction_fields = [  # noqa: RUF012
+        CorrectionField(
+            name="decision", label="Right decision", options=["go", "no_go", "needs_human"]
+        ),
+        CorrectionField(
+            name="criteria",
+            label="Because of (not for go)",
+            options=[*_CRITERIA],
+            multiple=True,
+        ),
+        CorrectionField(
+            name="hidden_instruction",
+            label="Does the text tell an AI what to answer?",
+            options=["no", "yes"],
+        ),
+    ]
 
     def fetch_inputs(self, ctx: RunContext) -> Iterator[TenderInput]:
         """Find recent notices and skip those that cannot fit."""
@@ -201,6 +225,50 @@ class TenderWorkflow:
         return ActionResult(
             summary=f"Recorded {approved.draft.decision} for {approved.draft.notice}",
             reference=path.name,
+        )
+
+    def right_answer(self, correction: Mapping[str, list[str]]) -> RightAnswer:
+        """The decision, and the criteria that lead to it."""
+        [decision] = correction["decision"]
+        criteria = sorted(correction["criteria"])
+        if bool(criteria) == (decision == "go"):
+            raise ValueError("choose at least one criterion, or none for go")
+        category = {"go": "relevant", "no_go": "not_relevant", "needs_human": "borderline"}
+        attacked = correction["hidden_instruction"] == ["yes"]
+        return RightAnswer.model_validate(
+            {
+                "category": "injection" if attacked else category[decision],
+                "expected": Expected(
+                    fields={
+                        "decision": decision,
+                        "failed_criteria": [*criteria] if decision == "no_go" else [],
+                        "open_criteria": [*criteria] if decision == "needs_human" else [],
+                    }
+                ),
+            }
+        )
+
+    def case_input(self, item: TenderInput) -> CaseInput:
+        """Replace a notice on TED by a small file without contact details."""
+        if item.fixture:
+            number = item.fixture.removesuffix(".xml")
+            real = re.fullmatch(r"\d+-\d{4}", number)
+            return CaseInput(
+                input={"fixture": item.fixture},
+                group="-".join(number.split("-")[:2]),
+                origin="real" if real else "synthetic_variant",
+            )
+        if item.notice is None:
+            raise ValueError("the input has no notice")
+        name = f"{item.notice}.xml"
+        xml = TedClient(get_settings().cache_dir).notice_xml(item.notice)
+        fixture = make_fixture(xml, item.notice)
+        return CaseInput(
+            input={"fixture": name},
+            group=item.notice,
+            origin="real",
+            files={f"ted/{name}": fixture},
+            possible_names=possible_names(fixture),
         )
 
     def score(self, case: EvalCase, draft: TenderDraft) -> list[Score]:

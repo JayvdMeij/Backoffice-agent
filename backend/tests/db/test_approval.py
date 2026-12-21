@@ -1,7 +1,7 @@
 """Attack every layer that keeps an unapproved draft from being carried out."""
 
 import threading
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -17,7 +17,7 @@ from draftline.core.approval import Actor, ApprovalError, ApprovalQueue
 from draftline.core.context import ActionContext, RunContext
 from draftline.core.db.tables import ExecutionRow, RunRow
 from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, SourceText
-from draftline.core.evals.cases import EvalCase
+from draftline.core.evals.cases import CaseInput, CorrectionField, EvalCase, RightAnswer
 from draftline.core.evals.scoring import Score
 
 pytestmark = pytest.mark.db
@@ -60,6 +60,14 @@ class Mailer:
         if self._error:
             raise self._error
         return ActionResult(summary="sent")
+
+    correction_fields: list[CorrectionField] = []  # noqa: RUF012
+
+    def right_answer(self, correction: Mapping[str, list[str]]) -> RightAnswer:
+        raise NotImplementedError
+
+    def case_input(self, item: Letter) -> CaseInput:
+        raise NotImplementedError
 
     def score(self, case: EvalCase, draft: Letter) -> list[Score]:
         return []

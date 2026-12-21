@@ -114,6 +114,18 @@ class DraftRow(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 
+class EvalCaseRow(Base):
+    """A rejected draft that became an eval case. The case itself is a file."""
+
+    __tablename__ = "eval_cases"
+
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("drafts.id"), primary_key=True)
+    case_id: Mapped[str] = mapped_column(unique=True)
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.username"))
+    result: Mapped[dict[str, JsonValue]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
 class UserRow(Base):
     """Someone who can sign in."""
 

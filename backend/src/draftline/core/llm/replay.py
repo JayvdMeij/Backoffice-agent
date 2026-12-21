@@ -52,6 +52,26 @@ class ReplayBackend:
         return Recording.model_validate_json(path.read_text(encoding="utf-8")).reply
 
 
+class CopyingReplayBackend(ReplayBackend):
+    """Looks in a second folder too, and copies what it finds there."""
+
+    def __init__(self, folder: Path, other: Path) -> None:
+        super().__init__(folder)
+        self._target = folder
+        self._other = other
+        self.copied: list[Path] = []
+
+    def send(self, request: LlmRequest) -> LlmReply:
+        """Return the recorded answer."""
+        path = recording_path(self._target, request)
+        found = recording_path(self._other, request)
+        if found.exists() and not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(found.read_bytes())
+            self.copied.append(path)
+        return super().send(request)
+
+
 class RecordingBackend:
     """Passes requests on and saves every answer."""
 

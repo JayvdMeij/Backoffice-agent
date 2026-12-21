@@ -13,8 +13,10 @@ from draftline.api.sessions import AppSettings, Database, Reviewer
 from draftline.core.approval import ApprovalError, ApprovalQueue
 from draftline.core.config import Settings
 from draftline.core.context import ActionContext
-from draftline.core.db.tables import DraftRow, ExecutionRow
+from draftline.core.db.tables import DraftRow, EvalCaseRow, ExecutionRow
 from draftline.core.drafts import ActionResult, DraftView, SourceText
+from draftline.core.evals.cases import CorrectionField
+from draftline.core.feedback import FeedbackError, NewCase, make_eval_case
 from draftline.core.models import StrictModel
 from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
 
@@ -68,6 +70,15 @@ class DraftDetail(StrictModel):
     reason: str | None
     created_at: datetime
     execution: Execution | None
+    correction_fields: list[CorrectionField]
+    """The form for an eval case. Empty when this draft cannot become one."""
+    eval_case: NewCase | None
+
+
+class Correction(StrictModel):
+    """What the draft should have been."""
+
+    correction: Annotated[dict[str, list[str]], Field(max_length=20)]
 
 
 class Rejection(StrictModel):
@@ -109,6 +120,7 @@ def get_draft(draft_id: UUID, sessions: Database) -> DraftDetail:
         if row is None:
             raise HTTPException(404, "there is no such draft")
         done = session.scalar(select(ExecutionRow).where(ExecutionRow.draft_id == draft_id))
+        made = session.get(EvalCaseRow, draft_id)
     return DraftDetail(
         id=row.id,
         run_id=row.run_id,
@@ -126,6 +138,8 @@ def get_draft(draft_id: UUID, sessions: Database) -> DraftDetail:
         )
         if done
         else None,
+        correction_fields=_correction_fields(row) if made is None else [],
+        eval_case=NewCase.model_validate(made.result) if made else None,
     )
 
 
@@ -162,6 +176,40 @@ def reject(
     except ApprovalError as error:
         raise HTTPException(409, str(error)) from error
     return get_draft(draft_id, sessions)
+
+
+@router.post("/{draft_id}/eval-case")
+def make_case(
+    draft_id: UUID,
+    correction: Correction,
+    actor: Reviewer,
+    sessions: Database,
+    settings: AppSettings,
+) -> DraftDetail:
+    """Make an eval case from a rejected draft."""
+    workflow = _workflow_of(get_draft(draft_id, sessions))
+    try:
+        make_eval_case(
+            draft_id,
+            correction.correction,
+            actor,
+            workflow=workflow,
+            sessions=sessions,
+            settings=settings,
+            now=datetime.now(UTC),
+        )
+    except FeedbackError as error:
+        raise HTTPException(409, str(error)) from error
+    return get_draft(draft_id, sessions)
+
+
+def _correction_fields(row: DraftRow) -> list[CorrectionField]:
+    if row.status != "rejected" or row.input is None:
+        return []
+    try:
+        return get_workflow(row.workflow).correction_fields
+    except UnknownWorkflowError:
+        return []
 
 
 def _view(row: DraftRow) -> DraftView:
