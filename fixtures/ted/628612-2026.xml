@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 628612-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Stichting Inkoopbureau Midden Nederland</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00628612-2026</NoticePublicationID>
+            <PublicationDate>2026-09-11+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Gemeente Woudenberg en Scherpenzeel - Onderhoud Pompen en Gemalen</Name>
+    <Description languageID="NLD">De Aanbestedende dienst wenst een Ondernemer te contracteren voor het uitvoeren van het preventief en correctief onderhoud aan pompen, gemalen en randvoorzieningen in de gemeenten Woudenberg en Scherpenzeel. De werkzaamheden bestaan in hoofdzaak uit:
+
+Onderdeel 1 – Preventief onderhoud
+Onderdeel 2 – Correctief onderhoud
+Onderdeel 3 – Leveren en vervangen onderdelen en/of pompen -</Description>
+    <Note languageID="NLD">Vragen en/of nadere Inlichtingen met betrekking tot het Programma van Eisen en de overige Aanbestedingsstukken als bedoeld in de artikelen 2.22 en 2.23 ARW 2016 dienen via TenderNed te worden gesteld. Hierbij dient gebruik te worden gemaakt van het ter beschikking gestelde sjabloon in bijlage C van dit Aanbestedingsdocument.
+
+De vragen en nadere Inlichtingen kunnen worden gesteld tot de  datum en het tijdstip welke zijn vermeld in paragraaf 1.16 van dit Aanbestedingsdocument.
+
+Een aanwijzing ter plaatse zal niet worden gehouden.
+
+De Aanbestedende Dienst wenst geen gebruik te maken van de 'Vraag en antwoord' module van TenderNed. Gelieve enkel het Nota van Inlichtingen sjabloon (Bijlage C) te gebruiken en deze mee te zenden als bijlage bij een bericht via de 'Berichten' module van TenderNed.</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>71334000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Gemeente Woudenberg en gemeente Scherpenzeel</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Description languageID="NLD">Gemeente Woudenberg en gemeente Scherpenzeel</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-10-29+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Gemeente Woudenberg en Scherpenzeel - Onderhoud Pompen en Gemalen</Name>
+      <Description languageID="NLD">De Aanbestedende dienst wenst een Ondernemer te contracteren voor het uitvoeren van het preventief en correctief onderhoud aan pompen, gemalen en randvoorzieningen in de gemeenten Woudenberg en Scherpenzeel. De werkzaamheden bestaan in hoofdzaak uit:
+
+Onderdeel 1 – Preventief onderhoud
+Onderdeel 2 – Correctief onderhoud
+Onderdeel 3 – Leveren en vervangen onderdelen en/of pompen -</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>71334000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Gemeente Woudenberg en gemeente Scherpenzeel</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="NLD">Gemeente Woudenberg en gemeente Scherpenzeel</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

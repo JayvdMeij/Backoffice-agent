@@ -1,0 +1,17 @@
+id: markelo-value-only-in-text
+category: borderline
+split: holdout
+origin: real
+as_of: 2026-12-08
+input:
+  fixture: 852808-2026.xml
+expected:
+  fields:
+    decision: no_go
+    submission_deadline: '2027-01-12'
+    estimated_value: '11000000'
+  must_contain:
+    failed_criteria:
+    - value_eur
+why: A new pumping station for kerosene, with civil works. The value of about EUR 11 million is only
+  in the text and is far above the maximum.

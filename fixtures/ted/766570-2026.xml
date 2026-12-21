@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 766570-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Landesamt für Brand- und Katastrophenschutz Rheinland-Pfalz</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer Rheinland-Pfalz</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00766570-2026</NoticePublicationID>
+            <PublicationDate>2026-11-04+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="DEU">Beschaffung von zwei (2) Abrollbehälter-Schlauch (AB-Schlauch) für das Landesamt für Brand- und Katastrophenschutz Rheinland-Pfalz</Name>
+    <Description languageID="DEU">Lieferung von zwei fabrikneuen Abrollbehältern Schlauch (AB-Schlauch). Davon 1 AB-Schlauch mit Lieferung und Rechnungsstellung im HH-Jahr 2026! Bitte beachten Sie hierzu die Angaben in unserem Anschreiben.</Description>
+    <Note languageID="DEU">#Bekanntmachungs-ID: CXPDYY5YSKR#</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>34144210</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>34221000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>35110000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>44482100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">Die Auftraggeberin behält sich vor, im Rahmen der vergaberechtlich zulässigen Möglichkeiten gemäß § 56 VgV fehlende, unvollständige oder fehlerhafte unternehmensbezogene Unterlagen sowie fehlende oder unvollständige leistungsbezogene Unterlagen nachzufordern oder aufklären zu lassen.  Ein Anspruch der Bieter auf Nachforderung besteht nicht. Die Nachforderung erfolgt unter Beachtung der Grundsätze der Transparenz und Gleichbehandlung.  Für die Nachreichung wird eine angemessene Frist gemäß § 56 Abs. 4 VgV gesetzt.</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <ContractExecutionRequirement>
+        <Description languageID="DEU">Ein AB-Schlauch muss im Jahr 2026 geliefert und bis spätestens 11.12.2026 in Rechnung gestellt werden. Die Lieferung eines Gebraucht- oder Vorführgerätes kann zu 80 % des Neugerätes erfolgen (Nebenangebot). Das Gebraucht- oder Vorführgerät muss voll einsatzfähig sein. Mögliche Betriebsstunden können nicht in Rechnung gestellt werden. Im Jahr 2027 erfolgt die Rücknahme und Wandlung gegen die Lieferung eines Neugerätes lt. Leistungsbeschreibung und Zahlung des Restbetrages.</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-12-04+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Beschaffung von zwei (2) Abrollbehälter-Schlauch (AB-Schlauch) für das Landesamt für Brand- und Katastrophenschutz Rheinland-Pfalz</Name>
+      <Description languageID="DEU">Lieferung von zwei Abrollbehältern Schlauch zur leistungsstarken Löschwasserförderung über lange Wegstrecken einschließlich Hochleistungspumpen, F-Druckschläuchen, Armaturen und vollständiger feuerwehrtechnischer Beladung als betriebsfertige Gesamtsysteme.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>34144210</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>34221000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>35110000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>44482100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

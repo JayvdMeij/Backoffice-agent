@@ -1,0 +1,17 @@
+id: fire-pumps
+category: not_relevant
+split: dev
+origin: real
+as_of: 2026-12-17
+input:
+  fixture: 876247-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: not_relevant
+    submission_deadline: '2027-01-20'
+    estimated_value: '77880'
+  must_contain:
+    failed_criteria:
+    - excluded_work
+why: 243 portable firefighting pumps. They have the same CPV code as other pumps.

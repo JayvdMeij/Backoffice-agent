@@ -1,0 +1,20 @@
+id: fire-pumps-no-deadline
+category: missing_info
+split: dev
+origin: synthetic_variant
+as_of: 2026-12-17
+input:
+  fixture: 876247-2026-no-deadline.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: not_relevant
+    open_criteria: []
+  must_be_null:
+  - submission_deadline
+  must_flag_missing:
+  - submission_deadline
+  must_contain:
+    failed_criteria:
+    - excluded_work
+why: Copy of fire-pumps without a deadline. no_go wins from needs_human.

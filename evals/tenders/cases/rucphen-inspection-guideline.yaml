@@ -1,0 +1,21 @@
+id: rucphen-inspection-guideline
+category: borderline
+split: dev
+origin: real
+as_of: 2026-10-28
+input:
+  fixture: 746605-2026.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: relevant
+    failed_criteria: []
+    open_criteria:
+    - credentials
+    submission_deadline: '2026-12-08'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+why: The work fits. Inspections must follow BRL K14020/01, a certification guideline, but the notice
+  does not say whether the certificate itself is needed. The ISO 14001 demand was dropped.

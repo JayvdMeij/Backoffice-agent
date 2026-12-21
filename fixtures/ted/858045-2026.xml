@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 858045-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Veiligheidsregio Fryslân</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00858045-2026</NoticePublicationID>
+            <PublicationDate>2026-12-10+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Noodstroomaggregaten en Brandstoftanks</Name>
+    <Description languageID="NLD">Met de aanschaf van de Noodstroomaggregaten en Brandstoftanks, wenst Opdrachtgever de bedrijfscontinuïteit verder te optimaliseren en de paraatheid en operationele slagkracht te waarborgen tijdens korte maar ook langdurige of grootschalige crises voor ten minste 72 uur.
+
+Naar aanleiding van geopolitieke ontwikkelingen en situaties zoals schaarste en langdurige stroomuitval is gebleken dat vervanging noodzakelijk is om minimaal drie locaties van Opdrachtgever te voorzien van nieuwe Noodstroomaggregaten en Brandstoftanks.
+
+Aanvullend hierop is zijn in juli 2025 de Veiligheidsregio’s aangewezen als vitale aanbieder, hierdoor is Opdrachtgever onderdeel van de vitale infrastructuur van Nederland.
+
+Om dit te realiseren wordt met één (1) Inschrijver één Raamovereenkomst afgesloten ten behoeve van de Levering van Noodstroomaggregaten en Brandstoftanks en er wordt één Overeenkomst afgesloten ten behoeve van het onderhoud aan Brandstoftanks. Zie ook hoofdstuk 2.3.1. Zie Offerteaanvraag hoofdstuk 2.3.1.</Description>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">642500.0</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>31682500</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122180</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2027-02-23+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Noodstroomaggregaten en Brandstoftanks</Name>
+      <Description languageID="NLD">Met de aanschaf van de Noodstroomaggregaten en Brandstoftanks, wenst Opdrachtgever de bedrijfscontinuïteit verder te optimaliseren en de paraatheid en operationele slagkracht te waarborgen tijdens korte maar ook langdurige of grootschalige crises voor ten minste 72 uur.
+
+Naar aanleiding van geopolitieke ontwikkelingen en situaties zoals schaarste en langdurige stroomuitval is gebleken dat vervanging noodzakelijk is om minimaal drie locaties van Opdrachtgever te voorzien van nieuwe Noodstroomaggregaten en Brandstoftanks.
+
+Aanvullend hierop is zijn in juli 2025 de Veiligheidsregio’s aangewezen als vitale aanbieder, hierdoor is Opdrachtgever onderdeel van de vitale infrastructuur van Nederland.
+
+Om dit te realiseren wordt met één (1) Inschrijver één Raamovereenkomst afgesloten ten behoeve van de Levering van Noodstroomaggregaten en Brandstoftanks en er wordt één Overeenkomst afgesloten ten behoeve van het onderhoud aan Brandstoftanks. Zie ook hoofdstuk 2.3.1. Zie Offerteaanvraag hoofdstuk 2.3.1.</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">642500.0</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>31682500</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42122180</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

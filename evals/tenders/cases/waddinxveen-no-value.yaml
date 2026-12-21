@@ -1,0 +1,20 @@
+id: waddinxveen-no-value
+category: missing_info
+split: dev
+origin: real
+as_of: 2026-11-16
+input:
+  fixture: 795955-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2027-01-05'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+why: Cleaning and maintenance of all pump installations. The value is missing and must be reported,
+  not guessed.

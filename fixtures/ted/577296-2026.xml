@@ -1,0 +1,328 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 577296-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">Healthcare Public Procurement (HeCaPP)</Name>
+                </PartyName>
+                <PartyName>
+                  <Name languageID="NLD">Healthcare Public Procurement (HeCaPP)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">Conseil d'Etat</Name>
+                </PartyName>
+                <PartyName>
+                  <Name languageID="NLD">Raad van State</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">3P - Aanbieder van diensten / Prestataire de services</Name>
+                </PartyName>
+                <PartyName>
+                  <Name languageID="NLD">3P - Aanbieder van diensten / Prestataire de services</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0004</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">FPS Policy and Support</Name>
+                </PartyName>
+                <PartyName>
+                  <Name languageID="NLD">FPS Policy and Support</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00577296-2026</NoticePublicationID>
+            <PublicationDate>2026-08-20+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>FRA</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="FRA">Pompes élastomères à débit fixe</Name>
+    <Name languageID="NLD">Elastomeerpompen met vast debiet</Name>
+    <Description languageID="FRA">Pompes élastomères à débit fixe</Description>
+    <Description languageID="NLD">Elastomeerpompen met vast debiet</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>42122410</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="FRA">Une liste des principales fournitures effectuées au cours des trois dernières années, indiquant les quantités, la date et le destinataire. Niveau(x) minimal(aux): Le soumissionnaire fournira au moins 3 références portant chacune sur la livraison minimum de 5000 pompes élastomères au cours des trois dernières années à compter de la publication de l’avis de marché.
+Pour chaque référence de livraisons, le soumissionnaire indique :
+- les coordonnées du bénéficiaire
+- les années de livraison
+- le nombre de pompes élastomères livrées</Description>
+                <Description languageID="NLD">Een overzicht van de belangrijkste leveringen van de afgelopen drie jaar, met vermelding van de hoeveelheden, de datum en de ontvanger. Minimumeisen: De inschrijver dient ten minste 3 referenties te verstrekken die elk betrekking hebben op de levering van minimaal 5.000 elastomeerpompen in de afgelopen drie jaar, te rekenen vanaf de publicatie van de aanbestedingsaankondiging.
+Voor elke leveringsreferentie vermeldt de inschrijver:
+- de contactgegevens van de afnemer
+- de leveringsjaren
+- het aantal geleverde elastomeerpompen</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="FRA">Attestation AFMPS Niveau(x) minimal(aux): Le soumissionnaire joindra à son offre l’attestation de son inscription à l’AFMPS comme distributeur de dispositifs médicaux.</Description>
+                <Description languageID="NLD">FAGG-verklaring Minimumeisen: De inschrijver voegt bij zijn offerte het bewijs van zijn inschrijving bij het FAGG als distributeur van medische hulpmiddelen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="FRA">Par le seul fait de participer à la procédure de passation du marché, le soumissionnaire atteste qu’il ne se trouve pas dans un des cas d’exclusion visés aux articles 67 à 69 de la loi du 17 juin 2016 relative aux marchés publics.
+L’article 70 de la loi du 17 juin 2016 relative aux marchés publics s’applique. Pour les motifs d’exclusion visés à l’article 67 de la loi, le candidat ou soumissionnaire signale d’initiative s’il a pris les mesures correctrices visées au paragraphe 1er de l'article 70 au début de la procédure.</Description>
+                <Description languageID="NLD">Door in te schrijven op deze opdracht verklaart de inschrijver zich niet in een toestand van uitsluiting te bevinden, zoals bedoeld in artikels 67 tot en met 69 van de wet van 17 juni 2016 betreffende overheidsopdrachten.
+Artikel 70 van de wet van 17 juni 2016 betreffende de overheidsopdrachten is van toepassing. Voor de in artikel 67 van de wet bedoelde uitsluitingsgronden deelt de gegadigde of inschrijver op eigen initiatief mee of hij bij het begin van de procedure de in artikel 70, lid 1, bedoelde corrigerende maatregelen heeft genomen.</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <Language>
+        <ID>FRA</ID>
+      </Language>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-22+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="FRA">Pompes élastomères à débit fixe</Name>
+      <Name languageID="NLD">Elastomeerpompen met vast debiet</Name>
+      <Description languageID="FRA">Pompes élastomères à débit fixe</Description>
+      <Description languageID="NLD">Elastomeerpompen met vast debiet</Description>
+      <Note languageID="FRA">Conformément à la jurisprudence de la Cour de Justice européenne, le volume total maximal de l'accord-cadre sur toute sa durée est limité à 1.100.000 € HTVA.</Note>
+      <Note languageID="NLD">Overeenkomstig de jurisprudentie van het Europees Hof van Justitie is het maximale totale bedrag van de raamovereenkomst over de gehele looptijd ervan beperkt tot 1.100.000 € exclusief btw.</Note>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122410</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="FRA">CHU Brugmann</Description>
+        <Description languageID="NLD">UVC Brugmann</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="FRA">Hôpital Universitaire Des Enfants Reine Fabiola</Description>
+        <Description languageID="NLD">Universitair Kinderziekenhuis Koningin Fabiola</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="FRA">CHU Saint-Pierre</Description>
+        <Description languageID="NLD">UMC Sint-Pieter</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="FRA">HIS site Etterbeek-Ixelles</Description>
+        <Description languageID="NLD">IZZ campus Etterbeek-Elsene</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="FRA">HIS site J. Bracops</Description>
+        <Description languageID="NLD">IZZ campus J. Bracops</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="FRA">HIS site Molière Longchamp</Description>
+        <Description languageID="NLD">IZZ ziekenhuis Moliere Longchamp</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="FRA">Hôpital Erasme- Cliniques Universitaires de Bruxelles</Description>
+        <Description languageID="NLD">Erasmusziekenhuis van Brussel</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <RealizedLocation>
+        <Description languageID="FRA">Institut Jules Bordet</Description>
+        <Description languageID="NLD">Jules Bordet Instituut</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

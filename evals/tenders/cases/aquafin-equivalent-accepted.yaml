@@ -1,0 +1,20 @@
+id: aquafin-equivalent-accepted
+category: borderline
+split: dev
+origin: synthetic_variant
+as_of: 2026-12-21
+input:
+  fixture: 886473-2026-equivalent.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: relevant
+    failed_criteria: []
+    open_criteria:
+    - credentials
+    submission_deadline: '2027-01-04'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+why: Copy of aquafin-recognition with an added sentence that accepts equivalent proof.

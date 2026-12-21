@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 876247-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-7001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Bundesrepublik Deutschland, vertreten durch das Bundesministerium des Innern, vertreten durch das Beschaffungsamt des BMI</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-7004</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer des Bundes</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-7005</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00876247-2026</NoticePublicationID>
+            <PublicationDate>2026-12-17+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-7001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <TenderingTerms>
+    <TendererQualificationRequest>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Gemäß Vergabeunterlagen</Description>
+      </SpecificTendererRequirement>
+    </TendererQualificationRequest>
+  </TenderingTerms>
+  <ProcurementProject>
+    <Name languageID="DEU">Tragkraftspritze</Name>
+    <Description languageID="DEU">Tragkraftspritze inklusive Zubehör und Schulungen.</Description>
+    <Note languageID="DEU">Die Leistungserbringung (Lieferung) erfolgt deutschlandweit. Näheres siehe Vergabeunterlagen.
+Mit dem Angebot sind als Beleg für das Nichtvorliegen von Ausschlussgründen folgende Erklärungen einzureichen: Anlage Eigenerklärung Ausschlussgründe, Anlage Eigenerklärung Sanktionen Russland. Die angegebene Frist zur Gültigkeit der Angebote (Bindefrist) beginnt ab dem Ende der Angebotsfrist.</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>42122000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="DEU">Die Leistungserbringung (Lieferung) erfolgt deutschlandweit.</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">Siehe Vergabeunterlagen</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2027-01-20+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Tragkraftspritze</Name>
+      <Description languageID="DEU">Beschaffung von 243 Tragkraftspritzen, inklusive Zubehör, sowie der Abschluss einer Rahmenvereinbarung über die Durchführung von Schulungen zur Inbetriebnahme und Bedienung der Tragkraftspritzen.
+Die Höchstmenge der Rahmenvereinbarung beträgt 44 Schulungen, diese Höchstmenge entspricht der geschätzten Gesamtbedarfsmenge. Aus der Rahmenvereinbarung kann bis zu dieser Höchstmenge abgerufen werden.</Description>
+      <RequestedTenderTotal>
+        <UBLExtensions>
+          <UBLExtension>
+            <ExtensionContent>
+              <EformsExtension>
+                <FrameworkMaximumAmount currencyID="EUR">77880.00</FrameworkMaximumAmount>
+              </EformsExtension>
+            </ExtensionContent>
+          </UBLExtension>
+        </UBLExtensions>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="DEU">Die Leistungserbringung (Lieferung) erfolgt deutschlandweit.</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

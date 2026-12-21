@@ -1,0 +1,20 @@
+id: nieuwkoop-no-deadline
+category: missing_info
+split: holdout
+origin: synthetic_variant
+as_of: 2026-11-20
+input:
+  fixture: 810601-2026-no-deadline.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: relevant
+    failed_criteria: []
+    open_criteria:
+    - preparation
+    estimated_value: '2454968'
+  must_be_null:
+  - submission_deadline
+  must_flag_missing:
+  - submission_deadline
+why: Copy of nieuwkoop-just-below-maximum without a deadline.

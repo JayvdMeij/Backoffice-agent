@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 470094-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Changes>
+            <ChangeReason>
+              <ReasonDescription languageID="NLD">Toevoeging 2e ronde inlichtingen. Zie planning TN.</ReasonDescription>
+            </ChangeReason>
+          </Changes>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Rijksvastgoedbedrijf</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00470094-2026</NoticePublicationID>
+            <PublicationDate>2026-07-08+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Servicecontract inspectie en onderhoud van pompen ten behoeve van riool en waterbouwkundige voorzieningen op Defensiecomplexen in Nederland</Name>
+    <Description languageID="NLD">Deze opdracht houdt in:
+-	het uitvoeren van wettelijke keuringen en het opstellen van keuringsdocumenten, het jaarlijks preventief onderhoud en correctief onderhoud (storingen en het oplossen manco’s) van pompinstallaties op diverse Defensielocaties in Nederland.
+
+De pompinstallaties bevinden zich op/in Defensiecomplexen zoals bijvoorbeeld vliegvelden, kazernes, mob(ilisatie)complexen en dergelijke.
+
+De werkzaamheden moeten met inachtneming van vigerende wet- en regelgeving, voorschriften en eisen worden uitgevoerd. Zie paragraaf 2.2. van de Aanbestedingsleidraad</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="NLD">Nederland</Description>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 1: Regio Noord, regio Oost, regio Noordwest en regio Zuidwest</Name>
+      <Description languageID="NLD">Perceel 1 omvat regio Noord, regio Oost, regio Noordwest en regio Zuidwest Zie paragraaf 2.2. van de Aanbestedingsleidraad.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Nederland</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0002</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 2: Regio Zuid</Name>
+      <Description languageID="NLD">Perceel 2 omvat regio Zuid Zie paragraaf 2.2. van de Aanbestedingsleidraad.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Nederland</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0003</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-09-07+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 3: Landelijk Waterbouwpompen</Name>
+      <Description languageID="NLD">Perceel 3 omvat Landelijk Waterbouwpompen Zie paragraaf 2.2. van de Aanbestedingsleidraad.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="NLD">Nederland</Description>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

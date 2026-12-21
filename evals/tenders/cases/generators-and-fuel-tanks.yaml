@@ -1,0 +1,18 @@
+id: generators-and-fuel-tanks
+category: not_relevant
+split: dev
+origin: real
+as_of: 2026-12-10
+input:
+  fixture: 858045-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: not_relevant
+    submission_deadline: '2027-02-23'
+    estimated_value: '642500'
+  must_contain:
+    failed_criteria:
+    - core_work
+why: Emergency generators and fuel tanks. A CPV code for fuel pumps is listed, but pumps play no
+  real role.

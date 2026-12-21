@@ -1,0 +1,18 @@
+id: waldbuettelbrunn-pumps-and-pipes
+category: borderline
+split: holdout
+origin: real
+as_of: 2026-11-26
+input:
+  fixture: 821660-2026.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: uncertain
+    failed_criteria: []
+    submission_deadline: '2026-12-14'
+    estimated_value: '1559098'
+  must_contain:
+    open_criteria:
+    - core_work
+why: Supply and assembly of pumps, pipes and valves for a new treatment plant.

@@ -1,0 +1,21 @@
+id: co2-pumps
+category: not_relevant
+split: dev
+origin: real
+as_of: 2026-10-01
+input:
+  fixture: 676366-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: not_relevant
+    submission_deadline: '2026-11-02'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    failed_criteria:
+    - core_work
+why: Only dense phase CO2 pumps for a pipeline, a kind the company does not offer, although the CPV
+  code says centrifugal pumps.

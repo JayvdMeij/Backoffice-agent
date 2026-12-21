@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 770259-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Stadt Seelze - 21.1 Innere Verwaltung - Zentrale Vergabestelle</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer - Nds. Ministerium für Wirtschaft, Verkehr, Bauen und Digitalisierung</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00770259-2026</NoticePublicationID>
+            <PublicationDate>2026-11-05+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="DEU">Rahmenvertrag für die Wartung, Kontrolle, Inspektion, Reparatur von Pumpwerken Stadt Seelze</Name>
+    <Description languageID="DEU">Rahmenvertrag für die Wartung, Kontrolle, Inspektion, Reparatur von Pumpwerken</Description>
+    <Note languageID="DEU">#Bekanntmachungs-ID: CXVHYDDDYHU3X5JD#
+
+
+Die Zentrale Vergabestelle wickelt das gesamte Vergabeverfahren in elektronischer Form über die Vergabeplattform DTVP ab. Insbesondere die Einreichung von Angeboten erfolgt ausschließlich in elektronischer Form über den Projektraum des Verfahrens. Die Kommunikation zwischen Zentraler Vergabestelle und den Bietenden erfolgt vorrangig  in elektronischer Form über den Projektraum des Verfahrens. Einzelheiten entnehmen Sie bitte den nachfolgenden Regelungen.
+
+Die Vergabeunterlagen werden ausschließlich über das Online-Vergabeportal DTVP (www.dtvp.de) bereitgestellt. Eine Registrierung ist keine Pflicht, die Vergabeunterlagen können ohne diese abgerufen werden. Die Registrierung für die Vergabeplattform ist für Unternehmen vollständig kostenfrei.
+
+Es wird darauf hingewiesen, dass Bieterfragen spätestens bis sechs Kalendertage vor Ablauf der Angebotsfrist gestellt werden müssen, damit noch eine zeitnahe Beantwortung dieser Bieterfragen im Vergabeportal DTVP erfolgen kann.
+
+Zu der Bieterkommunikation:
+- Pflicht zur Informationsbeschaffung und Überwachung:
+Der Auftraggeber stellt alle verfahrensrelevanten Informationen, Änderungen der Vergabeunterlagen sowie die Beantwortung von Bieterfragen auf der Vergabeplattform bereit. Da eine automatische Benachrichtigung nicht in jedem Fall garantiert werden kann, obliegt den Bietenden die Pflicht, die Vergabeplattform bis zum Ablauf der Angebotsfrist selbstständig und regelmäßig auf neue Informationen zu prüfen.
+- Berücksichtigung von Aktualisierungen / Austausch von Unterlagen:
+Werden Vergabeunterlagen während der Angebotsfrist durch den Auftraggeber korrigiert, ergänzt oder ausgetauscht, sind ausschließlich diese aktualisierten Fassungen für das Angebot zu verwenden. Sämtliche Informationen aus der Bieterkommunikation (z. B. Bieterrundschreiben, Fragen- und Antworten-Kataloge) gelten als Fortschreibung der Vergabeunterlagen.
+- Vorzeitig abgegebene Angebote:
+Sollte ein Bietender sein Angebot bereits vorzeitig hochgeladen oder eingereicht haben und danach ein Austausch von Unterlagen oder eine relevante Änderung erfolgen, ist der Bietende verpflichtet, sein Angebot an die letztgültigen Vergabeunterlagen anzupassen und ggf. erneut einzureichen. Nachteile oder ein Ausschluss des Angebots aufgrund der Verwendung veralteter Unterlagen gehen zu Lasten des Bietenden.
+
+Das vollständige Angebot ist inklusive aller Anlagen über das elektronische Vergabeportal zu übermitteln.
+
+Zur Eröffnung zugelassen, sind nur Angebote, die bis zum Ablauf der Angebotsfrist (siehe Formblatt VVB 631 EU - Aufforderung zur Abgabe eines Angebots EU - VgV 07-2019, sowie der Bekanntmachung (Formblatt CSX 23 - Verfahrensinformationen)) elektronisch über das DTVP abgegeben worden sind.
+
+Das Übermittlungsrisiko für die Rechtzeitigkeit eines Angebotes trägt der Bieter.
+
+Das Angebot ist durch den Bieter inklusive aller Anlagen über das elektronische Vergabeportal abzugeben.
+
+Das bepreiste Leistungsverzeichnis MUSS ausgefüllt bei der Angebotsöffnung vorliegen.
+
+Maßgeblich für die Auswertung ist das hierüber vorgelegte Angebot. Bei der elektronischen Abgabe der Angebote genügt die einfache Textform nach § 126b BGB. Angebote werden in Textform, mit qualifizierter elektronischer Signatur und mit fortgeschrittener elektronischer Signatur entgegengenommen. Sofern in diesem Dokument oder den sonstigen Vergabeunterlagen unterschriebene Dokumente gefordert werden, reichen eingescannte Unterlagen und Unterschriften als PDF aus.
+
+Bitte reichen Sie Ihr Angebot ausschließlich über das dafür beim elektronischen Vergabeportal vorgesehene Bietertool, und nicht als Nachricht über das Kommunikationstool ein. Andernfalls kann es unmittelbar zum Ausschluss des Angebots kommen! Eine Angebotsabgabe mittels E-Mail, Fax oder postalisch ist nicht zulässig.
+
+Für die Teilnahme an dem Verfahren und die Bearbeitung des Angebots wird keine Aufwandsentschädigung gezahlt. Insbesondere erwächst aus der Ausarbeitung kein Ersatzanspruch des Bieters.
+
+Anderslautende Geschäfts-, Liefer- oder Zahlungsbedingungen der Auftragnehmerin oder des Auftragnehmers, auch soweit sie Gegenstand einer Auftragsbestätigung oder sonstiger Bestätigungen der Auftragnehmerin oder des Auftragnehmers sind, werden nicht Bestandteil des Vertrages, auch wenn der Auftraggeber ihnen im Einzelfall nicht ausdrücklich widerspricht.
+
+Dieser Rahmenvertrag tritt mit Erteilung des Zuschlags der Auftraggeberin auf das Angebot des Auftragnehmenden, voraussichtlich am (s. Laufzeit) in Kraft und gilt (s. Laufzeit).
+
+Verlängerungsoption um maximal 2-mal um jeweils 12 Monate durch schriftliche Erklärung bis spätestens drei Monate vor dem Ende der Laufzeit, vgl. § 21 Abs. 6 VgV.
+
+Die Leistungen werden in Form eines Rahmenvertrages vergeben. Das geschätzte Auftragsvolumen beträgt ca. 681.691,50 EUR (brutto). Dieses geschätzte Auftragsvolumen wird hiermit nicht festgelegt, d.h. es kann höher oder geringer ausfallen.
+
+Nebenangebote sind nicht zugelassen.
+
+Es ist nur ein Hauptangebot zugelassen.
+
+Nähere Informationen entnehmen Sie bitte den weiteren Vergabeunterlagen. Um entsprechende Beachtung wird gebeten.</Note>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">572850.00</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511100</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45232431</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="DEU">Aktuelle Bescheinigung in Steuersachen vom Finanzamt (Auf Anforderung der Vergabestelle; Mittels Dritterklärung): (nicht älter als 12 Monate)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Aktuelle Unbedenklichkeitsbescheinigung der Berufsgenossenschaft (Auf Anforderung der Vergabestelle; Mittels Dritterklärung): (noch länger andauernde Gültigkeit)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Aktuelle Unbedenklichkeitsbescheinigung(en) der Krankenkasse(n) (Auf Anforderung der Vergabestelle; Mittels Dritterklärung): (nicht älter als 1 Jahr)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Aktueller Auszug aus dem Handelsregister (Auf Anforderung der Vergabestelle; Mittels Dritterklärung): (in Abhängigkeit zur Unternehmensform)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Aktueller Nachweis zur Eintragung in ein Berufsregister (Auf Anforderung der Vergabestelle; Mittels Dritterklärung): (bspw. Handwerksrolle, HWK, IHK, LWK etc.)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Eigenerklärung_Russlandsanktionen_EU (Auf Anforderung der Vergabestelle; Mittels Eigenerklärung):</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Erklärung_Tariftreue § 4 NTVergG (Auf Anforderung der Vergabestelle; Mittels Eigenerklärung): _Stand 2024</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">GAEB-Datei (Mit dem Angebot; Keine oder anderweitige Formerfordernis): wenn die Möglichkeit besteht: Das Angebot zusätzlich als GAEB-Datei (Format: X84) abgeben.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Gewerbeanmeldung und ggf. Gewerbeummeldung (Auf Anforderung der Vergabestelle; Mittels Dritterklärung):</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Gültiger Nachweis einer (Berufs-)Haftpflichtversicherung (Auf Anforderung der Vergabestelle; Mittels Dritterklärung): (noch länger andauernde Gültigkeit)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Leistungsverzeichnis (LV) (Mit dem Angebot; Mittels Eigenerklärung):</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VHB 124-LD - Eigenerklärung zur Eignung - Dienst- u. Lieferleistungen oder alternativ Angabe einer Präqualifizierungsnummer (PQ) (Mit dem Angebot; Mittels Eigenerklärung): oder eine Einheitliche Europäische Eigenerklärung (EEE)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VHB 234 - Erklärung Bieter/Arbeitsgemeinschaft (Mit dem Angebot; Mittels Eigenerklärung): (Sollte keine ArGe eingeplant sein, bitte entsprechend angeben, z. B. "keine ArGe", "liegt nicht vor" etc.)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VHB 235 - Verzeichnis der Leistungen/Kapazitäten anderer Unternehmen (Mit dem Angebot; Mittels Eigenerklärung): (Sollten keine NU eingeplant sein, bitte entsprechend angeben, z. B. "keine NU", "liegt nicht vor" etc.)</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VHB 236 - Verpflichtungserklärung anderer Unternehmen (Auf Anforderung der Vergabestelle; Mittels Eigenerklärung):</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VVB 633 - Angebotsschreiben (Mit dem Angebot; Mittels Eigenerklärung):</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VHB 221/222 - Preisermittlung bei Zuschlags-Kalkulation (Auf Anforderung der Vergabestelle; Mittels Eigenerklärung):</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VHB 223 - Aufgliederung der Einheitspreise (Auf Anforderung der Vergabestelle; Mittels Eigenerklärung):</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">VHB 241 - Abfall (Auf Anforderung der Vergabestelle; Mittels Eigenerklärung):</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">Das Leistungsverzeichnis (.pdf oder GAEB-Datei) MUSS ausgefüllt bei der Angebotsöffnung vorliegen.
+
+Alle Übrigen fehlenden oder auf gesondertes Verlangen geforderte Unterlagen werden nachgefordert; wenn das Angebot in die engere Wahl kommt.</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <ContractExecutionRequirement>
+        <Description languageID="DEU">- Der Auftragnehmener hat nachzuweisen, dass er und sein eingesetztes Personal die Anforderungen der Betriebssicherheitsverordnung (BetrSichV) und der den Technischen Regeln für Betriebssicherheit (TRBS) erfüllen.
+
+- Die Nachweise müssen die Befähigung für Arbeiten und Prüfungen in explosionsgefährdeten Bereichen sowie die Qualifikation als "zur prüfung befähigte Person" gemäß TRBS 1203 für folgende Bereiche abdecken:
+
+TRBS 1203 Abschnitt 3.1
+TRBS 1203 Abschnitt 3.2
+TRBS 1203 Abschnitt 3.3.
+
+Die Nachweise sind für alle eingesetzten Mitarbeiter einschließlich des 24/7-Notdienstpersonals vorzulegen.</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-12-04+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Rahmenvertrag für die Wartung, Kontrolle, Inspektion, Reparatur von Pumpwerken Stadt Seelze</Name>
+      <Description languageID="DEU">Die Stadt Seelze beabsichtigt den Abschluss eines Rahmenvertrages für die Wartung, Kontrolle, Inspektion, Reparatur von Pumpwerken Seelze.
+
+Die Rahmenvereinbarung wird für die Dauer von zwei Jahren geschlossen. Es besteht die Option auf zweimalige Verlängerung des Vertrages um ein weiteres Jahr (maximal vier Jahre).
+
+Alle weiteren Details entnehmen Sie bitte den Vergabeunterlagen.</Description>
+      <Note languageID="DEU">#Besonders auch geeignet für:selbst#, #Besonders auch geeignet für:other-sme#</Note>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511100</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45232431</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

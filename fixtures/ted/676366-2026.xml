@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 676366-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="ENG">N.V. Nederlandse Gasunie</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00676366-2026</NoticePublicationID>
+            <PublicationDate>2026-10-01+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>ENG</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="ENG">Dense phase CO2 pumps</Name>
+    <Description languageID="ENG">N.V. Nederlandse Gasunie is organizing a European tender based on a competitive dialogue to award an agreement for pre-FEED validation activities the design, validation, production, delivery and integration of dense phase CO2 pumps for the Delta Rhine Corridor  project  in accordance with API 610 standard in the pump installation on the Maasvlakte (balance of plant) including required maintenance.
+
+During the award phase of the procurement procedure, further information will be provided regarding the execution of the contract, including aspects related to maintenance and its duration. Therefore, no rights can be derived from the number of months stated in this notice regarding the contract duration. The size of the delivery is expected to be 2-9 pumps.</Description>
+    <Note languageID="ENG">Access to Tender documents– Ariba
+
+The tender shall be carried out via Ariba. All requested information regarding the tender must submitted via Ariba.
+
+
+In order to gain access to Ariba and the tender documents, please sent an email to [email] with a CC to [email] stating the following information:
+
+1. The tender name
+
+2. The following company information:
+
+· name
+
+· street
+
+· postal code
+
+· city
+
+· country
+
+· AN number* (if you already have an Ariba Network account that you want to use for this tender)
+
+
+*The AN number can be found in the account settings of your Ariba Network account. Log in to your account and click on your initials at the top right to open the account settings. You can also request the Ariba Network account administrator of your organization to provide you the AN number.
+
+If you do not have an Ariba account yet, you can register one for free via the registration link in the invitation email you receive from us.
+
+
+3. The following information of the person that must be invited to the tender:
+
+· name
+
+· email address
+
+· phone number
+
+
+Gasunie will send the designated person an invitation to the event as soon as possible.
+
+If you have not received an invitation after two working days, please contact Gasunie again by sending an email to: [email] with a CC to [email].</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>42122430</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <ContractExecutionRequirement>
+        <Description languageID="ENG">See selection guideline.
+
+During the award phase of the procurement procedure, further information will be provided regarding the execution of the contract, including aspects related to maintenance and its duration. Therefore, no rights can be derived from the number of months stated in this notice regarding the contract duration.</Description>
+      </ContractExecutionRequirement>
+      <ContractExecutionRequirement>
+        <Description languageID="ENG">Information about an NDA will be provided in the award phase of the procurement procedure.</Description>
+      </ContractExecutionRequirement>
+      <Language>
+        <ID>ENG</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <ParticipationRequestReceptionPeriod>
+        <EndDate>2026-11-02+01:00</EndDate>
+      </ParticipationRequestReceptionPeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="ENG">Dense phase CO2 pumps</Name>
+      <Description languageID="ENG">N.V. Nederlandse Gasunie is organizing a European tender based on a competitive dialogue to award an agreement for pre-FEED validation activities, the design, validation, production, delivery and integration of dense phase CO2 pumps for the Delta Rhine Corridor  project  in accordance with API 610 standard in the pump installation on the Maasvlakte (balance of plant) including required maintenance. The size of the delivery is expected to be 2-9 pumps.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>42122430</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

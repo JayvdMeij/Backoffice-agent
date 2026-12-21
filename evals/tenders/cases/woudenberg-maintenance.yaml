@@ -1,0 +1,19 @@
+id: woudenberg-maintenance
+category: relevant
+split: dev
+origin: real
+as_of: 2026-09-11
+input:
+  fixture: 628612-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-10-29'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+why: Maintenance and replacement of pumps. No value given, which does not block.

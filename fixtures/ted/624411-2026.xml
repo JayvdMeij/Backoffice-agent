@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 624411-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Changes>
+            <ChangeReason>
+              <ReasonDescription languageID="NLD">Naar aanleiding van het antwoord op vraag 14 van de nota van inlichtingen: Het Waterschap verlengt de inschrijftermijn met één week, tot vrijdag 9 oktober 2026. Ook de tweede vragenronde en de voorlopige en definitieve gunning worden met één week verschoven. Daarnaast wordt een tweede mogelijkheid voor een schouw geboden, zie het antwoord op vraag 30. De aangepaste planning in TenderNed is leidend.</ReasonDescription>
+            </ChangeReason>
+          </Changes>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Waterschap Hunze en Aa's</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00624411-2026</NoticePublicationID>
+            <PublicationDate>2026-09-10+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Visvriendelijk maken en capaciteit verhogen van drie aanvoergemalen</Name>
+    <Description languageID="NLD">Het doel van deze aanbesteding is te komen tot het verstrekken van één Opdracht aan een Opdrachtnemer voor het visvriendelijk maken en het met 20% verhogen van de capaciteit van de aanvoergemalen H. Küpers, mr. V.M. Vennix en Ter Apelkanaal. De opdracht omvat ontwerp, engineering, levering, montage, inbedrijfstelling van pomp technische oplossingen en bijbehorende civiele, werktuigbouwkundige, elektrotechnische en besturingstechnische werkzaamheden bij de drie aanvoergemalen.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>45240000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>42122000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45317100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45351000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-10-09+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Visvriendelijk maken en capaciteit verhogen van drie aanvoergemalen</Name>
+      <Description languageID="NLD">Het doel van deze aanbesteding is te komen tot het verstrekken van één Opdracht aan een Opdrachtnemer voor het visvriendelijk maken en het met 20% verhogen van de capaciteit van de aanvoergemalen H. Küpers, mr. V.M. Vennix en Ter Apelkanaal. De opdracht omvat ontwerp, engineering, levering, montage, inbedrijfstelling van pomp technische oplossingen en bijbehorende civiele, werktuigbouwkundige, elektrotechnische en besturingstechnische werkzaamheden bij de drie aanvoergemalen.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>45240000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>42122000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45317100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45351000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

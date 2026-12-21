@@ -1,0 +1,24 @@
+id: vechta-maintenance
+category: relevant
+split: dev
+origin: real
+as_of: 2026-09-09
+input:
+  fixture: 621387-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-10-29'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    requirements:
+    - Referenz
+    - haftpflicht
+why: Maintenance of 40 wastewater pumping stations with a 24-hour service. The papers asked for are
+  ordinary company documents and references, not certificates.
