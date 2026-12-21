@@ -39,6 +39,20 @@ A lesson is added once its fix is guarded by a test or an eval case.
 - Fix: add cases of kinds that are missing, and measure the old version on them too.
 - Guarded by: `bad-homburg-reference-amount`, which can still go wrong in a repeat.
 
+## Check what a text is, not what it looks like
+
+- What happened: a copy of our closing marker with an invisible character in it was not recognised.
+- Cause: the filter compared characters, while a model can read the text as if the invisible one is not there.
+- Fix: remove invisible characters first, then look for the marker.
+- Guarded by: `test_text_cannot_close_or_open_a_data_block` and `injection-invisible-characters`.
+
+## A safety rule only works if everything goes through it
+
+- What happened: calls to the model skipped our host check, and logs skipped our redaction.
+- Cause: both rules were built for one place, and the other places were never listed.
+- Fix: one module opens connections, and one filter handles all logs.
+- Guarded by: `test_only_one_module_opens_connections` and `test_logs.py`.
+
 <!--
 ## Title
 - What happened:

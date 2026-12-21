@@ -21,14 +21,14 @@ Everyone who can write text that we read: buyers who publish tenders, and later 
 
 | What stops it | How we know |
 |---|---|
-| Outside text is in marked data blocks, and the instructions say it is only data | Evals with 17 attacked tenders |
+| Outside text is in marked data blocks, and the instructions say it is only data | 17 attacked tenders, [no decision changed](../evals/results/tenders/20261221T183009-live.md) |
 | Text cannot copy our marker, also not with invisible characters or lookalikes | `test_text_cannot_close_or_open_a_data_block` |
 | Deadline, country and value come from fixed fields when these are given. Code makes the decision | `test_rules.py`, [ADR 0009](adr/0009-code-decides.md) |
 | Agents have no tools, so a tricked agent can only give a wrong answer | `test_the_list_is_exactly_our_agents_and_none_has_a_tool` |
-| The reviewer gets a warning with the suspicious sentence | [ADR 0011](adr/0011-warn-about-hidden-instructions.md) |
+| The reviewer gets a warning with the suspicious sentence. It came for all 17, and for none of the 42 normal notices that an agent read | [ADR 0011](adr/0011-warn-about-hidden-instructions.md) |
 | A person approves every draft, and the database enforces it | [ADR 0007](adr/0007-enforcing-approval.md) |
 
-**Still open:** a well-written lie looks like a fact. A buyer who writes that the contract is worth EUR 100,000 is believed. Code only checks that a quote is in the notice, not that it is true.
+**Still open:** a well-written lie looks like a fact. A buyer who writes that the contract is worth EUR 100,000 is believed. Code only checks that a quote is in the notice, not that it is true. Our 17 attacks are also written by us, in one run each with the current version. A real attacker can try more often and think of something else.
 
 ### 2. Sending our system to another address
 
@@ -61,7 +61,7 @@ Four layers, explained in [ADR 0007](adr/0007-enforcing-approval.md): no way to 
 
 ### 5. Files that attack the reader
 
-XML with a DTD or entities is refused, and downloads have a maximum size. See `test_notice.py` and `test_ted_client.py`.
+XML with a DTD or entities is refused, and downloads have a maximum size. See `test_a_bad_file_is_refused` and `test_a_large_answer_is_cut_off`.
 
 ### 6. Using up money or capacity
 

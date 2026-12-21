@@ -13,7 +13,17 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - Commands `draftline run`, `draftline eval` and `draftline migrate`.
 - An example workflow that shows every part of the interface.
 - Tender workflow: finds pump tenders on TED, checks them against the company profile and proposes `go`, `no_go` or `needs_human` with sources.
-- 52 eval cases for tenders, 41 of them real notices, with a live baseline for two versions.
+- 62 eval cases for tenders: 41 real notices and 21 changed copies, 17 of them with a prompt injection.
 - CI fails when a prompt differs from the one in the live baseline.
 - The tender workflow reads a contract value that is only in the text, lists demanded certificates and checks every quote.
+- The reviewer gets a warning when a tender contains instructions for an AI system.
 - `draftline eval --split dev` runs only the cases that prompts may be improved on.
+
+### Security
+
+- Invisible characters are removed from outside text, so nobody can imitate the marker of a data block.
+- Outbound connections, also to the model, only go to chosen hosts with a public address.
+- Agents and tools must be on an allowlist.
+- IBANs are redacted, and logs go through the same filter as traces.
+- The API accepts 60 requests per minute per client.
+- `docs/security.md` explains the threats, the protection and what is still open.
