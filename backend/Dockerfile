@@ -11,7 +11,7 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable
 
-RUN useradd --system --no-create-home app
+RUN useradd --system --no-create-home app && mkdir /outbox && chown app /outbox
 USER app
 
 EXPOSE 8000
