@@ -39,8 +39,10 @@ class ApprovalQueue:
     def __init__(self, sessions: sessionmaker[Session]) -> None:
         self._sessions = sessions
 
-    def submit(self, run_id: UUID, workflow: AnyWorkflow, draft: BaseModel) -> UUID:
-        """Add a draft that waits for a decision."""
+    def submit(
+        self, run_id: UUID, workflow: AnyWorkflow, item: BaseModel, draft: BaseModel
+    ) -> UUID:
+        """Add a draft that waits for a decision, with everything needed to judge it."""
         payload = draft_payload(draft)
         row = DraftRow(
             run_id=run_id,
@@ -48,6 +50,9 @@ class ApprovalQueue:
             workflow_version=workflow.version,
             payload=payload,
             payload_hash=payload_hash(payload),
+            input=item.model_dump(mode="json", exclude_none=True),
+            view=workflow.to_view(draft).model_dump(mode="json"),
+            sources=[source.model_dump(mode="json") for source in workflow.sources(item)],
         )
         with self._sessions.begin() as session:
             session.add(row)

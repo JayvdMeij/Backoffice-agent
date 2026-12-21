@@ -6,6 +6,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
+from draftline.core.drafts import SourceRef
 from draftline.core.models import StrictModel
 
 Decision = Literal["go", "no_go", "needs_human"]
@@ -26,13 +27,6 @@ class TenderInput(StrictModel):
         if (self.notice is None) == (self.fixture is None):
             raise ValueError("give either a notice or a fixture")
         return self
-
-
-class SourceRef(StrictModel):
-    """Where a claim comes from. The quote is literal, in the language of the notice."""
-
-    segment_id: str
-    quote: str
 
 
 class CoreWork(StrictModel):

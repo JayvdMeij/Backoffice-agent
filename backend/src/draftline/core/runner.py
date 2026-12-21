@@ -33,4 +33,4 @@ def prepare_draft(
     ) as trace:
         ctx = RunContext(as_of=as_of, llm=LlmClient(backend, model, budget, trace))
         draft = workflow.run(item, ctx)
-        return ApprovalQueue(sessions).submit(trace.run_id, workflow, draft)
+        return ApprovalQueue(sessions).submit(trace.run_id, workflow, item, draft)

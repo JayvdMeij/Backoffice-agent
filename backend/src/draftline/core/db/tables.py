@@ -92,6 +92,11 @@ class DraftRow(Base):
     workflow_version: Mapped[str]
     payload: Mapped[dict[str, JsonValue]] = mapped_column(JSONB)
     payload_hash: Mapped[str]
+    # Empty for drafts from before migration 0002.
+    input: Mapped[dict[str, JsonValue] | None] = mapped_column(JSONB(none_as_null=True))
+    view: Mapped[dict[str, JsonValue] | None] = mapped_column(JSONB(none_as_null=True))
+    """What the reviewer sees. Saved, so a later version of the code cannot change it."""
+    sources: Mapped[list[dict[str, JsonValue]] | None] = mapped_column(JSONB(none_as_null=True))
     status: Mapped[str] = mapped_column(default="pending", index=True)
     decided_by: Mapped[str | None]
     decided_at: Mapped[datetime | None]

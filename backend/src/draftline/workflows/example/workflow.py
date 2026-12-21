@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 
 from draftline.core.context import ActionContext, RunContext
-from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView
+from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, Fact, SourceText
 from draftline.core.evals.cases import EvalCase
 from draftline.core.evals.scoring import Score
 from draftline.core.llm.prompts import AgentSpec, load_prompt
@@ -35,10 +35,20 @@ class ExampleWorkflow:
         """Ask one agent for a work order."""
         return ctx.llm.complete(TRIAGE, [UntrustedData(item.reference, item.text)])
 
+    def sources(self, item: MaintenanceNote) -> list[SourceText]:
+        """The note is the only source."""
+        return [SourceText(id=item.reference, text=item.text)]
+
     def to_view(self, draft: WorkOrder) -> DraftView:
         """Show the work order to a reviewer."""
+        facts = {"Site": draft.site, "Pump": draft.pump_id}
         return DraftView(
-            title=f"Work order ({draft.urgency})", summary=draft.summary, missing=[*draft.missing]
+            title=f"Work order for {draft.pump_id or 'an unknown pump'}",
+            summary=draft.summary,
+            outcome=f"{draft.urgency} urgency",
+            facts=[Fact(label=label, value=text) for label, text in facts.items() if text],
+            missing=[*draft.missing],
+            on_approval="Saves the work order as a file.",
         )
 
     def execute(self, approved: ApprovedDraft[WorkOrder], ctx: ActionContext) -> ActionResult:

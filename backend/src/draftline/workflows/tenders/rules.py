@@ -9,6 +9,7 @@ from decimal import Decimal
 from typing import Literal
 
 from draftline.core.company_profile import CompanyProfile, HardRules, IfNotStated
+from draftline.core.drafts import SourceRef
 from draftline.workflows.tenders.evidence import locate, locate_all, mentions_amount
 from draftline.workflows.tenders.notice import Lot, Notice, Value
 from draftline.workflows.tenders.schemas import (
@@ -20,7 +21,6 @@ from draftline.workflows.tenders.schemas import (
     Finding,
     LotAssessment,
     LotResult,
-    SourceRef,
     StatedValue,
     Status,
 )

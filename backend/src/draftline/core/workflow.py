@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 import draftline.workflows
 from draftline.core.context import ActionContext, RunContext
-from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView
+from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, SourceText
 from draftline.core.evals.cases import EvalCase
 from draftline.core.evals.scoring import Score
 
@@ -36,6 +36,9 @@ class Workflow[InputT: BaseModel, DraftT: BaseModel](Protocol):
 
     def run(self, item: InputT, ctx: RunContext) -> DraftT:
         """Prepare a draft. Must not change anything outside the system."""
+
+    def sources(self, item: InputT) -> list[SourceText]:
+        """Return the text the draft is based on. Quotes point to these ids."""
 
     def to_view(self, draft: DraftT) -> DraftView:
         """Describe the draft for a reviewer."""

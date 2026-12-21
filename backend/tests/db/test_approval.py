@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from draftline.core.approval import Actor, ApprovalError, ApprovalQueue
 from draftline.core.context import ActionContext, RunContext
 from draftline.core.db.tables import ExecutionRow, RunRow
-from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView
+from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, SourceText
 from draftline.core.evals.cases import EvalCase
 from draftline.core.evals.scoring import Score
 
@@ -49,6 +49,9 @@ class Mailer:
     def run(self, item: Letter, ctx: RunContext) -> Letter:
         return item
 
+    def sources(self, item: Letter) -> list[SourceText]:
+        return [SourceText(id="body", text=item.body)]
+
     def to_view(self, draft: Letter) -> DraftView:
         return DraftView(title="Letter", summary=draft.body)
 
@@ -72,7 +75,7 @@ def draft_id(sessions: sessionmaker[Session], queue: ApprovalQueue) -> UUID:
     with sessions.begin() as session:
         run = RunRow(workflow="mailer", workflow_version="1", mode="mock", as_of=CONTEXT.as_of)
         session.add(run)
-    return queue.submit(run.id, Mailer(), Letter(body="Hallo é"))
+    return queue.submit(run.id, Mailer(), Letter(body="Hallo é"), Letter(body="Hallo é"))
 
 
 def sql(sessions: sessionmaker[Session], statement: str, **values: object) -> None:
@@ -210,6 +213,9 @@ def test_the_database_refuses_an_execution_without_approval(
         ('UPDATE drafts SET payload = \'{"body": "evil"}\'', "cannot change"),
         ("UPDATE drafts SET payload_hash = 'x'", "cannot change"),
         ("UPDATE drafts SET workflow = 'other'", "cannot change"),
+        ("UPDATE drafts SET sources = '[]'", "cannot change"),
+        ("UPDATE drafts SET view = '{}'", "cannot change"),
+        ("UPDATE drafts SET input = NULL", "cannot change"),
         ("UPDATE drafts SET status = 'approved'", "decision_complete"),
     ],
 )
