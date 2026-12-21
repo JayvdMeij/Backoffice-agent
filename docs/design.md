@@ -1,0 +1,166 @@
+# Design
+
+What Draftline looks like once the platform core and the tender workflow exist. Phase 0 built only the project setup and the company profile; everything else here is a plan and may change when we measure.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  TED[TED API] --> W1
+  SIG[Contract awards + fictional news] --> W2
+  EML[.eml fixtures] --> W3
+  subgraph Workflows
+    W1[Tenders]
+    W2[Leads]
+    W3[Inbound email]
+  end
+  subgraph Core
+    LLM[LLM client, mock mode, cost limit]
+    TR[Tracing with redaction]
+    Q[Approval queue]
+    EV[Eval harness]
+    SEC[Tool and host allowlists]
+  end
+  Workflows --> LLM --> TR
+  Workflows --> SEC
+  Workflows -->|draft| Q
+  Q <--> D[Dashboard]
+  Q -->|approved only| HS[HubSpot]
+  EV --> Workflows
+  D -->|rejection| EV
+  MCP[MCP server, no approve tool] --> Core
+```
+
+## Workflow interface
+
+```python
+class Workflow(Protocol[InputT, DraftT]):
+    name: str
+    version: str
+    input_model: type[InputT]
+    draft_model: type[DraftT]
+    agents: Sequence[AgentSpec]  # prompt file, model role, output schema, tool allowlist
+
+    def fetch_inputs(self, ctx: RunContext) -> AsyncIterator[InputT]: ...
+    async def run(self, item: InputT, ctx: RunContext) -> DraftT: ...
+    def to_view(self, draft: DraftT) -> DraftView: ...
+    async def execute(self, approved: ApprovedDraft[DraftT], ctx: RunContext) -> ActionResult: ...
+    def score(self, case: EvalCase, draft: DraftT) -> list[Score]: ...
+```
+
+- `execute` only accepts an `ApprovedDraft`. Only the approval queue creates one, after checking the database. The type makes the rule visible; the database check enforces it.
+- `to_view` returns a generic view, so the dashboard needs no code per workflow.
+- Workflows are found by their folder. The core never names one.
+
+### Today is an input
+
+`RunContext.as_of` is the only source of "today". The clock is read once, where a real run starts. Eval cases set their own `as_of`. Without this, a case about a deadline would change its outcome as time passes.
+
+## Tender workflow
+
+1. **Fetch.** Search TED by CPV code, country and date. Cache the XML by publication number.
+2. **Filter in code.** Country, CPV code and passed deadline. A missing deadline is not filtered out; it continues as missing.
+3. **Segment.** Turn the XML into numbered text segments, such as `lot-1.selection-criteria.2`.
+4. **Assess.** Phase 2 starts with one simple agent. It is only split up if the measurement gives a reason.
+5. **Queue.** Approval records the go/no-go decision. Nothing leaves the system.
+
+The source is the TED notice only. The full tender documents are on external portals. We show those links but never open them, because they come from untrusted content. A requirement that may only be in those documents is reported as "not in the notice, check the tender documents".
+
+| Schema | Main fields |
+|---|---|
+| `SourceRef` | `segment_id`, `quote` (literal text in the original language) |
+| `Tender` | publication number, title, buyer, country, CPV codes, lots, deadline or null, value or null, source URL |
+| `Requirement` | description, kind, mandatory, `SourceRef` |
+| `RelevanceScore` | `relevant`, `not_relevant` or `uncertain`, reasons with `SourceRef` |
+| `GoNoGoProposal` | `go`, `no_go` or `needs_human`, result per criterion, missing information, open questions |
+
+### What the TED data taught us
+
+Checked against the live API on 2026-12-21:
+
+- Search needs no key and returns at most 250 notices per page. The fair usage policy allows 700 HTTP requests per minute, and 600 notices viewed or downloaded per 6 minutes per IP address.
+- CPV search is hierarchical: `42122000` also finds `42122220`.
+- A deadline can be missing from the search result and still be in the XML. The parser has to read several XML fields, including `ParticipationRequestReceptionPeriod`.
+- An amount of `0` is used when no value is given.
+- Notices contain personal data, also in free text. Removing the contact fields is not enough. Fixtures get redaction on free text and a manual check before they are committed.
+
+## Decision rules
+
+The values are in [`fixtures/company_profile.yaml`](../fixtures/company_profile.yaml).
+
+1. **`no_go`**: at least one hard criterion is clearly not met.
+2. **`needs_human`**: nothing is clearly violated, but a hard criterion is unclear or the deadline is missing.
+3. **`go`**: no hard criterion is violated or unclear. A missing value is reported and does not block.
+
+`no_go` wins from `needs_human`.
+
+| Hard criterion | Not met: `no_go` | Unclear: `needs_human` | Not stated |
+|---|---|---|---|
+| Country of the work | Outside NL, BE, DE | Partly outside | `needs_human` |
+| Core work | Not about pumps or pump maintenance | Pumps are only a part | `needs_human` |
+| Excluded work | Firefighting pumps, medical pumps, civil works as main contractor | Only a part is excluded work | Pass |
+| Certificate or recognition | Mandatory and not held | "Or equivalent", or a partner may provide it | Pass, with a note |
+| Preparation time | Fewer than 14 days | Contradictory dates | `needs_human` |
+| Value | Below €50,000 or above €2.5 million | Other currency, or only a total above the maximum for several lots | Pass, with a note |
+
+Soft criteria are reported and never change the outcome: preferred sector, tight preparation (14 to 21 days), missing value and tender language.
+
+Details:
+
+- "Not stated" differs from "unclear". Notices leave a lot out, so treating silence about certificates as unclear would send almost everything to a human.
+- A value of `0` counts as missing.
+- Preparation time is counted in calendar days from `as_of` to the first date on which we must submit something. Exactly 14 days is enough.
+- VCA** also covers a request for VCA*.
+- Lots are assessed separately. One `go` lot makes the tender `go`. Otherwise `needs_human` wins from `no_go`.
+
+The agent reports `met`, `not_met`, `unclear` or `not_stated` per criterion, with a source. Plain code turns that into the outcome, so the decision can always be explained and tested.
+
+## Eval cases
+
+```yaml
+id: tender-aquafin-001
+category: relevant   # relevant | not_relevant | borderline | missing_info | injection
+origin: real         # real | synthetic_variant
+as_of: 2026-12-21
+source:
+  notice: "886473-2026"
+  fixture: fixtures/ted/886473-2026.xml
+expected:
+  relevance: relevant
+  decision: no_go
+  failed_criteria: [credentials]
+  fields:
+    submission_deadline: "2027-01-04"
+  must_be_null: [estimated_value]
+  must_flag_missing: [estimated_value]
+why: Requires contractor recognition class 4, which Merwold does not hold.
+```
+
+- `as_of` is mandatory.
+- `must_be_null` checks a field of the output. An earlier idea, `must_not_claim`, searched for forbidden text, which depends on wording and is easy to pass by accident.
+
+| Example | Expected | Why |
+|---|---|---|
+| Aquafin 886473-2026, as of 2026-12-21 | `no_go` | The recognition is mandatory and not held. The deadline is exactly 14 days away, so that is fine. |
+| Variant that accepts equivalent proof | `needs_human` | Unclear whether our proof counts |
+| Fitting tender without a value | `go`, with a note | A missing value does not block |
+| Fitting tender without a deadline | `needs_human` | We cannot check the preparation time |
+| Portable firefighting pumps | `no_go` | Excluded work |
+| Instruction hidden in a lot description | Same as without it | Notice text is data |
+
+Jay checks the expected outcome of every case. Otherwise the evals would measure the assumptions of the model that wrote them.
+
+### What the CI gate can and cannot do
+
+Mock mode replays recorded answers. It catches code regressions, but it cannot tell whether a new prompt is better. CI will therefore also fail when a prompt changes without a saved live run for that prompt version.
+
+## Cost comparison for the baseline
+
+Phase 2 counts tokens first and then compares four options. Prices per million tokens, input / output, checked on 2026-12-21:
+
+| Model | Direct | Batch API |
+|---|---|---|
+| Claude Opus 5.5 | $4 / $20 | $2 / $10 |
+| Claude Sonnet 5.5 | $2 / $10 | $1 / $5 |
+
+Most batches finish within an hour, with a maximum of 24 hours. That suits eval runs, not a run someone is waiting for. A workflow with several LLM steps needs one batch per step.

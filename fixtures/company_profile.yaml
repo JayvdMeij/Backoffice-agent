@@ -1,0 +1,61 @@
+# Merwold Pumps & Services B.V. is a fictional company. Every fact here is made up.
+# The meaning of each rule is explained in docs/design.md.
+name: Merwold Pumps & Services B.V.
+fictional: true
+summary: >-
+  Supplies, installs and maintains centrifugal, submersible and sewage pumps for
+  water authorities, municipalities, drinking water companies and process industry.
+
+products:
+  - Centrifugal pumps
+  - Submersible pumps
+  - Sewage pumps
+  - Pump control systems
+
+services:
+  - Installation
+  - Preventive and corrective maintenance
+  - Overhaul
+  - 24/7 breakdown service
+
+decision_rules:
+  # A hard criterion that is clearly not met gives no_go.
+  # A hard criterion that is unclear gives needs_human.
+  hard:
+    countries:
+      allowed: [NL, BE, DE]
+      if_not_stated: needs_human
+    core_work:
+      cpv_prefixes: ["42122", "50511"]
+      if_not_stated: needs_human
+    excluded_work:
+      items:
+        - firefighting_pumps
+        - medical_pumps
+        - civil_works_main_contractor
+      if_not_stated: pass
+    credentials:
+      held:
+        - name: ISO 9001
+        - name: VCA**
+          covers: [VCA*]
+      equivalent_or_partner: needs_human
+      if_not_stated: pass_with_note
+    preparation:
+      min_calendar_days: 14
+      if_not_stated: needs_human
+    value_eur:
+      min: 50000
+      max: 2500000
+      zero_means_missing: true
+      if_not_stated: pass_with_note
+
+  # Soft criteria are reported as points of attention. They never change the outcome.
+  soft:
+    preferred_sectors:
+      - water_authority
+      - municipality
+      - drinking_water
+      - process_industry
+    tight_preparation_days: 21
+    languages: [nl, en, de]

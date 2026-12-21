@@ -1,0 +1,24 @@
+export default defineNuxtConfig({
+  modules: ['@nuxt/eslint'],
+  devtools: { enabled: false },
+  app: {
+    head: {
+      title: 'Draftline',
+      htmlAttrs: { lang: 'en' },
+    },
+  },
+  runtimeConfig: {
+    // Server only. Override with NUXT_BACKEND_URL.
+    backendUrl: 'http://127.0.0.1:8000',
+  },
+  compatibilityDate: '2026-12-01',
+  typescript: {
+    strict: true,
+  },
+  telemetry: false,
+  eslint: {
+    config: {
+      stylistic: true,
+    },
+  },
+})

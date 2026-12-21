@@ -1,1 +1,33 @@
+# Personal planning notes
 Draftline_project_en_Claude_Code_prompts.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# Local tooling
+.claude/settings.local.json
+.DS_Store
+.idea/
+.vscode/

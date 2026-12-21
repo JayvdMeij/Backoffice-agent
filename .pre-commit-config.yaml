@@ -1,0 +1,32 @@
+# Install once: uv run --project backend pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  # Local hooks use the versions from the lockfiles, the same ones as CI.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --project backend ruff check --fix
+        language: system
+        files: ^backend/.*\.py$
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --project backend ruff format
+        language: system
+        files: ^backend/.*\.py$
+      - id: eslint
+        name: eslint
+        entry: pnpm --dir dashboard lint:fix
+        language: system
+        files: ^dashboard/.*\.(ts|vue|mjs)$
+        pass_filenames: false

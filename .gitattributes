@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Same line endings on every machine, so formatters and Docker builds agree.
+* text=auto eol=lf
