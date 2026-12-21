@@ -1,5 +1,5 @@
 id: liege-airport-fuel-depot
-category: borderline
+category: not_relevant
 split: holdout
 origin: real
 as_of: 2026-09-16
@@ -7,18 +7,17 @@ input:
   fixture: 636273-2026.xml
 expected:
   fields:
-    decision: needs_human
-    relevance: uncertain
-    failed_criteria: []
-    open_criteria:
-    - core_work
+    decision: no_go
+    relevance: not_relevant
     submission_deadline: '2026-10-15'
   must_be_null:
   - estimated_value
   must_flag_missing:
   - estimated_value
   must_contain:
+    failed_criteria:
+    - core_work
     requirements:
     - VCA
-why: Maintenance of a whole fuel depot; pumps are one item in a long list. VCA** is demanded and
-  held.
+why: Maintenance of a whole fuel depot. Pumps are one item in a long list, and they are for kerosene
+  and diesel. We do not supply pumps for fuel.

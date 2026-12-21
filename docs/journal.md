@@ -100,3 +100,9 @@ These are single runs. The same prompt can score differently next time.
 - **What happened:** to explain the baseline we read the answers to its failed cases. Four of those were holdout cases: `markelo-value-only-in-text`, `schouwen-duiveland-value-only-in-text`, `defence-sites-maintenance` and `seelze-maintenance`. A fix would be made with these cases in mind.
 - **Consequence:** they moved to dev. The 9 cases left in holdout are exactly the ones that passed, so on their own they would look too good.
 - **Fix:** 15 new cases, 13 of them real notices, 4 in dev and 11 in holdout. The old version of the workflow runs on them first, so both versions are measured on the same 52 cases.
+
+## 2026-12-21: Jay checked the labels that needed a judgement
+
+- Claude proposed the outcome of the 15 new cases. For 12 of them it follows from rules Jay approved earlier, such as the maximum value. Jay did not check those one by one.
+- Jay judged the other three, `bad-homburg-reference-amount`, `niersverband-authorised-workshop` and `spaque-leachate-pumps`, and agreed.
+- **One existing label changed.** `liege-airport-fuel-depot` went from `needs_human` to `no_go`. Jay decided that the pumps of Merwold are for water, wastewater and similar liquids, and not for gases, CO2, vacuum or fuel. The company profile did not say this before. The old version is scored again with the new label, so the comparison stays fair.
