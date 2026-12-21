@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"A pump is leaking oil onto the floor and the requester asks for it to be fixed this week.\",\"urgency\":\"high\",\"site\":null,\"pump_id\":null,\"missing\":[\"site\",\"pump_id\"]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 867,
+    "output_tokens": 72
+  }
+}

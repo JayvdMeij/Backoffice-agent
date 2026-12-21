@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Pump P-204 at pumping station Zuiderpolder stopped last night and does not restart, while the backup pump is running for now.\",\"urgency\":\"high\",\"site\":\"Zuiderpolder\",\"pump_id\":\"P-204\",\"missing\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 886,
+    "output_tokens": 86
+  }
+}

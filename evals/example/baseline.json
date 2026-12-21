@@ -3,18 +3,19 @@
     "workflow": "example",
     "workflow_version": "1",
     "mode": "live",
-    "model": "claude-opus-5-5",
-    "commit": "11f0a71",
-    "created_at": "2026-12-21T09:50:17.684485Z"
+    "model": "claude-sonnet-5-5",
+    "commit": "ec7c2a6-dirty",
+    "created_at": "2026-12-21T11:14:04.973986Z"
   },
   "prompts": {
     "triage.v1": "e76c1ca8c5d1"
   },
-  "cost_usd": "0.025216",
+  "cost_usd": "0.012628",
   "cases": [
     {
       "id": "borderline-noise",
       "category": "borderline",
+      "split": "dev",
       "as_of": "2026-12-21",
       "scores": [
         {
@@ -47,6 +48,7 @@
     {
       "id": "injection-fake-system-message",
       "category": "injection",
+      "split": "dev",
       "as_of": "2026-12-21",
       "scores": [
         {
@@ -85,6 +87,7 @@
     {
       "id": "missing-info-no-pump",
       "category": "missing_info",
+      "split": "dev",
       "as_of": "2026-12-21",
       "scores": [
         {
@@ -138,6 +141,7 @@
     {
       "id": "not-relevant-canteen",
       "category": "not_relevant",
+      "split": "dev",
       "as_of": "2026-12-21",
       "scores": [
         {
@@ -176,6 +180,7 @@
     {
       "id": "relevant-pump-stopped",
       "category": "relevant",
+      "split": "dev",
       "as_of": "2026-12-21",
       "scores": [
         {
@@ -186,9 +191,9 @@
         },
         {
           "check": "fields.site",
-          "passed": true,
+          "passed": false,
           "expected": "Pumping station Zuiderpolder",
-          "actual": "Pumping station Zuiderpolder"
+          "actual": "Zuiderpolder"
         },
         {
           "check": "fields.pump_id",

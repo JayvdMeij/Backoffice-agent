@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The note announces that the canteen is closed on Friday afternoon for the Christmas lunch and does not request pump maintenance.\",\"urgency\":\"low\",\"site\":null,\"pump_id\":null,\"missing\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 865,
+    "output_tokens": 75
+  }
+}
