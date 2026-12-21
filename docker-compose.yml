@@ -1,7 +1,6 @@
 name: draftline
 
 services:
-  # Not used by the backend yet; the first tables arrive with the platform core.
   database:
     image: postgres:17-alpine
     environment:
@@ -19,10 +18,23 @@ services:
       timeout: 3s
       retries: 10
 
+  # Runs once and stops. The backend waits for it.
+  migrate:
+    build: ./backend
+    command: ["/app/.venv/bin/draftline", "migrate"]
+    environment: &backend-environment
+      DRAFTLINE_ENVIRONMENT: local
+      DRAFTLINE_DATABASE_URL: postgresql+psycopg://draftline:${POSTGRES_PASSWORD:-draftline}@database:5432/draftline
+    depends_on:
+      database:
+        condition: service_healthy
+
   backend:
     build: ./backend
-    environment:
-      DRAFTLINE_ENVIRONMENT: local
+    environment: *backend-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
