@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 109324-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Veiligheidsregio Fryslân</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00109324-2026</NoticePublicationID>
+            <PublicationDate>2026-02-16+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Preventief- en correctief onderhoud en keuringen van de waterpompen en de achteropbouw van brandweervoertuigen</Name>
+    <Description languageID="NLD">De VRF is opzoek naar een Opdrachtnemer die o.a. de volgende werkzaamheden kan verrichten:
+•	Het onderhouden en keuren van ca. 125 pompen (het uitvoeren van het onderhoud aan haspels, blusmonitor en PTO-as);
+•	Het uitvoeren van capaciteitstesten;
+•	Het onderhoud aan de achteropbouw ca. 98 (de rolluiken, ladderrek, draaikasten, schuiflades, opbouwverlichting en de lichtmast). Het onderhouden en keuren van ca. 100 pompen (het uitvoeren van het onderhoud aan haspels, blusmonitor en PTO-as);
+
+Het onderhoud aan de achteropbouw ca. 90 (de rolluiken, ladderrek, draaikasten, schuiflades, opbouwverlichting en de lichtmast).</Description>
+    <RequestedTenderTotal>
+      <EstimatedOverallContractAmount currencyID="EUR">475000.0</EstimatedOverallContractAmount>
+    </RequestedTenderTotal>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50116000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50110000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-04-02+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Preventief- en correctief onderhoud en keuringen van de waterpompen en de achteropbouw van brandweervoertuigen</Name>
+      <Description languageID="NLD">De VRF is opzoek naar een Opdrachtnemer die o.a. de volgende werkzaamheden kan verrichten:
+•	Het onderhouden en keuren van ca. 100 pompen (het uitvoeren van het onderhoud aan haspels, blusmonitor en PTO-as);
+•	Het uitvoeren van capaciteitstesten;
+•	Het onderhoud aan de achteropbouw ca. 90 (de rolluiken, ladderrek, draaikasten, schuiflades, opbouwverlichting en de lichtmast). Het onderhouden en keuren van ca. 100 pompen (het uitvoeren van het onderhoud aan haspels, blusmonitor en PTO-as);
+
+Het onderhoud aan de achteropbouw ca. 90 (de rolluiken, ladderrek, draaikasten, schuiflades, opbouwverlichting en de lichtmast).</Description>
+      <RequestedTenderTotal>
+        <EstimatedOverallContractAmount currencyID="EUR">475000.0</EstimatedOverallContractAmount>
+      </RequestedTenderTotal>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50116000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50110000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

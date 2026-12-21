@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 363815-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">SPAQuE</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">SPF Stratégie et Appui</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="FRA">Conseil d'Etat</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00363815-2026</NoticePublicationID>
+            <PublicationDate>2026-05-28+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>FRA</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="FRA">Accord-cadre relatif à la maintenance des pompes à lixiviats sur les sites en post-gestion</Name>
+    <Description languageID="FRA">Dans le cadre de ses activités de post-gestion menées au droit d’anciennes décharges précédemment réhabilitées, la SPAQuE procède notamment à la gestion et au traitement d’un des produits générés par les déchets stockés sur ces sites, à savoir : les lixiviats. Pour ce faire, la SPAQuE utilise un nombre conséquent de pompes immergées placées dans des puits servant également à l’extraction du biogaz produit par la biodégradation des déchets. Le lixiviat pompé est ensuite dirigé, via un réseau de collecteurs, soit vers un bassin de stockage temporaire, soit vers une station d’épuration permettant de traiter sur le site même les produits récupérés. Les opérations envisagées dans le cadre du présent cahier spécial des charges consistent donc en un contrôle et une maintenance générale de l’ensemble de ces pompes à lixiviats présentes sur les sites d’Anton (Andenne), d’Erpion (Froidchapelle), de Fontilloi (Namur), d’Hensies, des Isnes (Gembloux), de Limoy (Namur), d’Ormont (Tournai), Chêne à l’Image (Châtelet) et de Mellery (Villers-la-Ville) ; en ce compris les opérations de réparation ou de remplacement éventuelles desdites pompes ainsi que toutes les fournitures et pose de nouveaux accessoires annexes tels que des câbles inox, des manomètres, des détecteurs de débits, des câbles électriques, … En plus de la maintenance générale des pompes proprement dites, les opérations consisteront aussi en une maintenance du réseau d’évacuation des lixiviats pompés. Il sera demandé de remplacer, lorsque nécessaire, les tronçons de collecteurs HDPE, et accessoires annexes, qui pourraient avoir une section utile trop faible en raison d’une présence importante de dépôts (dépôts de nature ferrique couramment observés sur le site de Mellery par exemple). Ces changements seront décidés par le représentant du pouvoir adjudicateur sur base des observations effectuées lors du démontage des pompes et de vérifications ponctuelles qui seront opérées sur le réseau des collecteurs à lixiviats.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>BEL</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>FRA</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-06-26+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="FRA">CSC2026-13 - 1</Name>
+      <Description languageID="FRA">Accord-cadre relatif à la maintenance des pompes à lixiviats sur les sites en post-gestion</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="FRA">Les opérations envisagées dans le cadre du présent cahier spécial des charges consistent donc en un contrôle et une maintenance générale de l’ensemble de ces pompes à lixiviats présentes sur les sites d’Anton (Andenne), d’Erpion (Froidchapelle), de Fontilloi (Namur), d’Hensies, des Isnes (Gembloux), de Limoy (Namur), d’Ormont (Tournai), Chêne à l’Image (Châtelet) et de Mellery (Villers-la-Ville)</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>BEL</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

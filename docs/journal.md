@@ -94,3 +94,9 @@ What went wrong, per cause:
 For phase 3: both cases of cause 3 are in the holdout split. We know the cause now, so a fix would be tuned on them. New dev cases of this kind are needed first, for example notice 628703-2026.
 
 These are single runs. The same prompt can score differently next time.
+
+## 2026-12-21: Four holdout cases were no longer neutral
+
+- **What happened:** to explain the baseline we read the answers to its failed cases. Four of those were holdout cases: `markelo-value-only-in-text`, `schouwen-duiveland-value-only-in-text`, `defence-sites-maintenance` and `seelze-maintenance`. A fix would be made with these cases in mind.
+- **Consequence:** they moved to dev. The 9 cases left in holdout are exactly the ones that passed, so on their own they would look too good.
+- **Fix:** 15 new cases, 13 of them real notices, 4 in dev and 11 in holdout. The old version of the workflow runs on them first, so both versions are measured on the same 52 cases.

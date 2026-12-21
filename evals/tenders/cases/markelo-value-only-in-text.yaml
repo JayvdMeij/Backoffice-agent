@@ -1,6 +1,6 @@
 id: markelo-value-only-in-text
 category: borderline
-split: holdout
+split: dev
 origin: real
 as_of: 2026-12-08
 input:

@@ -1,6 +1,6 @@
 id: defence-sites-maintenance
 category: relevant
-split: holdout
+split: dev
 origin: real
 as_of: 2026-07-08
 input:

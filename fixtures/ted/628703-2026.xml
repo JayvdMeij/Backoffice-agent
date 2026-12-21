@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 628703-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Gemeente Waalwijk</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00628703-2026</NoticePublicationID>
+            <PublicationDate>2026-09-11+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Reinigen, preventief en correctief onderhoud pompinstallaties gemeente Waalwijk, Dongen en Hilvarenbeek</Name>
+    <Description languageID="NLD">De opdracht omvat het reinigen, preventief en correctief onderhoud pompinstallaties van gemeente Waalwijk (perceel 1), gemeente Dongen (perceel 2) en gemeente Hilvarenbeek (perceel 3). Verwachte omvang van de raamovereenkomst:
+De gemeente Waalwijk verwacht over de gehele looptijd (maximaal 4 jaar) van de raamovereenkomst diensten af te nemen met een verwachte totale waarde van € 325.000,-.
+
+De gemeente Dongen verwacht over de gehele looptijd (maximaal 4 jaar) van de raamovereenkomst diensten af te nemen met een verwachte totale waarde van € 75.000,-.
+
+De gemeente Hilvarenbeek verwacht over de gehele looptijd (maximaal 4 jaar) van de raamovereenkomst diensten af te nemen met een verwachte totale waarde van € 100.000,-.
+
+Maximumomvang van de raamovereenkomst:
+De gemeente Waalwijk neemt gedurende de looptijd van de raamovereenkomst diensten af, met een maximale totale waarde van € 1.500.000,-. Zodra het maximumbedrag bereikt wordt, eindigt de raamovereenkomst automatisch.
+
+De gemeente Dongen neemt gedurende de looptijd van de raamovereenkomst diensten af, met een maximale totale waarde van € 400.000,-. Zodra het maximumbedrag bereikt wordt, eindigt de raamovereenkomst automatisch.
+
+De gemeente Hilvarenbeek neemt gedurende de looptijd van de raamovereenkomst diensten af, met een maximale totale waarde van € 450.000,-. Zodra het maximumbedrag bereikt wordt, eindigt de raamovereenkomst automatisch.
+
+U kunt aan deze hoeveelheden en waarden geen rechten ontlenen.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511100</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-10-27+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 1 gemeente Waalwijk</Name>
+      <Description languageID="NLD">Perceel gemeente Waalwijk -</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511100</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0002</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-10-27+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 2 gemeente Dongen</Name>
+      <Description languageID="NLD">Perceel gemeente Dongen</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511100</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0003</ID>
+    <TenderingTerms>
+      <Language>
+        <ID>NLD</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-10-27+01:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 3 gemeente Hilvarenbeek</Name>
+      <Description languageID="NLD">Perceel gemeente Hilvarenbeek</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511100</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

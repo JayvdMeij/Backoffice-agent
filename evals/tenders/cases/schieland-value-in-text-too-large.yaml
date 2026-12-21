@@ -1,0 +1,17 @@
+id: schieland-value-in-text-too-large
+category: not_relevant
+split: holdout
+origin: real
+as_of: 2026-01-21
+input:
+  fixture: 45523-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: relevant
+    submission_deadline: '2026-04-15'
+    estimated_value: '45000000'
+  must_contain:
+    failed_criteria:
+    - value_eur
+why: The work fits, but the text gives an expected value of EUR 45 million.

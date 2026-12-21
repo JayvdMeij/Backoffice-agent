@@ -1,0 +1,22 @@
+id: bad-homburg-reference-amount
+category: borderline
+split: dev
+origin: real
+as_of: 2026-08-26
+input:
+  fixture: 587759-2026.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: uncertain
+    failed_criteria: []
+    submission_deadline: '2026-10-07'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    open_criteria:
+    - core_work
+why: 'Mechanical equipment for a new pumping station: 7 pumps, but also valves, pipes and compressed air.
+  The only amount in the text, EUR 400,000, is about a reference project and not about this contract.'

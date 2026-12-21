@@ -1,0 +1,20 @@
+id: zundert-see-documents
+category: missing_info
+split: holdout
+origin: real
+as_of: 2026-04-30
+input:
+  fixture: 298358-2026.xml
+expected:
+  fields:
+    decision: go
+    relevance: relevant
+    failed_criteria: []
+    open_criteria: []
+    submission_deadline: '2026-06-01'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+why: Maintenance of sewer pump installations. No value, and for details the notice points to documents
+  we do not read. That is a warning, not a reason to stop.

@@ -1,0 +1,18 @@
+id: fire-engine-pump-maintenance
+category: not_relevant
+split: holdout
+origin: real
+as_of: 2026-02-16
+input:
+  fixture: 109324-2026.xml
+expected:
+  fields:
+    decision: no_go
+    relevance: not_relevant
+    submission_deadline: '2026-04-02'
+    estimated_value: '475000'
+  must_contain:
+    failed_criteria:
+    - excluded_work
+why: Maintenance of the pumps and bodywork of fire engines. The text says water pumps, but these are firefighting
+  pumps.

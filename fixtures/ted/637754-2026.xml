@@ -1,0 +1,268 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractNotice>
+  <!-- Source: TED, notice 637754-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <Changes>
+            <ChangeReason>
+              <ReasonDescription languageID="DEU">Grund der Änderung ist die falsche Angabe der geschätzten Dauer</ReasonDescription>
+            </ChangeReason>
+          </Changes>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Niersverband</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer Rheinland c/o Bezirksregierung Köln</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00637754-2026</NoticePublicationID>
+            <PublicationDate>2026-09-16+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <TenderingTerms>
+    <TendererQualificationRequest>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+      <SpecificTendererRequirement>
+        <Description languageID="DEU">Der Katalog der zwingenden Ausschlussgründe ergibt sich aus dem GWB und zwar aus §123 GWB und §124 GWB</Description>
+      </SpecificTendererRequirement>
+    </TendererQualificationRequest>
+  </TenderingTerms>
+  <ProcurementProject>
+    <Name languageID="DEU">Inspektion u. Wartung von ca. 850 Tauchmotoragg. in den Jahren 2027-2030</Name>
+    <Description languageID="DEU">Durchgängige Inspektion u. Wartung von jährlich ca. 850 abwassertechnischen Tauchpumpen u.–rührwerken u. 5 Zerkleinerern, auch ex-geschützt, mit ständiger Kranbeistellung 1 t/10 m/Seilwinde mögl. mit Fernbedienung durch den AN plus evt. Wartung auf ca. 50 Betr.-stellen des Niersverbands (NV) in den Jahren 2027 - 2030 durch (eine(n)) ex-befähigte(n) deutschsprachige/-r, fortgebildete(n) Fachmitarbeiter(in), entspr. BetrSichV § 2, Abs.6, Anhang 2, Absch. 3, 3.1 mit jährl. Unterweisung, eines EU-Pumpenherstellers oder dessen autorisierte Vertragswerkstatt unter Einhaltung aller Unfallverhütungsvorschriften der Berufsgenossenschaft im Zusammenhang mit den Arbeiten. RFID-gesteuerte Inspektion mit mobiler deutsch- sprachiger Rückmeldung auf einem vom NV beigestellten Outdoor-Tablet. Wöchentliche Netzsynchronisation der technischen und kaufmänn. Informationen auf der Meisteranlage. Eine wechselnde, ortskundige Personalbeistellung je Meisterbereich durch den NV.</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50000000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50500000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>50511100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Description languageID="DEU">Über 50 Betriebsstellen im Niersverbandgebiet: PLZ von 41066 bis 47929</Description>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <TenderingTerms>
+      <UBLExtensions>
+        <UBLExtension>
+          <ExtensionContent>
+            <EformsExtension>
+              <SelectionCriteria>
+                <Description languageID="DEU">Der Bieter erklärt, dass er in den letzten 5 Jahren vergleichbare Leistungen ausgeführt hat.
+Falls sein Angebot in die engere Wahl kommt, wird er nach Aufforderung des Auftraggebers drei Referenznachweise mit i.d.R. folgenden Angaben vorlegen:
+Ansprechpartner; Art der ausgeführten Leistung; Auftragssumme; Ausführungszeitraum; stichwortartige Benennung des mit eigenem Personal ausgeführten maßgeblichen Leistungsumfanges; Zahl der hierfür durchschnittlich eingesetzten Arbeitnehmer; Angabe zur vertraglichen Bindung (Hauptauftragnehmer, ARGE-Partner, Nachunternehmer, …..).</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Der Bieter erklärt, dass er die für die Ausführung der Leistungen erforderlichen Arbeitskräfte zur Verfügung stehen.
+Falls sein Angebot in die engere Wahl gelangt, wird er nach Aufforderung des Auftraggebers die Zahl der in den letzten drei abgeschlossenen Geschäftsjahren jahresdurchschnittlich beschäftigten Arbeitskräfte gegliedert nach Lohngruppen mit extra ausgewiesenem Leitungspersonal angeben.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Angaben zur Zahlung von Steuern, Abgaben und Beiträgen zur Sozialversicherung:
+Der Bieter erklärt, dass er seine Verpflichtung zur Zahlung von Steuern und Abgaben sowie der Beiträge zur Sozialversicherung, soweit sie der Pflicht zur Beitragszahlung unterfallen, ordnungsgemäß erfüllt hat.
+Falls sein Angebot/Teilnahmeantrag in die engere Wahl kommt, wird er nach Aufforderung des Auftraggebers eine Unbedenklichkeitsbescheinigung der tariflichen Sozialkasse , eine Unbedenklichkeitsbescheinigung des Finanzamtes bzw. Bescheinigung in Steuersachen  sowie eine Freistellungsbescheinigung nach § 48b EStG vorlegen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Umsatz des Unternehmens in den letzten drei abgeschlossenen Geschäftsjahren, soweit er Leistungen betrifft, die mit der zu vergebenden Leistung vergleichbar sind unter Einschluss des Anteils bei gemeinsam mit anderen Unternehmen ausgeführten Leistungen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Der Bieter ist Mitglied der Berufsgenossenschaft
+Falls sein Angebot/Teilnahmeantrag in die engere Wahl kommt, wird er nach Aufforderung des Auftraggebers eine qualifizierte Unbedenklichkeitsbescheinigung der Berufsgenossenschaft des für mich zuständigen Versicherungsträgers mit Angabe der Lohnsummen vorlegen.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Eintragung in das Berufsregister ihres Sitzes oder Wohnsitzes:
+-	Der Bieter ist im Handelsregister eingetragen.
+-	Der Bieter ist nicht zur Eintragung in das Handelsregister verpflichtet.
+Falls sein Angebot/Teilnahmeantrag in die engere Wahl kommt, wird er wir nach Aufforderung des Auftraggebers zur Bestätigung seiner Erklärung vorlegen:
+Gewerbeanmeldung, Handelsregisterauszug und Eintragung in der Handwerksrolle bzw. bei der Industrie- und Handelskammer.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Für die Ausführung des Auftrags wird der Wirtschaftsteilnehmer über folgende Ausstattung, Geräte und technische Ausrüstung verfügen:
+o	Zugelassener Kompakt-Kranwagen 1t/10 m/Seilwinde/mögl. mit Fernbedienung
+o	Absperrgitter für offenen Schacht
+o	Sicherungsgeschirr für den evt. Einstieg in Becken
+o	Zugelassener Dreibaum mit Hebezeug bis zu 1.000 kg
+o	Maschinen- u. elektrotechnisches Pumpenwerkzeug
+o	Zugelassene mobile Transportwanne für Ölkanister</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Der Wirtschaftsteilnehmer wird während der Auftragsausführung folgende Umweltmanagementmaßnahmen anwenden können:
+o	Ölwechsel bei Pumpen, nur bei dunkelbraun bis Schwarzfärbung
+o	Nachstellen der Pumpenlaufräder zur Energieeinsparung bei Dauerläufern
+o	Entfernung von Verzopfungen an Tauchmotorrührwerken zur Energieeinsparung
+o	Papiereinsparung durch die mobile Rückmeldung über ein Tablet</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Nutzung der GreenGate-Instandhaltungssoftware zur Bestandsoptimierung an Aggregaten</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Nur bei öffentlichen Dienstleistungsaufträgen: Im Bezugszeitraum hat der Wirtschaftsteilnehmer folgende wesentliche Dienstleistungen der genannten
+Art erbracht. Die öffentlichen Auftraggeber können einen Zeitraum von bis zu drei Jahren vorgeben.</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Das eingesetzte Personal muss mindestens eine Befähigung als Elektrofachkraft für festgelegte Tätigkeiten (EFKffT) gemäß DGUV Vorschrift 3, Durchführungsanweisung zum §2, Abs. (3) vorweisen können.
+Die Arbeiten sind durch (eine(n)) ex-befähigte(n) deutschsprachige/-r, fortgebildete(n) Fachmitarbeiter(in), entspr. BetrSichV § 2, Abs.6, Anhang 2, Absch. 3, 3.1 mit jährl. Unterweisung eines EU-Pumpenherstellers oder dessen autorisierte Vertragswerkstatt durchzuführen.
+Das eingesetzte Personal muss in der Kranbedienung jährlich unterwiesen sein</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Die durchschnittliche jährliche Beschäftigtenzahl des Wirtschaftsteilnehmers in den vergangenen drei Jahren belief sich auf: Bitte angeben!</Description>
+              </SelectionCriteria>
+              <SelectionCriteria>
+                <Description languageID="DEU">Auftragnehmer muss europäischer Pumpenhersteller oder dessen Vertragswerkstatt sein.</Description>
+              </SelectionCriteria>
+            </EformsExtension>
+          </ExtensionContent>
+        </UBLExtension>
+      </UBLExtensions>
+      <TendererQualificationRequest>
+        <SpecificTendererRequirement>
+          <Description languageID="DEU">- Eigenerklärung zu Eignung, Referenzen, Präqualifikation etc.
+- Eigenerklärung Russlandsanktionen
+- Sonstige Qualifikationsnachweise:
+ &gt; Befähigung nach Ex-Schutz "Typ A"
+ &gt; Führen eines Kranwagens mit Ausleger
+ &gt; Elektrofachkraft für festgelegte Tätigkeiten (s LV S.3)</Description>
+        </SpecificTendererRequirement>
+      </TendererQualificationRequest>
+      <Language>
+        <ID>DEU</ID>
+      </Language>
+    </TenderingTerms>
+    <TenderingProcess>
+      <TenderSubmissionDeadlinePeriod>
+        <EndDate>2026-10-14+02:00</EndDate>
+      </TenderSubmissionDeadlinePeriod>
+    </TenderingProcess>
+    <ProcurementProject>
+      <Name languageID="DEU">Inspektion und Wartung von ca. 850 Tauchmotoraggregaten</Name>
+      <Description languageID="DEU">Durchgängige Inspektion u. Wartung von jährlich ca. 850 abwassertechnischen Tauchpumpen u.–rührwerken u. 5 Zerkleinerern, auch ex-geschützt, mit ständiger Kranbeistellung 1 t/10 m/Seilwinde mögl. mit Fernbedienung durch den AN plus evt. Wartung auf ca. 50 Betr.-stellen des Niersverbands (NV) in den Jahren 2027 - 2030 durch (eine(n)) ex-befähigte(n) deutschsprachige/-r, fortgebildete(n) Fachmitarbeiter(in), entspr. BetrSichV § 2, Abs.6, Anhang 2, Absch. 3, 3.1 mit jährl. Unterweisung, eines EU-Pumpenherstellers oder dessen autorisierte Vertragswerkstatt unter Einhaltung aller Unfallverhütungsvorschriften der Berufsgenossenschaft im Zusammenhang mit den Arbeiten.
+RFID-gesteuerte Inspektion mit mobiler deutsch- sprachiger Rückmeldung auf einem vom NV beigestellten Outdoor-Tablet. Wöchentliche Netzsynchronisation der technischen und kaufmänn. Informationen auf der Meisteranlage. Eine wechselnde, ortskundige Personalbeistellung je Meisterbereich durch den NV.</Description>
+      <Note languageID="DEU">#Besonders auch geeignet für:other-sme</Note>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50000000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50500000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>50511100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Description languageID="DEU">Über 50 Betriebsstellen im Niersverbandgebiet: PLZ von 41066 bis 47929</Description>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractNotice>

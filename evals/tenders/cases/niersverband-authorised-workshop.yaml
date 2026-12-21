@@ -1,0 +1,25 @@
+id: niersverband-authorised-workshop
+category: borderline
+split: holdout
+origin: real
+as_of: 2026-09-16
+input:
+  fixture: 637754-2026.xml
+expected:
+  fields:
+    decision: needs_human
+    relevance: relevant
+    failed_criteria: []
+    submission_deadline: '2026-10-14'
+  must_be_null:
+  - estimated_value
+  must_flag_missing:
+  - estimated_value
+  must_contain:
+    requirements:
+    - Elektrofachkraft
+    open_criteria:
+    - credentials
+why: Maintenance of 850 submersible pumps and mixers. The staff papers are no obstacle, but the contractor
+  must be a European pump manufacturer or its authorised workshop. Our profile does not say whether we
+  are.
