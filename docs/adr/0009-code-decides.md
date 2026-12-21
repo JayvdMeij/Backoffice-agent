@@ -16,6 +16,8 @@ A notice has fixed fields, such as the deadline and CPV codes, and running text 
 
 CPV codes only reject when there is no doubt. Buyers choose them loosely, so a broader code or a code for another part of the job is not enough.
 
+**Added on 2026-12-21, phase 3.** Buyers sometimes give the value only in the text. The agent then reports the amount with a quote. Code uses it only when the field is empty and the amount is written in that quote. A fixed field always wins.
+
 ## Alternatives
 
 - **Let the agent propose the decision.** Less code, but the reasoning is hidden in the model, and a changed rule means a changed prompt.

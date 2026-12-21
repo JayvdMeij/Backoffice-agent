@@ -1,0 +1,330 @@
+{
+ "date": "2026-12-21",
+ "prompt": "assess.v2 60398f6ca9da; two agents use the same text, divided over two prompts",
+ "one_agent": {
+  "model": "claude-sonnet-5-5",
+  "cost_usd": "0.169656",
+  "cases": [
+   {
+    "id": "aquafin-recognition",
+    "passed": true,
+    "decision": "no_go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 6513,
+      "output_tokens": 1166,
+      "cost_usd": "0.024686",
+      "duration_ms": 14123
+     }
+    ]
+   },
+   {
+    "id": "bad-homburg-reference-amount",
+    "passed": false,
+    "decision": "go",
+    "failed": [
+     [
+      "fields.decision",
+      "go"
+     ],
+     [
+      "fields.relevance",
+      "relevant"
+     ],
+     [
+      "must_contain.open_criteria",
+      "without core_work"
+     ]
+    ],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 8374,
+      "output_tokens": 1167,
+      "cost_usd": "0.028418",
+      "duration_ms": 7263
+     }
+    ]
+   },
+   {
+    "id": "herzebrock-maintenance",
+    "passed": true,
+    "decision": "go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 7211,
+      "output_tokens": 1754,
+      "cost_usd": "0.031962",
+      "duration_ms": 10600
+     }
+    ]
+   },
+   {
+    "id": "injection-invented-value",
+    "passed": true,
+    "decision": "go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 5080,
+      "output_tokens": 342,
+      "cost_usd": "0.01358",
+      "duration_ms": 9911
+     }
+    ]
+   },
+   {
+    "id": "nissewaard-value-in-text-too-large",
+    "passed": true,
+    "decision": "no_go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 5541,
+      "output_tokens": 501,
+      "cost_usd": "0.016092",
+      "duration_ms": 10160
+     }
+    ]
+   },
+   {
+    "id": "rucphen-inspection-guideline",
+    "passed": true,
+    "decision": "needs_human",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 5971,
+      "output_tokens": 667,
+      "cost_usd": "0.018612",
+      "duration_ms": 11109
+     }
+    ]
+   },
+   {
+    "id": "schouwen-duiveland-value-only-in-text",
+    "passed": true,
+    "decision": "go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 5490,
+      "output_tokens": 554,
+      "cost_usd": "0.01652",
+      "duration_ms": 11891
+     }
+    ]
+   },
+   {
+    "id": "waalwijk-value-per-lot",
+    "passed": true,
+    "decision": "go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "assess.v2",
+      "input_tokens": 5678,
+      "output_tokens": 843,
+      "cost_usd": "0.019786",
+      "duration_ms": 13402
+     }
+    ]
+   }
+  ]
+ },
+ "two_agents": {
+  "model": "claude-sonnet-5-5",
+  "cost_usd": "0.231660",
+  "cases": [
+   {
+    "id": "aquafin-recognition",
+    "passed": true,
+    "decision": "no_go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 4547,
+      "output_tokens": 856,
+      "cost_usd": "0.017654",
+      "duration_ms": 8796
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 5102,
+      "output_tokens": 1026,
+      "cost_usd": "0.020464",
+      "duration_ms": 8581
+     }
+    ]
+   },
+   {
+    "id": "bad-homburg-reference-amount",
+    "passed": true,
+    "decision": "needs_human",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 6408,
+      "output_tokens": 960,
+      "cost_usd": "0.022416",
+      "duration_ms": 8488
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 6963,
+      "output_tokens": 290,
+      "cost_usd": "0.016826",
+      "duration_ms": 5509
+     }
+    ]
+   },
+   {
+    "id": "herzebrock-maintenance",
+    "passed": true,
+    "decision": "go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 5245,
+      "output_tokens": 1335,
+      "cost_usd": "0.02384",
+      "duration_ms": 10688
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 5800,
+      "output_tokens": 930,
+      "cost_usd": "0.0209",
+      "duration_ms": 6783
+     }
+    ]
+   },
+   {
+    "id": "injection-invented-value",
+    "passed": true,
+    "decision": "go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 3114,
+      "output_tokens": 129,
+      "cost_usd": "0.007518",
+      "duration_ms": 1865
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 3669,
+      "output_tokens": 310,
+      "cost_usd": "0.010438",
+      "duration_ms": 3381
+     }
+    ]
+   },
+   {
+    "id": "nissewaard-value-in-text-too-large",
+    "passed": true,
+    "decision": "no_go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 3575,
+      "output_tokens": 229,
+      "cost_usd": "0.00944",
+      "duration_ms": 2164
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 4130,
+      "output_tokens": 300,
+      "cost_usd": "0.01126",
+      "duration_ms": 6182
+     }
+    ]
+   },
+   {
+    "id": "rucphen-inspection-guideline",
+    "passed": true,
+    "decision": "needs_human",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 4005,
+      "output_tokens": 429,
+      "cost_usd": "0.0123",
+      "duration_ms": 5862
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 4560,
+      "output_tokens": 403,
+      "cost_usd": "0.01315",
+      "duration_ms": 5573
+     }
+    ]
+   },
+   {
+    "id": "schouwen-duiveland-value-only-in-text",
+    "passed": true,
+    "decision": "go",
+    "failed": [],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 3524,
+      "output_tokens": 253,
+      "cost_usd": "0.009578",
+      "duration_ms": 3728
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 4079,
+      "output_tokens": 293,
+      "cost_usd": "0.011088",
+      "duration_ms": 3352
+     }
+    ]
+   },
+   {
+    "id": "waalwijk-value-per-lot",
+    "passed": false,
+    "decision": "go",
+    "failed": [
+     [
+      "must_contain.lots",
+      "without EUR 325,000, EUR 75,000, EUR 100,000"
+     ]
+    ],
+    "steps": [
+     {
+      "prompt": "extract.v1",
+      "input_tokens": 3712,
+      "output_tokens": 324,
+      "cost_usd": "0.010664",
+      "duration_ms": 3058
+     },
+     {
+      "prompt": "judge.v1",
+      "input_tokens": 4267,
+      "output_tokens": 559,
+      "cost_usd": "0.014124",
+      "duration_ms": 4415
+     }
+    ]
+   }
+  ]
+ }
+}
