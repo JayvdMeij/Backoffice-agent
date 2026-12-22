@@ -1,5 +1,7 @@
 # Operations
 
+> **Not deployed.** Draftline runs locally with `docker compose up`. The steps for Azure were prepared but never tried, so expect to fix things on the way. [Finding out what went wrong](#find-out-what-went-wrong) works locally too, from the log line onwards.
+
 How to put Draftline live, how to go back, and how to find out what went wrong. The choices are in [ADR 0013](adr/0013-hosting.md) and [ADR 0014](adr/0014-daily-job.md).
 
 ## What runs where

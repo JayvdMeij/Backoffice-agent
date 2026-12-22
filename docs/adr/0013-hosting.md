@@ -1,7 +1,9 @@
 # 0013. Azure Container Apps, with a separate public demo
 
-- Status: Accepted
+- Status: Accepted, but not carried out
 - Date: 2026-12-22
+
+> **Later on 2026-12-22:** Jay decided not to pay for hosting. The files are in the repository and CI compiles them, but nothing was ever deployed. What the text below says about Azure is the plan. The demo and the separate database user do work, also with `docker compose`.
 
 ## Context
 

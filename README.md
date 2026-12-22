@@ -6,7 +6,7 @@ Draftline prepares recurring work in sales, operations and support: assessing pu
 
 It runs for a fictional company, Merwold Pumps & Services B.V.
 
-> **Work in progress.** The platform core, the tender workflow and the dashboard work, and everything to put them live is ready. Leads and incoming email come later. See the [design](docs/design.md) for where this is going.
+> **Work in progress.** The platform core, the tender workflow and the dashboard work, and run locally. The files for Azure are prepared, but were never deployed. Leads and incoming email come later. See the [design](docs/design.md) for where this is going.
 
 ![A tender in the dashboard: findings on the left, the source text with marked quotes on the right](docs/images/review.png)
 
@@ -55,6 +55,6 @@ docker compose down
 docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build --wait
 ```
 
-How it runs in the cloud, with a daily job and alerts, is in [operations](docs/operations.md).
+How it would run in the cloud, with a daily job and alerts, is in [operations](docs/operations.md).
 
 Tender data comes from TED and is reduced and redacted. It may be reused under the policy of the European Commission.

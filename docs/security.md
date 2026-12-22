@@ -1,5 +1,7 @@
 # Security
 
+Draftline runs locally. What this page says about Azure is how it is prepared, not something that was tested there.
+
 What someone could try, what stops it, how we know, and what is still open. The most important idea: **we assume that the model can be tricked**. That may lead to a wrong proposal. It must never lead to an action.
 
 ## What we protect
@@ -42,7 +44,7 @@ Everyone who can write text that we read: buyers who publish tenders, and later 
 | The IP address must be public, and we connect to the address we checked | `test_a_good_name_with_an_internal_address_is_refused` |
 | Only one module can open connections | `test_only_one_module_opens_connections` |
 
-**Still open:** these checks are in our code. Code that goes around them could still reach the network. A firewall that knows host names is a good second layer, but the live version does not have one: that needs an extra paid service.
+**Still open:** these checks are in our code. Code that goes around them could still reach the network. A firewall that knows host names is a good second layer, but the plan for Azure does not have one: that needs an extra paid service.
 
 ### 3. Acting without approval
 
@@ -91,7 +93,7 @@ Behind the proxy of Azure, visitors count by the address that the proxy adds. Wh
 
 ### 7. Secrets
 
-Keys are only in environment variables. The live version keeps them in Azure. GitHub has none: it signs in with a short-lived token that only works from the `production` environment. A commit hook looks for private keys. The API key is not shown in errors, because messages from the API are not passed on.
+Keys are only in environment variables. On Azure they would be kept there. GitHub has none: it signs in with a short-lived token that only works from the `production` environment. A commit hook looks for private keys. The API key is not shown in errors, because messages from the API are not passed on.
 
 **Still open:** that token may change everything in the Azure group of this project, so whoever can change `main` can reach the secrets. The database accepts connections from anywhere inside Azure, also from other customers, and is protected by a password and TLS. Both versions share one container environment. Also, nothing scans for other kinds of keys, and dependencies are not checked for known problems automatically.
 
