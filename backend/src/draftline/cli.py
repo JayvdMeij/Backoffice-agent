@@ -25,6 +25,7 @@ from draftline.core.demo import seed
 from draftline.core.evals.cases import Split, load_cases
 from draftline.core.evals.harness import run_eval
 from draftline.core.evals.report import EvalMeta, load_report, regressions, save_report, to_markdown
+from draftline.core.follow_up import follow_up
 from draftline.core.llm.budget import Budget
 from draftline.core.llm.client import LlmClient
 from draftline.core.llm.errors import LlmError
@@ -34,7 +35,7 @@ from draftline.core.llm.request import Backend
 from draftline.core.logs import set_up_logs
 from draftline.core.runner import prepare_draft
 from draftline.core.trace import MemoryTrace
-from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
+from draftline.core.workflow import AnyWorkflow, FollowsUp, UnknownWorkflowError, get_workflow
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
 users = typer.Typer(no_args_is_help=True, help="Manage who can sign in to the dashboard.")
@@ -207,6 +208,22 @@ def daily(
         raise _fail("the database is not ready; run `draftline migrate` first") from error
     if result.error or result.failed:
         raise typer.Exit(1)
+
+
+@app.command("follow-up")
+def follow_up_command(workflow: str) -> None:
+    """Look at what became of approved drafts, such as a deal in the CRM. Free."""
+    selected = _workflow(workflow)
+    if not isinstance(selected, FollowsUp):
+        raise _fail(f"the results of {workflow} do not live on in another system")
+    try:
+        with connect(get_settings().database_url) as engine:
+            result = follow_up(selected, session_factory(engine))
+    except OperationalError as error:
+        raise _fail("cannot reach the database; start it with `docker compose up`") from error
+    except ProgrammingError as error:
+        raise _fail("the database is not ready; run `draftline migrate` first") from error
+    typer.echo(f"Looked at {result.checked}, and {result.changed} changed")
 
 
 @app.command("eval")

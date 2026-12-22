@@ -4,7 +4,7 @@ import importlib
 import pkgutil
 from collections.abc import Iterable, Mapping
 from types import ModuleType
-from typing import Any, Protocol
+from typing import Any, Protocol, runtime_checkable
 
 from pydantic import BaseModel
 
@@ -58,6 +58,17 @@ class Workflow[InputT: BaseModel, DraftT: BaseModel](Protocol):
 
     def score(self, case: EvalCase, draft: DraftT) -> list[Score]:
         """Return checks on top of the standard ones. An empty list is fine."""
+
+
+@runtime_checkable
+class FollowsUp(Protocol):
+    """Optional, for a workflow whose result lives on in another system."""
+
+    @property
+    def name(self) -> str: ...
+
+    def follow_up(self, result: ActionResult) -> str | None:
+        """Return the state of a result now, in a few words. None when there is none."""
 
 
 # Any: the registry holds workflows with different input and draft types.

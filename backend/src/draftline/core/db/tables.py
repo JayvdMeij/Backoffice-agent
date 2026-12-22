@@ -186,3 +186,14 @@ class ExecutionRow(Base):
     error: Mapped[str | None]
     started_at: Mapped[datetime] = mapped_column(server_default=func.now())
     finished_at: Mapped[datetime | None]
+
+
+class FollowUpRow(Base):
+    """The state of an approved draft in another system. Only changes are saved."""
+
+    __tablename__ = "follow_ups"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    draft_id: Mapped[UUID] = mapped_column(ForeignKey("drafts.id"), index=True)
+    state: Mapped[str]
+    seen_at: Mapped[datetime] = mapped_column(server_default=func.now())

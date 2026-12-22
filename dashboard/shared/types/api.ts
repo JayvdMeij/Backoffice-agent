@@ -91,6 +91,7 @@ export interface DraftDetail {
     result: { summary: string, reference: string | null } | null
     error: string | null
   } | null
+  follow_ups: { state: string, seen_at: string }[]
   correction_fields: CorrectionField[]
   eval_case: NewCase | null
 }

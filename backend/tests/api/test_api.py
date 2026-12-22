@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from draftline.api.app import create_app
 from draftline.core.config import Settings
+from draftline.core.db.tables import FollowUpRow
 from draftline.workflows.example.workflow import ExampleWorkflow
 from tests.api.conftest import PASSWORD, ROOT, Prepare, SignIn
 
@@ -122,6 +123,21 @@ def test_approving_carries_it_out_once(
     assert len([*settings.outbox_dir.iterdir()]) == 1
     assert client.post(f"/drafts/{draft_id}/approve").status_code == 409
     assert client.post(f"/drafts/{draft_id}/reject", json={"reason": "no"}).status_code == 409
+
+
+def test_a_draft_shows_what_became_of_it(
+    sign_in: SignIn, prepare: Prepare, sessions: sessionmaker[Session]
+) -> None:
+    draft_id = prepare()
+    client = sign_in("rita")
+    client.post(f"/drafts/{draft_id}/approve")
+    for state in ("New", "Won"):
+        with sessions.begin() as session:
+            session.add(FollowUpRow(draft_id=draft_id, state=state))
+
+    seen = client.get(f"/drafts/{draft_id}").json()["follow_ups"]
+
+    assert [item["state"] for item in seen] == ["Won", "New"]
 
 
 def test_two_reviewers_at_once_decide_once(

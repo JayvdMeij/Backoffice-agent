@@ -127,6 +127,20 @@ function back() {
             <p v-if="draft.execution?.result">
               {{ draft.execution.result.summary }} <code v-if="draft.execution.result.reference">{{ draft.execution.result.reference }}</code>
             </p>
+            <template v-if="draft.follow_ups.length">
+              <h2>Since then</h2>
+              <ul
+                class="list"
+                aria-label="Since then"
+              >
+                <li
+                  v-for="item in draft.follow_ups"
+                  :key="item.seen_at"
+                >
+                  {{ item.state }} <span class="muted">seen on {{ formatDateTime(item.seen_at) }}</span>
+                </li>
+              </ul>
+            </template>
             <p
               v-if="draft.status === 'approved' && draft.execution?.status !== 'succeeded'"
               class="problem"

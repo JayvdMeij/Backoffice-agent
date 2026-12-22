@@ -16,6 +16,7 @@ RIGHTS = {
     "drafts": "SELECT, INSERT, UPDATE",
     "executions": "SELECT, INSERT, UPDATE",
     "eval_cases": "SELECT, INSERT",
+    "follow_ups": "SELECT, INSERT",
     # Locking a row needs a right to update something. This column decides nothing, so the
     # application cannot make itself a reviewer.
     "users": "SELECT, UPDATE (created_at)",

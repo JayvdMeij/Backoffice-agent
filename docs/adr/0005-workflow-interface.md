@@ -19,3 +19,5 @@ Each workflow is a folder that implements one interface: where input comes from,
 ## Consequences
 
 Approval, traces and evals work for each new workflow. The interface is designed with one workflow in mind, so it may be wrong. The leads workflow is the real test: a change to the core at that point goes into the journal.
+
+**Added on 2026-12-22, phase 7.** The interface held for everything up to and including the action. Looking at the result later was missing. That is now an optional second interface, see [ADR 0016](0016-follow-up.md).
