@@ -1,6 +1,5 @@
 """Command line. This is where a run reads the clock and the settings."""
 
-import logging
 import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -19,6 +18,7 @@ from sqlalchemy.exc import OperationalError, ProgrammingError
 from draftline.core.auth import Accounts, AuthError
 from draftline.core.config import Settings, get_settings
 from draftline.core.context import RunContext
+from draftline.core.daily import AlreadyRunningError, Limits, run_batch
 from draftline.core.db.connection import connect, migrate, session_factory
 from draftline.core.evals.cases import Split, load_cases
 from draftline.core.evals.harness import run_eval
@@ -29,7 +29,7 @@ from draftline.core.llm.errors import LlmError
 from draftline.core.llm.live import AnthropicBackend
 from draftline.core.llm.replay import RecordingBackend, ReplayBackend
 from draftline.core.llm.request import Backend
-from draftline.core.logs import redact_logs
+from draftline.core.logs import set_up_logs
 from draftline.core.runner import prepare_draft
 from draftline.core.trace import MemoryTrace
 from draftline.core.workflow import AnyWorkflow, UnknownWorkflowError, get_workflow
@@ -42,9 +42,7 @@ app.add_typer(users, name="user")
 @app.callback()
 def main() -> None:
     """Agents prepare back-office work. People approve it."""
-    logging.basicConfig(format="%(message)s")
-    logging.getLogger("draftline").setLevel(logging.INFO)
-    redact_logs(None)
+    set_up_logs(as_json=get_settings().environment != "local")
 
 
 class Mode(StrEnum):
@@ -174,6 +172,36 @@ def run(
         raise _fail("the database is not ready; run `draftline migrate` first") from error
     if not items:
         typer.echo("Nothing to do: this workflow found no new input. Pass a file with --input.")
+
+
+@app.command()
+def daily(
+    workflow: str,
+    mode: ModeOption = Mode.mock,
+    limit: Annotated[int, typer.Option(min=1, help="Most new inputs to prepare.")] = 5,
+) -> None:
+    """Prepare drafts for input that was not done before. Meant for a scheduled job."""
+    settings = get_settings()
+    selected = _workflow(workflow)
+    try:
+        with connect(settings.database_url) as engine:
+            result = run_batch(
+                selected,
+                engine=engine,
+                backend=_backend(mode, settings, workflow, record=False),
+                model=settings.model,
+                mode=mode.value,
+                limits=Limits(settings.daily_budget_usd, settings.monthly_budget_usd, limit),
+                now=datetime.now(UTC),
+            )
+    except AlreadyRunningError as error:
+        raise _fail(str(error)) from error
+    except OperationalError as error:
+        raise _fail("cannot reach the database; start it with `docker compose up`") from error
+    except ProgrammingError as error:
+        raise _fail("the database is not ready; run `draftline migrate` first") from error
+    if result.error or result.failed:
+        raise typer.Exit(1)
 
 
 @app.command("eval")

@@ -14,6 +14,7 @@ from draftline.core.drafts import (
     ActionResult,
     ApprovedDraft,
     draft_payload,
+    input_payload,
     issue_approved_draft,
     payload_hash,
 )
@@ -50,7 +51,7 @@ class ApprovalQueue:
             workflow_version=workflow.version,
             payload=payload,
             payload_hash=payload_hash(payload),
-            input=item.model_dump(mode="json", exclude_none=True),
+            input=input_payload(item),
             view=workflow.to_view(draft).model_dump(mode="json"),
             sources=[source.model_dump(mode="json") for source in workflow.sources(item)],
         )

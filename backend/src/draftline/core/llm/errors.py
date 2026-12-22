@@ -42,3 +42,10 @@ class ApiCallError(LlmError):
     def __init__(self, message: str, *, may_be_billed: bool) -> None:
         super().__init__(message)
         self.may_be_billed = may_be_billed
+
+
+class AccountError(ApiCallError):
+    """Every call will fail until a person fixes the account or the settings."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, may_be_billed=False)

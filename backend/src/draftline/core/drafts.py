@@ -88,6 +88,16 @@ def payload_hash(payload: dict[str, JsonValue]) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
+def input_payload(item: BaseModel) -> dict[str, JsonValue]:
+    """Return the input of a run as plain JSON data, without empty fields."""
+    return item.model_dump(mode="json", exclude_none=True)
+
+
+def input_hash(item: BaseModel) -> str:
+    """Recognise the same input later."""
+    return payload_hash(input_payload(item))
+
+
 _ISSUED_BY_QUEUE = object()
 
 

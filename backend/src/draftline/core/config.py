@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     """Requests to the API per address, for everyone who is not signed in."""
     rate_limit_per_user: Annotated[int, Field(gt=0)] = 120
     run_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
+    daily_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
+    """What all live runs together may cost per day, before the daily job stops."""
+    monthly_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal(2)
     evals_dir: Path = Path("../evals")
     """Relative to the folder the command runs in, normally ``backend/``."""
     outbox_dir: Path = Path("../outbox")

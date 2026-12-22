@@ -34,7 +34,7 @@ from draftline.core.llm.untrusted import UntrustedData
 from draftline.workflows.tenders import rules
 from draftline.workflows.tenders.evidence import locate
 from draftline.workflows.tenders.fixtures import make_fixture, possible_names
-from draftline.workflows.tenders.notice import Lot, Notice, parse_notice
+from draftline.workflows.tenders.notice import Lot, Notice, NoticeError, parse_notice
 from draftline.workflows.tenders.schemas import (
     Assessment,
     Finding,
@@ -139,7 +139,13 @@ class TenderWorkflow:
         )
         logger.info("TED has %d tenders from the last %d days", len(numbers), SEARCH_DAYS)
         for number in numbers:
-            notice = parse_notice(ted.notice_xml(number))
+            try:
+                notice = parse_notice(ted.notice_xml(number))
+            except NoticeError:
+                # The run will fail in the same way and save the reason. One notice that we
+                # cannot read must not hide the ones after it.
+                yield TenderInput(notice=number)
+                continue
             reasons = _certain_rejections(notice, profile, ctx)
             if reasons:
                 logger.info("Skipped %s: %s", number, " ".join(reasons))

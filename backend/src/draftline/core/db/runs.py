@@ -1,5 +1,6 @@
 """Store runs and their steps."""
 
+import logging
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
@@ -10,8 +11,11 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session, sessionmaker
 
 from draftline.core.db.tables import RunRow, StepRow
+from draftline.core.logs import log_context
 from draftline.core.redaction import redact_text
 from draftline.core.trace import StepRecord
+
+logger = logging.getLogger(__name__)
 
 
 class DatabaseTrace:
@@ -29,18 +33,33 @@ class DatabaseTrace:
 
 @contextmanager
 def recorded_run(
-    sessions: sessionmaker[Session], *, workflow: str, version: str, mode: str, as_of: date
+    sessions: sessionmaker[Session],
+    *,
+    workflow: str,
+    version: str,
+    mode: str,
+    as_of: date,
+    input_hash: str | None = None,
 ) -> Iterator[DatabaseTrace]:
     """Save a run, and whether it succeeded, around the code that does the work."""
     with sessions.begin() as session:
-        run = RunRow(workflow=workflow, workflow_version=version, mode=mode, as_of=as_of)
+        run = RunRow(
+            workflow=workflow,
+            workflow_version=version,
+            mode=mode,
+            as_of=as_of,
+            input_hash=input_hash,
+        )
         session.add(run)
-    try:
-        yield DatabaseTrace(sessions, run.id)
-    except BaseException as error:
-        _finish(sessions, run.id, "failed", f"{type(error).__name__}: {redact_text(str(error))}")
-        raise
-    _finish(sessions, run.id, "succeeded", None)
+    with log_context(run_id=run.id):
+        try:
+            yield DatabaseTrace(sessions, run.id)
+        except BaseException as error:
+            message = f"{type(error).__name__}: {redact_text(str(error))}"
+            _finish(sessions, run.id, "failed", message)
+            logger.error("The run failed: %s", message, extra={"event": "run_failed"})
+            raise
+        _finish(sessions, run.id, "succeeded", None)
 
 
 def _finish(sessions: sessionmaker[Session], run_id: UUID, status: str, error: str | None) -> None:
