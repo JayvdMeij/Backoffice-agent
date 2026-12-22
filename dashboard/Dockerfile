@@ -12,6 +12,7 @@ COPY . .
 RUN pnpm build
 
 FROM node:24-slim
+LABEL org.opencontainers.image.source=https://github.com/JayvdMeij/Backoffice-agent
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 WORKDIR /app
 COPY --from=build /app/.output ./.output

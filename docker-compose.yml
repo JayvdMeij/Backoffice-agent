@@ -20,18 +20,25 @@ services:
 
   # Runs once and stops. The backend waits for it.
   migrate:
-    build: ./backend
+    build: &backend-build
+      context: .
+      dockerfile: backend/Dockerfile
     command: ["/app/.venv/bin/draftline", "migrate"]
-    environment: &backend-environment
+    environment:
       DRAFTLINE_ENVIRONMENT: local
       DRAFTLINE_DATABASE_URL: postgresql+psycopg://draftline:${POSTGRES_PASSWORD:-draftline}@database:5432/draftline
+      DRAFTLINE_APP_DATABASE_USER: draftline_app
+      DRAFTLINE_APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:-draftline-app}
     depends_on:
       database:
         condition: service_healthy
 
   backend:
-    build: ./backend
-    environment: *backend-environment
+    build: *backend-build
+    environment:
+      DRAFTLINE_ENVIRONMENT: local
+      # Not the owner of the tables, so it cannot switch off the approval rules.
+      DRAFTLINE_DATABASE_URL: postgresql+psycopg://draftline_app:${APP_DATABASE_PASSWORD:-draftline-app}@database:5432/draftline
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -45,7 +52,7 @@ services:
       - ./.cache:/.cache
       - outbox:/outbox
     healthcheck:
-      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      test: ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
       interval: 5s
       timeout: 3s
       retries: 10
