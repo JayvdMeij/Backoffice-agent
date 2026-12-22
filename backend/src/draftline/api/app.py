@@ -31,7 +31,6 @@ class HealthResponse(BaseModel):
     status: Literal["ok"]
     version: str
     environment: str
-    demo: bool
 
 
 class ReadyResponse(BaseModel):
@@ -46,7 +45,6 @@ def health(settings: AppSettings) -> HealthResponse:
         status="ok",
         version=version("draftline"),
         environment=settings.environment,
-        demo=settings.demo,
     )
 
 

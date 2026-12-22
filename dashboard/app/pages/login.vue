@@ -53,7 +53,7 @@ async function submit(attempt: () => Promise<string | null>) {
         :disabled="busy || !ready"
         @click="submit(viewDemo)"
       >
-        View demo
+        {{ busy ? 'Opening the demo…' : 'View demo' }}
       </button>
     </section>
     <!-- The method keeps a password out of the address if someone submits before the page is ready. -->

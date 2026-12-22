@@ -11,3 +11,7 @@ services:
   backend:
     environment:
       DRAFTLINE_DEMO: "true"
+
+  dashboard:
+    environment:
+      NUXT_DEMO: "true"

@@ -16,7 +16,6 @@ def test_health_reports_ok_with_version_and_environment() -> None:
         "status": "ok",
         "version": version("draftline"),
         "environment": "ci",
-        "demo": False,
     }
 
 

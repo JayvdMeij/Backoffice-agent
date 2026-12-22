@@ -20,6 +20,7 @@ function servers(backend: number, dashboard: number, option: string) {
       env: {
         HOST: '127.0.0.1',
         PORT: String(dashboard),
+        NUXT_DEMO: String(option !== ''),
         NUXT_BACKEND_URL: `http://127.0.0.1:${backend}`,
       },
     },
