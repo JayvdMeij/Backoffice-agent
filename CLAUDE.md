@@ -10,6 +10,7 @@ Core principle: if information is missing or uncertain, the system asks or flags
 ## Repo layout
 - `backend/` – Python 3.12, FastAPI, Pydantic v2, platform core, workflows, eval harness, MCP server
 - `backend/src/draftline/core/` – LLM client, tracing, approval queue, workflow interface, security helpers
+- `backend/src/draftline/ted/` – client and XML reading for TED, shared by workflows. Workflows do not import from each other
 - `backend/src/draftline/workflows/<name>/` – one folder per workflow: agents, prompts, schemas, tools
 - `dashboard/` – Nuxt 4, TypeScript (strict), review UI with login
 - `fixtures/` – fictional company profile, fake emails, fake news items, cached public data. No real customer or personal data.
@@ -31,6 +32,8 @@ All code, comments, commits, docs and UI text are in English.
 - Database: `uv run draftline migrate`. A change to `core/db/tables.py` needs a migration in `core/db/migrations/versions/`, and a new table needs rights in `core/db/roles.py`. The version before it must keep working on the new tables.
 - Run a workflow: `uv run draftline run <workflow> --input <file>` puts a draft in the approval queue
 - Daily job: `uv run draftline daily <workflow>` does only new input, within the limits per day and month
+- Follow-up: `uv run draftline follow-up <workflow>` looks at what became of approved drafts, such as deals in HubSpot
+- HubSpot: `uv run --env-file ../.env python scripts/setup_hubspot.py` once per account. Never change a record that exists
 - Users: `uv run draftline user add <name> --role reviewer|viewer`
 - Evals: `uv run draftline eval <workflow> --mode mock` (free, deterministic) and `--mode live --budget-usd <n>`. Add `--record` after changing a prompt, input or output model, and `--baseline <file>` to compare
 - Dashboard: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e` (needs Docker; starts its own database and backend)

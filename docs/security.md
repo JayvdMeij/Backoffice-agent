@@ -39,6 +39,7 @@ Everyone who can write text that we read: buyers who publish tenders, and later 
 
 | What stops it | How we know |
 |---|---|
+| HubSpot is one more host on the list, and only the action after an approval writes to it | `test_an_approved_lead_goes_to_hubspot` |
 | We never open a link from a text. Addresses are built from a checked notice number | `TenderInput` only accepts a number |
 | Only https, only hosts we chose, no redirects, also for the model API | `test_anything_else_is_refused` |
 | The IP address must be public, and we connect to the address we checked | `test_a_good_name_with_an_internal_address_is_refused` |
@@ -70,6 +71,8 @@ Who may approve is explained in [ADR 0012](adr/0012-login.md):
 | Contact details in a notice are not read | `test_a_fixture_has_no_contact_details` |
 | Traces store a reference and a hash, not the text | `test_the_trace_holds_no_source_text_and_redacts_the_output` |
 | Email addresses, phone numbers and IBANs are removed from traces, stored errors and logs | `test_redaction.py`, `test_logs.py` |
+| Winners are companies. A name without a legal form gives a warning, because it may be a person | `test_a_winner_that_may_be_a_person_gets_a_warning` |
+| A company number is only kept when it is valid, because the field also holds phone numbers | `test_a_phone_number_in_the_number_field_is_not_published` |
 | The public demo has its own database with test data only | [ADR 0013](adr/0013-hosting.md) |
 
 **Still open:** names are not recognised. A name in a tender text goes to the model, and is saved with the draft. Everyone who can sign in can read it. Test data is therefore read by hand before it is published. The dashboard lists text that may be a name, but it misses names without a title or initials. Old drafts are not deleted automatically yet.
@@ -84,7 +87,7 @@ XML with a DTD or entities is refused, and downloads have a maximum size. See `t
 |---|---|
 | Every live run has a maximum. The worst case of a call is reserved before it starts | `test_a_call_that_does_not_fit_the_budget_is_never_sent` |
 | All live runs together stop at $0.50 per day and $2 per month | `test_daily.py` |
-| The demo has no API key and refuses to start with one | `test_the_demo_refuses_to_start_with_an_api_key` |
+| The demo has no API key and no key for HubSpot, and refuses to start with one | `test_the_demo_refuses_to_start_with_an_api_key` |
 | The API accepts 120 requests per minute per user, and 60 per address for everyone else | `test_rate_limit.py` |
 
 Behind the proxy of Azure, visitors count by the address that the proxy adds. What they put in that header themselves is ignored, see `visitor.test.ts`.
