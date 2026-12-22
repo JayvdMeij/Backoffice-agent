@@ -8,8 +8,8 @@ Usage, from backend/: uv run python scripts/make_ted_fixture.py 886473-2026 ...
 import sys
 
 from draftline.core.config import get_settings
+from draftline.ted.client import TedClient
 from draftline.workflows.tenders.fixtures import make_fixture, possible_names
-from draftline.workflows.tenders.ted_client import TedClient
 
 
 def main() -> None:

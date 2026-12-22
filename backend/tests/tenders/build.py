@@ -5,7 +5,8 @@ from decimal import Decimal
 from pathlib import Path
 
 from draftline.core.company_profile import load_company_profile
-from draftline.workflows.tenders.notice import Lot, Notice, Segment, Value
+from draftline.ted.xml import Segment, Value
+from draftline.workflows.tenders.notice import Lot, Notice
 
 PROFILE = load_company_profile(Path(__file__).parents[3] / "fixtures" / "company_profile.yaml")
 AS_OF = date(2026, 12, 21)

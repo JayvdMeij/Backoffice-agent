@@ -1,0 +1,14 @@
+id: rodalben-waterworks
+category: relevant
+split: holdout
+origin: real
+as_of: 2026-12-22
+input:
+  fixture: 632527-2026.xml
+  lot: lot-1
+expected:
+  fields:
+    outcome: lead
+    lead_role: contractor
+    company.name: WBH Water GmbH
+why: The winner equips a waterworks. The list has three centrifugal pumps of 250 kW.

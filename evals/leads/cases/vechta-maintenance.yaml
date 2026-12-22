@@ -1,0 +1,13 @@
+id: vechta-maintenance
+category: not_relevant
+split: dev
+origin: real
+as_of: 2026-12-22
+input:
+  fixture: 791473-2026.xml
+  lot: lot-0
+expected:
+  fields:
+    outcome: no_lead
+    lead_role: null
+why: The winner maintains the pumping stations itself. It is a competitor, not a customer.

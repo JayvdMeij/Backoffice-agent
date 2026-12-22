@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractAwardNotice>
+  <!-- Source: TED, notice 763335-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <NoticeResult>
+            <LotResult>
+              <TenderResultCode>selec-w</TenderResultCode>
+              <LotTender>
+                <ID>TEN-0001</ID>
+              </LotTender>
+              <TenderLot>
+                <ID>LOT-0000</ID>
+              </TenderLot>
+            </LotResult>
+            <LotTender>
+              <ID>TEN-0001</ID>
+              <LegalMonetaryTotal>
+                <PayableAmount currencyID="EUR">1361028.21</PayableAmount>
+              </LegalMonetaryTotal>
+              <TenderingParty>
+                <ID>TPA-0001</ID>
+              </TenderingParty>
+            </LotTender>
+            <TenderingParty>
+              <ID>TPA-0001</ID>
+              <Tenderer>
+                <ID>ORG-0002</ID>
+              </Tenderer>
+            </TenderingParty>
+          </NoticeResult>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0000</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Lutherstadt Wittenberg - Der Oberbürgermeister</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>removed</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer beim Landesverwaltungsamt Sachsen-Anhalt</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>removed</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">OST BAU; Osterburger Straßen-, Tief und Hochbau GmbH</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>removed</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>removed</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00763335-2026</NoticePublicationID>
+            <PublicationDate>2026-11-03+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <ContractFolderID>441ec5ce-c745-40fd-a2aa-eeffcf570516</ContractFolderID>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0000</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="DEU">Neuerrichtung des Hochwasserpumpwerkes Speckebach</Name>
+    <Description languageID="DEU">Erdarbeiten, Spezialtiefbauarbeiten, Beton- und Stahlbetonarbeiten, Stahlwasserbau
+- Errichtung einer teilgeböschten Baugrube mit Spundwandverbau und Unterwasserbetonsohle ab Schnittstelle zur Baumaßnahme Flächensanierung
+- Rückbau des vorhandenen Schachtbauwerkes R211
+- Bauzeitliche Wasserumleitung
+- Massivbau Pumpwerk und Wiederherstellung Anschluss an Kanalstrecken
+- Technische Ausrüstung und Elektrifizierung/MSR Steuerung
+- Flächenwiederherstellung bis zur Schnittstelle Baumaßnahme Freianlagen
+- Planungsleistungen und Technische Bearbeitung der Baumaßnahme; insbesondere Fortschreibung/Anpassung von Ausführungsunterlagen für Baugrubenverbau (inkl. Standsicherheitsprüfung), Erstellen von Planunterlagen für Ausstattung und weitere Baubehelfe, Erstellung von Bestandsunterlagen
+
+Umfang der Leistung:
+- ca. 500 m³ Aushub
+- ca. 200 m³ Widerverfüllung
+- ca. 25 m³ Stahlbeton Abbruch
+- ca. 1500 m³ Verfüllung Baugrube, Material liefert AG
+- ca. 150 m³ Stahlbetonbau
+- ca. 24 t Betonstahl liefern, einbauen
+- 160 m³ Unterwasserbetonsohle herstellen
+- ca. 18 m³ Füllbeton herstellen
+- ca. 210 t SPW-Bohlen liefern
+- ca. 900 m² SPW-Profile einbringen
+- 2 Stück Spiralgehäusepumpe, Förderstrom 100 l/s, liefern und montieren
+- 1Stück Abwassertauchpumpe, Förderstrom 10 l/s, liefern und montieren
+- 1 Stück Abwassertauchpumpe, Förderstrom 45 l/s, liefern und montieren</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>45240000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45223500</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45350000</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45317100</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>44212410</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45262212</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <AdditionalCommodityClassification>
+      <ItemClassificationCode>45232423</ItemClassificationCode>
+    </AdditionalCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <ProcurementProject>
+      <Name languageID="DEU">Neuerrichtung des Hochwasserpumpwerkes Speckebach</Name>
+      <Description languageID="DEU">Erdarbeiten, Spezialtiefbauarbeiten, Beton- und Stahlbetonarbeiten, Stahlwasserbau
+- Errichtung einer teilgeböschten Baugrube mit Spundwandverbau und Unterwasserbetonsohle ab Schnittstelle zur Baumaßnahme Flächensanierung
+- Rückbau des vorhandenen Schachtbauwerkes R211
+- Bauzeitliche Wasserumleitung
+- Massivbau Pumpwerk und Wiederherstellung Anschluss an Kanalstrecken
+- Technische Ausrüstung und Elektrifizierung/MSR Steuerung
+- Flächenwiederherstellung bis zur Schnittstelle Baumaßnahme Freianlagen
+- Planungsleistungen und Technische Bearbeitung der Baumaßnahme; insbesondere Fortschreibung/Anpassung von Ausführungsunterlagen für Baugrubenverbau (inkl. Standsicherheitsprüfung), Erstellen von Planunterlagen für Ausstattung und weitere Baubehelfe, Erstellung von Bestandsunterlagen
+
+Umfang der Leistung:
+- ca. 500 m³ Aushub
+- ca. 200 m³ Widerverfüllung
+- ca. 25 m³ Stahlbeton Abbruch
+- ca. 1500 m³ Verfüllung Baugrube, Material liefert AG
+- ca. 150 m³ Stahlbetonbau
+- ca. 24 t Betonstahl liefern, einbauen
+- 160 m³ Unterwasserbetonsohle herstellen
+- ca. 18 m³ Füllbeton herstellen
+- ca. 210 t SPW-Bohlen liefern
+- ca. 900 m² SPW-Profile einbringen
+- 2 Stück Spiralgehäusepumpe, Förderstrom 100 l/s, liefern und montieren
+- 1Stück Abwassertauchpumpe, Förderstrom 10 l/s, liefern und montieren
+- 1 Stück Abwassertauchpumpe, Förderstrom 45 l/s, liefern und montieren</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>45240000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45223500</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45350000</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45317100</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>44212410</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45262212</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <AdditionalCommodityClassification>
+        <ItemClassificationCode>45232423</ItemClassificationCode>
+      </AdditionalCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+      <PlannedPeriod>
+        <StartDate>2026-09-14+02:00</StartDate>
+        <EndDate>2027-03-15+01:00</EndDate>
+      </PlannedPeriod>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractAwardNotice>

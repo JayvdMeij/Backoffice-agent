@@ -13,7 +13,7 @@ from draftline.api.sessions import AppSettings, Database, Reviewer
 from draftline.core.approval import ApprovalError, ApprovalQueue
 from draftline.core.config import Settings
 from draftline.core.context import ActionContext
-from draftline.core.db.tables import DraftRow, EvalCaseRow, ExecutionRow
+from draftline.core.db.tables import DraftRow, EvalCaseRow, ExecutionRow, FollowUpRow
 from draftline.core.drafts import ActionResult, DraftView, SourceText
 from draftline.core.evals.cases import CorrectionField
 from draftline.core.feedback import FeedbackError, NewCase, make_eval_case
@@ -55,6 +55,13 @@ class Execution(StrictModel):
     error: str | None
 
 
+class FollowUp(StrictModel):
+    """What another system said about the result, and when we first saw it."""
+
+    state: str
+    seen_at: datetime
+
+
 class DraftDetail(StrictModel):
     """Everything a reviewer needs to decide."""
 
@@ -70,6 +77,8 @@ class DraftDetail(StrictModel):
     reason: str | None
     created_at: datetime
     execution: Execution | None
+    follow_ups: list[FollowUp]
+    """Newest first. Empty when nobody looked yet."""
     correction_fields: list[CorrectionField]
     """The form for an eval case. Empty when this draft cannot become one."""
     eval_case: NewCase | None
@@ -121,6 +130,11 @@ def get_draft(draft_id: UUID, sessions: Database) -> DraftDetail:
             raise HTTPException(404, "there is no such draft")
         done = session.scalar(select(ExecutionRow).where(ExecutionRow.draft_id == draft_id))
         made = session.get(EvalCaseRow, draft_id)
+        seen = session.scalars(
+            select(FollowUpRow)
+            .where(FollowUpRow.draft_id == draft_id)
+            .order_by(FollowUpRow.id.desc())
+        ).all()
     return DraftDetail(
         id=row.id,
         run_id=row.run_id,
@@ -138,6 +152,7 @@ def get_draft(draft_id: UUID, sessions: Database) -> DraftDetail:
         )
         if done
         else None,
+        follow_ups=[FollowUp(state=item.state, seen_at=item.seen_at) for item in seen],
         correction_fields=_correction_fields(row) if made is None else [],
         eval_case=NewCase.model_validate(made.result) if made else None,
     )

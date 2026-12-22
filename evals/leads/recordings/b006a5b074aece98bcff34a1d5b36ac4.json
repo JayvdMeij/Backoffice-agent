@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"Waterschap Hunze en Aa's awarded Flowserve a contract to make three supply pumping stations fish-friendly and raise their capacity by 20%. The work covers design, engineering, delivery, installation and commissioning of pump solutions plus related civil, mechanical, electrical and control work.\",\"pumps\":{\"answer\":\"our_pumps\",\"reason\":\"The contract covers delivery and installation of pump technical solutions at three pumping stations that move water.\",\"sources\":[{\"segment_id\":\"notice.description.1\",\"quote\":\"levering, montage, inbedrijfstelling van pomp technische oplossingen\"}]},\"pump_role\":{\"answer\":\"part_of_larger_work\",\"reason\":\"Pumps are one part of a larger renovation of the pumping stations that includes civil, mechanical, electrical and control work, and the work has not yet been done.\",\"sources\":[{\"segment_id\":\"notice.description.1\",\"quote\":\"bijbehorende civiele, werktuigbouwkundige, elektrotechnische en besturingstechnische werkzaamheden\"}]},\"maintenance\":{\"answer\":\"not_stated\",\"reason\":\"The text does not mention maintenance after the work.\",\"sources\":[]},\"contractor\":{\"name\":\"Flowserve\",\"source\":{\"segment_id\":\"award.fields\",\"quote\":\"Contractor: Flowserve\"}},\"owner\":{\"name\":\"Waterschap Hunze en Aa's\",\"source\":{\"segment_id\":\"award.fields\",\"quote\":\"Owner: Waterschap Hunze en Aa's\"}},\"place\":{\"answer\":\"netherlands\",\"sources\":[{\"segment_id\":\"award.fields\",\"quote\":\"Countries: NL\"}]},\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4113,
+    "output_tokens": 566
+  }
+}

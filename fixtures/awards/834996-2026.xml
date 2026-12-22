@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractAwardNotice>
+  <!-- Source: TED, notice 834996-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <NoticeResult>
+            <LotResult>
+              <TenderResultCode>selec-w</TenderResultCode>
+              <LotTender>
+                <ID>TEN-0001</ID>
+              </LotTender>
+              <TenderLot>
+                <ID>LOT-0001</ID>
+              </TenderLot>
+            </LotResult>
+            <LotResult>
+              <TenderResultCode>selec-w</TenderResultCode>
+              <LotTender>
+                <ID>TEN-0002</ID>
+              </LotTender>
+              <TenderLot>
+                <ID>LOT-0002</ID>
+              </TenderLot>
+            </LotResult>
+            <LotResult>
+              <TenderResultCode>selec-w</TenderResultCode>
+              <LotTender>
+                <ID>TEN-0003</ID>
+              </LotTender>
+              <TenderLot>
+                <ID>LOT-0003</ID>
+              </TenderLot>
+            </LotResult>
+            <LotTender>
+              <ID>TEN-0001</ID>
+              <LegalMonetaryTotal>
+                <PayableAmount currencyID="EUR">73099.0</PayableAmount>
+              </LegalMonetaryTotal>
+              <TenderingParty>
+                <ID>TPA-0001</ID>
+              </TenderingParty>
+            </LotTender>
+            <LotTender>
+              <ID>TEN-0002</ID>
+              <LegalMonetaryTotal>
+                <PayableAmount currencyID="EUR">73079.0</PayableAmount>
+              </LegalMonetaryTotal>
+              <TenderingParty>
+                <ID>TPA-0002</ID>
+              </TenderingParty>
+            </LotTender>
+            <LotTender>
+              <ID>TEN-0003</ID>
+              <LegalMonetaryTotal>
+                <PayableAmount currencyID="EUR">37030.0</PayableAmount>
+              </LegalMonetaryTotal>
+              <TenderingParty>
+                <ID>TPA-0003</ID>
+              </TenderingParty>
+            </LotTender>
+            <TenderingParty>
+              <ID>TPA-0001</ID>
+              <Tenderer>
+                <ID>ORG-0002</ID>
+              </Tenderer>
+            </TenderingParty>
+            <TenderingParty>
+              <ID>TPA-0002</ID>
+              <Tenderer>
+                <ID>ORG-0002</ID>
+              </Tenderer>
+            </TenderingParty>
+            <TenderingParty>
+              <ID>TPA-0003</ID>
+              <Tenderer>
+                <ID>ORG-0003</ID>
+              </Tenderer>
+            </TenderingParty>
+          </NoticeResult>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Rijksvastgoedbedrijf</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>NLD</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>removed</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Van Viegen Riooltechniek B.V.</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>NLD</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>11018222</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">REMONDIS Smart Infra B.V.</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>NLD</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>09138922</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00834996-2026</NoticePublicationID>
+            <PublicationDate>2026-12-01+01:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <ContractFolderID>daff3057-591c-413f-a302-510a50ea022a</ContractFolderID>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Servicecontract inspectie en onderhoud van pompen ten behoeve van riool en waterbouwkundige voorzieningen op Defensiecomplexen in Nederland</Name>
+    <Description languageID="NLD">Deze opdracht houdt in:
+-	het uitvoeren van wettelijke keuringen en het opstellen van keuringsdocumenten, het jaarlijks preventief onderhoud en correctief onderhoud (storingen en het oplossen manco’s) van pompinstallaties op diverse Defensielocaties in Nederland.
+
+De pompinstallaties bevinden zich op/in Defensiecomplexen zoals bijvoorbeeld vliegvelden, kazernes, mob(ilisatie)complexen en dergelijke.
+
+De werkzaamheden moeten met inachtneming van vigerende wet- en regelgeving, voorschriften en eisen worden uitgevoerd. Zie paragraaf 2.2. van de Aanbestedingsleidraad</Description>
+    <Note languageID="NLD">De definitieve waarde zijn fictieve inschrijfbedragen op basis waarvan de gunning heeft plaats gevonden.</Note>
+    <MainCommodityClassification>
+      <ItemClassificationCode>50511000</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Region>anyw-cou</Region>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 1: Regio Noord, regio Oost, regio Noordwest en regio Zuidwest</Name>
+      <Description languageID="NLD">Perceel 1 omvat regio Noord, regio Oost, regio Noordwest en regio Zuidwest Zie paragraaf 2.2. van de Aanbestedingsleidraad.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0002</ID>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 2: Regio Zuid</Name>
+      <Description languageID="NLD">Perceel 2 omvat regio Zuid Zie paragraaf 2.2. van de Aanbestedingsleidraad.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+  <ProcurementProjectLot>
+    <ID>LOT-0003</ID>
+    <ProcurementProject>
+      <Name languageID="NLD">Perceel 3: Landelijk Waterbouwpompen</Name>
+      <Description languageID="NLD">Perceel 3 omvat Landelijk Waterbouwpompen Zie paragraaf 2.2. van de Aanbestedingsleidraad.</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>50511000</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Region>anyw-cou</Region>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractAwardNotice>

@@ -17,8 +17,9 @@ from draftline.core.evals.cases import EvalCase, Expected
 from draftline.core.llm.budget import Budget
 from draftline.core.llm.client import LlmClient
 from draftline.core.trace import MemoryTrace
+from draftline.ted.xml import NoticeError, Segment
 from draftline.workflows.tenders import workflow
-from draftline.workflows.tenders.notice import Notice, NoticeError, Segment
+from draftline.workflows.tenders.notice import Notice
 from draftline.workflows.tenders.schemas import TenderDraft, TenderInput
 from draftline.workflows.tenders.workflow import assess_agent
 from tests.fakes import FakeBackend, reply

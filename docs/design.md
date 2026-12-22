@@ -1,6 +1,6 @@
 # Design
 
-How Draftline works. The platform core, an example workflow, the tender workflow, the dashboard and the files to put it live are built. Leads, inbound email and the MCP server are still plans.
+How Draftline works. The platform core, an example workflow, the tender workflow, the leads workflow, the dashboard and the files to put it live are built. Inbound email and the MCP server are still plans.
 
 ## Architecture
 
@@ -56,6 +56,7 @@ class Workflow(Protocol[InputT, DraftT]):
 - `run` gets no way to act on the outside world. `execute` does, and only accepts an `ApprovedDraft`. See [ADR 0007](adr/0007-enforcing-approval.md).
 - `to_view` returns a generic view: warnings, facts and claims with their quotes. The dashboard and the eval harness need no code per workflow.
 - The input, the source text and the view are saved with the draft, and the database refuses changes to them. So we can always see what someone approved, also after the code has changed.
+- A workflow whose result lives on in another system can also have `follow_up`. It says what became of the result, such as the stage of a deal ([ADR 0016](adr/0016-follow-up.md)).
 - Workflows are found by their folder. The core never names one.
 - `workflows/tool_allowlist.yaml` lists every agent with its tools. An agent that is not listed, or has a tool that is not allowed, is refused. No agent has a tool at the moment.
 - The code is synchronous. The Postgres driver does not support the default async event loop on Windows, and plain functions are easier to test. Evals run in threads.
@@ -69,6 +70,16 @@ Drafts are different: a reviewer needs the source text and the quotes, so a draf
 ### Today is an input
 
 `RunContext.as_of` is the only source of "today". The clock is read once, where a real run starts. Eval cases set their own `as_of`. Without this, a case about a deadline would change its outcome as time passes.
+
+## Leads workflow
+
+1. `fetch_inputs` finds contracts on TED that were awarded in the last 30 days: pumps, pumping stations and water treatment. Every lot is one signal. Code skips a lot without a winner, outside our area or about other work.
+2. One agent answers what the text says about pumps, their role in the contract and maintenance, with quotes.
+3. Code decides who the lead is: the contractor, the owner, nobody, or a person has to look. The rules are in [ADR 0015](adr/0015-leads.md).
+4. After approval, HubSpot gets a deal, and a company if it was not there yet. Without a key it becomes a file.
+5. `draftline follow-up leads` looks at the stage of those deals.
+
+News items are made up, and only used in evals and the demo. The daily job never mixes them with real awards.
 
 ## Tender workflow
 
@@ -130,11 +141,11 @@ Choices:
 
 The case goes in `dev`, because someone has seen the mistake. If the input is already in `holdout`, the case joins it. The CI gate stays green, because it only compares cases that are in the baseline. When the answer was not recorded, or redaction changed the text, the page says that one live run is needed before committing.
 
-## Live
+## Running it
 
-There are two versions of the same images on Azure ([ADR 0013](adr/0013-hosting.md)): a public demo with fixed drafts and no API key, and a private one. How to run them is in [operations](operations.md).
+Draftline runs locally. The files to put it on Azure are ready, but were never deployed ([ADR 0013](adr/0013-hosting.md)). They describe two versions of the same images: a public demo with fixed drafts and no API key, and a private one. See [operations](operations.md).
 
-Every morning a job looks for new tenders and prepares at most 5 drafts. It does every tender once and stops at a limit per day and month ([ADR 0014](adr/0014-daily-job.md)). Logs are JSON with a run id. A failed run, a reached limit or a job that did not run gives an email.
+`draftline daily` looks for new tenders and prepares at most 5 drafts. It does every tender once and stops at a limit per day and month ([ADR 0014](adr/0014-daily-job.md)). Logs are JSON with a run id. On Azure, a failed run, a reached limit or a job that did not run would give an email.
 
 ## Decision rules
 

@@ -1,3 +1,4 @@
+import os
 from collections.abc import Iterator
 
 import pytest
@@ -8,6 +9,8 @@ from testcontainers.community.postgres import PostgresContainer
 
 from draftline.core.db.connection import connect, migrate, session_factory
 from draftline.core.db.tables import UserRow
+
+os.environ.pop("DRAFTLINE_HUBSPOT_TOKEN", None)  # A test must never reach a real CRM.
 
 
 @pytest.fixture(scope="session")

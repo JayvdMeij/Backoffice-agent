@@ -65,16 +65,26 @@ class TedClient:
         self._last_request: float | None = None
 
     def search(
-        self, *, cpv: Sequence[str], countries: Sequence[str], since: date, until: date
+        self,
+        *,
+        cpv: Sequence[str],
+        countries: Sequence[str],
+        since: date,
+        until: date,
+        kind: str,
+        newest_only: bool = True,
     ) -> list[str]:
-        """Return publication numbers, newest first and one per tender.
+        """Return publication numbers, newest first.
 
-        A correction is published as a new notice. Only the newest one counts.
+        ``kind`` is the type of notice: ``cn-standard`` for a tender, ``can-standard`` for a
+        contract that was awarded. With ``newest_only`` only the newest notice of a tender
+        counts, because a correction is published as a new notice. Awards need all of them:
+        one framework contract can be awarded in several rounds.
         """
         query = (
             f"classification-cpv IN ({' '.join(cpv)}) "
             f"AND place-of-performance IN ({' '.join(countries)}) "
-            "AND notice-type IN (cn-standard) "
+            f"AND notice-type IN ({kind}) "
             f"AND publication-date >= {since:%Y%m%d} AND publication-date <= {until:%Y%m%d} "
             "SORT BY publication-date DESC"
         )
@@ -89,7 +99,7 @@ class TedClient:
         # TED sorts on one field only, so notices from the same day come in any order.
         newest: dict[str, str] = {}
         for hit in sorted(hits, key=lambda hit: hit.order, reverse=True):
-            newest.setdefault(hit.procedure or hit.number, hit.number)
+            newest.setdefault((newest_only and hit.procedure) or hit.number, hit.number)
         return list(newest.values())
 
     def _search_page(self, query: str, page: int) -> _SearchResult:

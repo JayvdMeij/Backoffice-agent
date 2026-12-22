@@ -251,3 +251,28 @@ One real tender ran live for $0.02. In a copy of the repository we rejected that
 
 - **Found:** while writing the Azure files. The dashboard asked the backend whether this is the demo and waited 3 seconds. A container that has to start first can take longer, and a visitor would then see a password form.
 - **Fix:** the dashboard knows this itself. With the backend stopped, the page still shows the button.
+
+## 2026-12-22: The second workflow did need changes in the core
+
+- **What we expected:** a new workflow is only a new folder. [ADR 0005](adr/0005-workflow-interface.md) called this workflow the real test.
+- **What fitted:** drafts, approval, evals, the daily job and the dashboard worked without a change.
+- **What did not:** nothing could look at a result after it was carried out. That became an optional interface, a table, a command and a field in the API ([ADR 0016](adr/0016-follow-up.md)). Settings also got a key for HubSpot, because the demo has to refuse it.
+- **Also moved:** reading TED was a part of the tender workflow. It is now shared, in `draftline/ted/`. The tender evals gave the same 61 of 62 after that.
+
+## 2026-12-22: The number of a company on TED is whatever someone typed
+
+- **Our assumption:** the registration number tells whether two companies are the same.
+- **Evidence:** in real awards that field held `+41 44 273 16 38`, `t:0650194800` and `09241_Ziegler`. One company was `128244365` in one notice and `Ust-ID-Nr.128244365` in another.
+- **Fix:** a number only counts when its form is right, and for Belgium and Germany also its check digit. The same check keeps phone numbers out of our fixtures. Guarded by `test_only_a_valid_number_counts`.
+- **Also:** TED has a field for "this winner is a person". It was empty for all 78 winners we counted, so it protects nobody. A name without a legal form now gives a warning.
+
+## 2026-12-22: Updating a deal would have undone the work of a colleague
+
+- **Found:** while writing the client. The plan was one call that creates or updates. When the same signal comes back, that would put the deal back to its first stage and change its name.
+- **Fix:** look first and never change what exists. Guarded by `test_the_same_signal_twice_makes_one_deal` and `test_a_company_that_a_colleague_added_is_used_and_not_changed`.
+
+## 2026-12-22: A finished pumping station was proposed as a sale
+
+- **What happened:** in the first live run for leads, 15 of 16 cases passed. In a news item about an opening, the proposal was to sell pumps to the builder, who had already installed them.
+- **Our mistake:** the question about the role of the pumps had no answer for finished work.
+- **Fix:** prompt v2 has `already_installed`. Then 16 of 16 on the same cases, and 24 of 24 in the full run, with 8 cases that were never measured before. The three runs together cost $0.79.

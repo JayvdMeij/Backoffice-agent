@@ -23,8 +23,12 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - `draftline user add`, `password` and `disable` manage who can sign in, as reviewer or viewer.
 - `draftline daily` prepares drafts for new input only, within a limit per day and month.
 - A public demo with fixed drafts, a "View demo" button and no API key.
-- Files to run on Azure, and a workflow that deploys after a merge to main. Off until it is configured.
+- Files to run on Azure, and a workflow that deploys after a merge to main. Off until it is configured, and never deployed so far.
 - JSON logs with a run id, a `/ready` check and email alerts. `docs/operations.md` explains how to find a problem.
+- Leads workflow: reads awarded contracts on TED and proposes who could become a customer, with sources.
+- An approved lead becomes a company and a deal in HubSpot, without duplicates and without changing what is there.
+- `draftline follow-up leads` shows in the dashboard what became of those deals.
+- 24 eval cases for leads, 5 of them with a prompt injection.
 
 ### Changed
 

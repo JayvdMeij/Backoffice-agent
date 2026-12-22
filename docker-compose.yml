@@ -39,6 +39,8 @@ services:
       DRAFTLINE_ENVIRONMENT: local
       # Not the owner of the tables, so it cannot switch off the approval rules.
       DRAFTLINE_DATABASE_URL: postgresql+psycopg://draftline_app:${APP_DATABASE_PASSWORD:-draftline-app}@database:5432/draftline
+      # Empty means that an approved lead becomes a file.
+      DRAFTLINE_HUBSPOT_TOKEN: ${DRAFTLINE_HUBSPOT_TOKEN:-}
     depends_on:
       migrate:
         condition: service_completed_successfully

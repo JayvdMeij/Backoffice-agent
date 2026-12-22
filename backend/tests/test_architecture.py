@@ -7,7 +7,7 @@ import pytest
 
 SOURCE = Path(__file__).parents[1] / "src" / "draftline"
 CLOCK = re.compile(r"\b(?:date\.today|datetime\.(?:now|utcnow|today)|time\.(?:time|localtime))\(")
-FILES = [p for folder in ("core", "workflows") for p in (SOURCE / folder).rglob("*.py")]
+FILES = [p for folder in ("core", "ted", "workflows") for p in (SOURCE / folder).rglob("*.py")]
 
 
 @pytest.mark.parametrize("path", FILES, ids=lambda p: p.relative_to(SOURCE).as_posix())

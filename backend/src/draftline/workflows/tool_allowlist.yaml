@@ -2,4 +2,5 @@
 # An agent that is not listed here cannot run. Adding a tool is a security decision, so
 # explain in the pull request what untrusted text could make the agent do with it.
 assess: []
+qualify: []
 triage: []

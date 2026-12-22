@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractAwardNotice>
+  <!-- Source: TED, notice 621352-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <NoticeResult>
+            <LotResult>
+              <TenderResultCode>selec-w</TenderResultCode>
+              <LotTender>
+                <ID>TEN-0001</ID>
+              </LotTender>
+              <TenderLot>
+                <ID>LOT-0000</ID>
+              </TenderLot>
+            </LotResult>
+            <LotTender>
+              <ID>TEN-0001</ID>
+              <LegalMonetaryTotal>
+                <PayableAmount currencyID="EUR">4945000.0</PayableAmount>
+              </LegalMonetaryTotal>
+              <TenderingParty>
+                <ID>TPA-0001</ID>
+              </TenderingParty>
+            </LotTender>
+            <TenderingParty>
+              <ID>TPA-0001</ID>
+              <Tenderer>
+                <ID>ORG-0002</ID>
+              </Tenderer>
+            </TenderingParty>
+          </NoticeResult>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Hoogheemraadschap Hollands Noorderkwartier</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>NLD</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>58668320</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="NLD">Beentjes GWW</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>NLD</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>35021469</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00621352-2026</NoticePublicationID>
+            <PublicationDate>2026-09-09+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <ContractFolderID>e911ae60-0817-42b0-864a-2bec4d9c295a</ContractFolderID>
+  <NoticeLanguageCode>NLD</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="NLD">Realisatie gemaal Kwelvaart</Name>
+    <Description languageID="NLD">In de polder Wieringermeer bevinden zich twee gemalen; gemaal Slootvaart en gemaal Hoekvaart, die water vanuit de lagere peilvakken in de polder doorpompen richting gemaal Leemans. Gemaal Leemans slaat vervolgens het water uit op de Waddenzee. De afschrijvingstermijn van gemaal Hoekvaart is verlopen en het gemaal is binnen afzienbare tijd aan een grote verbouwing toe. Om de waterhuishouding binnen de polder te verbeteren is het plan om het gemaal niet te renoveren maar op een andere locatie het visvriendelijke gemaal "Kwelvaart" met een capaciteit van 2 x 180m3/min terug te bouwen. De gekozen locatie is in de Kwelvaart ter plaatse van het dorp Kreileroord. Zie de aanbestedingsstukken</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>45232152</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>NLD</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0000</ID>
+    <ProcurementProject>
+      <Name languageID="NLD">Realisatie gemaal Kwelvaart</Name>
+      <Description languageID="NLD">In de polder Wieringermeer bevinden zich twee gemalen; gemaal Slootvaart en gemaal Hoekvaart, die water vanuit de lagere peilvakken in de polder doorpompen richting gemaal Leemans. Gemaal Leemans slaat vervolgens het water uit op de Waddenzee. De afschrijvingstermijn van gemaal Hoekvaart is verlopen en het gemaal is binnen afzienbare tijd aan een grote verbouwing toe. Om de waterhuishouding binnen de polder te verbeteren is het plan om het gemaal niet te renoveren maar op een andere locatie het visvriendelijke gemaal "Kwelvaart" met een capaciteit van 2 x 180m3/min terug te bouwen. De gekozen locatie is in de Kwelvaart ter plaatse van het dorp Kreileroord. Zie de aanbestedingsstukken</Description>
+      <MainCommodityClassification>
+        <ItemClassificationCode>45232152</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>NLD</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractAwardNotice>

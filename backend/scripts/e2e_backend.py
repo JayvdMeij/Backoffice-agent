@@ -20,6 +20,7 @@ PASSWORD = "only for browser tests"  # noqa: S105
 APP_USER = "draftline_app"
 DRAFTS = {
     "tenders": ("injection-footnote", "aquafin-recognition", "buch-maintenance"),
+    "leads": ("bad-salzig-plant-equipment",),
     "example": ("borderline-noise", "missing-info-no-pump"),
 }
 
@@ -36,6 +37,7 @@ def main(port: int, *, demo: bool) -> None:
             os.environ[f"DRAFTLINE_{name.upper()}_DIR"] = str(copy / name)
         os.environ["DRAFTLINE_CACHE_DIR"] = str(copy / "cache")
         os.environ["DRAFTLINE_OUTBOX_DIR"] = str(copy / "outbox")
+        os.environ.pop("DRAFTLINE_HUBSPOT_TOKEN", None)  # A test must never reach a real CRM.
         owner = postgres.get_connection_url()
         os.environ["DRAFTLINE_DATABASE_URL"] = owner
         if demo:

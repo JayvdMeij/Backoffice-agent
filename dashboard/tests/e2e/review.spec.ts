@@ -71,6 +71,17 @@ test('a reviewer approves, and the action happens right away', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Raamcontract kleine pompstations' })).toBeVisible()
 })
 
+test('a lead shows who it is and what approving will do', async ({ page }) => {
+  await signIn(page, 'rita')
+  await page.getByRole('link', { name: /Bad Salzig/ }).click()
+  await expect(page.getByLabel('Summary')).toContainText('KLAWA Anlagenbau GmbH')
+  await expect(page.getByText('Saves KLAWA Anlagenbau GmbH as a lead in a file. Nothing goes to HubSpot.')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Approve' }).click()
+
+  await expect(page.getByLabel('Decision', { exact: true })).toContainText('Saved the lead KLAWA Anlagenbau GmbH as a file')
+})
+
 test('a viewer can read everything and decide nothing', async ({ page }) => {
   await signIn(page, 'vic')
   await page.getByRole('link', { name: /rioolgemalen/ }).click()

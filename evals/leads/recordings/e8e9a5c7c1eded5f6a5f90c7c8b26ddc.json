@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"A construction company, Bouwbedrijf Van Rijsbergen B.V., held a sponsored run in Middelburg and raised 8,500 euros for a new playground item in the city park. The text does not describe any construction, delivery or maintenance work.\",\"pumps\":{\"answer\":\"no_pumps\",\"reason\":\"The text is about a charity run and a playground item; no pumps or pumping work are part of it.\",\"sources\":[]},\"pump_role\":{\"answer\":\"unclear\",\"reason\":\"No pumps are mentioned in the text.\",\"sources\":[]},\"maintenance\":{\"answer\":\"not_stated\",\"reason\":\"Maintenance of pumps is not mentioned.\",\"sources\":[]},\"contractor\":null,\"owner\":null,\"place\":{\"answer\":\"netherlands\",\"sources\":[{\"segment_id\":\"news.text.1\",\"quote\":\"liepen zaterdag een sponsorloop in Middelburg\"}]},\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 3617,
+    "output_tokens": 314
+  }
+}

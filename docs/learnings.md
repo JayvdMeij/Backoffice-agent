@@ -74,6 +74,20 @@ A lesson is added once its fix is guarded by a test or an eval case.
 - Fix: every run saves a hash of its input, and limits are counted over all runs.
 - Guarded by: `test_the_same_input_is_done_once` and `test_the_limit_of_the_month_counts_earlier_days`.
 
+## Check what a field really holds before you trust it
+
+- What happened: the field for the registration number of a company also held phone numbers and codes that someone made up.
+- Cause: we read the name of the field, not a hundred real values.
+- Fix: only a number with a valid form and check digit counts.
+- Guarded by: `test_only_a_valid_number_counts`.
+
+## Give the model an answer for every situation
+
+- What happened: a builder was proposed as a lead for a pumping station that was already finished.
+- Cause: the agent could only choose between "part of a larger job" and "the contract itself". Neither fits work that is done.
+- Fix: a new answer, `already_installed`.
+- Guarded by: the eval case `news-maintenance-open`.
+
 <!--
 ## Title
 - What happened:

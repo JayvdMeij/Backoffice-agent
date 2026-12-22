@@ -3,7 +3,8 @@ from decimal import Decimal
 
 import pytest
 
-from draftline.workflows.tenders.notice import NoticeError, Value, parse_notice
+from draftline.ted.xml import NoticeError, Value
+from draftline.workflows.tenders.notice import parse_notice
 
 EXT = (
     "<UBLExtensions><UBLExtension><ExtensionContent><EformsExtension>{}"
@@ -145,7 +146,7 @@ def test_contact_details_are_never_read() -> None:
     [
         (b"not xml", "not a safe, valid XML"),
         (b"", "not a safe, valid XML"),
-        (b"<Other/>", "not a contract notice"),
+        (b"<Other/>", "not a ContractNotice"),
         (b"<!DOCTYPE x [<!ENTITY a 'b'>]><ContractNotice>&a;</ContractNotice>", "not a safe"),
         (b"<!DOCTYPE x SYSTEM 'file:///etc/passwd'><ContractNotice/>", "not a safe"),
         (xml(lot("other")), "unexpected number"),
