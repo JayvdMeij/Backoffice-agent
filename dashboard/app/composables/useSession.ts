@@ -10,10 +10,19 @@ export function useSession() {
     user.value = await request<Me>('/api/me').catch(() => null)
   }
 
-  /** Returns a message when it did not work. */
-  async function signIn(username: string, password: string): Promise<string | null> {
+  /** Returns a message when it did not work, like `viewDemo`. */
+  function signIn(username: string, password: string) {
+    return start('/api/login', { username, password })
+  }
+
+  /** Only works in the public demo. */
+  function viewDemo() {
+    return start('/api/demo-login')
+  }
+
+  async function start(path: string, body?: Record<string, string>): Promise<string | null> {
     try {
-      user.value = await $fetch<Me>('/api/login', { method: 'POST', body: { username, password } })
+      user.value = await $fetch<Me>(path, { method: 'POST', body })
       return null
     }
     catch (error) {
@@ -28,5 +37,5 @@ export function useSession() {
     await navigateTo('/login')
   }
 
-  return { user, isReviewer, load, signIn, signOut }
+  return { user, isReviewer, load, signIn, viewDemo, signOut }
 }

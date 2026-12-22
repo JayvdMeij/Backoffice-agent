@@ -7,5 +7,7 @@ export function useBackendStatus() {
   const label = computed(() => `backend: ${data.value?.status ?? 'unreachable'}`)
   const version = computed(() => data.value?.version ?? null)
 
-  return { label, version }
+  const isDemo = computed(() => data.value?.demo ?? false)
+
+  return { label, version, isDemo }
 }

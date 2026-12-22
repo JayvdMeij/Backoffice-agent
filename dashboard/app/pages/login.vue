@@ -1,18 +1,23 @@
 <script setup lang="ts">
 useHead({ title: 'Sign in' })
 
-const { signIn } = useSession()
-const { label, version } = useBackendStatus()
+const { signIn, viewDemo } = useSession()
+const { label, version, isDemo } = useBackendStatus()
 const route = useRoute()
 
 const username = ref('')
 const password = ref('')
 const problem = ref<string | null>(null)
 const busy = ref(false)
+// Until the page works, a click does nothing and typed text is lost. So wait until it does.
+const ready = ref(false)
+onMounted(() => {
+  ready.value = true
+})
 
-async function submit() {
+async function submit(attempt: () => Promise<string | null>) {
   busy.value = true
-  problem.value = await signIn(username.value.trim(), password.value)
+  problem.value = await attempt()
   busy.value = false
   if (problem.value) {
     password.value = ''
@@ -24,21 +29,40 @@ async function submit() {
 
 <template>
   <div class="login stack">
-    <h1>Sign in</h1>
+    <h1>{{ isDemo ? 'Draftline demo' : 'Sign in' }}</h1>
     <p>AI agents prepare back-office work. People approve it.</p>
+    <p
+      v-if="problem"
+      class="problem"
+      role="alert"
+    >
+      {{ problem }}
+    </p>
+    <section
+      v-if="isDemo"
+      class="panel stack"
+      aria-label="Demo"
+    >
+      <p>
+        This is a demo with fixed data. You can look at everything and change nothing.
+        No account needed.
+      </p>
+      <button
+        type="button"
+        class="primary"
+        :disabled="busy || !ready"
+        @click="submit(viewDemo)"
+      >
+        View demo
+      </button>
+    </section>
     <!-- The method keeps a password out of the address if someone submits before the page is ready. -->
     <form
+      v-else
       class="panel stack"
       method="post"
-      @submit.prevent="submit"
+      @submit.prevent="submit(() => signIn(username.trim(), password))"
     >
-      <p
-        v-if="problem"
-        class="problem"
-        role="alert"
-      >
-        {{ problem }}
-      </p>
       <div>
         <label for="username">Username</label>
         <input
@@ -47,6 +71,7 @@ async function submit() {
           name="username"
           autocomplete="username"
           autocapitalize="none"
+          :disabled="!ready"
           required
         >
       </div>
@@ -58,13 +83,14 @@ async function submit() {
           name="password"
           type="password"
           autocomplete="current-password"
+          :disabled="!ready"
           required
         >
       </div>
       <button
         type="submit"
         class="primary"
-        :disabled="busy"
+        :disabled="busy || !ready"
       >
         Sign in
       </button>
