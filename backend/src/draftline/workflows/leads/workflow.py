@@ -83,7 +83,7 @@ class Signal(NamedTuple):
 
 def qualify_agent(profile: CompanyProfile) -> AgentSpec[Qualification]:
     """Combine the prompt with the company profile. Both count for the prompt hash."""
-    prompt = load_prompt("draftline.workflows.leads", "qualify.v1")
+    prompt = load_prompt("draftline.workflows.leads", "qualify.v2")
     company = yaml.safe_dump(
         {
             "name": profile.name,
@@ -116,7 +116,7 @@ class LeadWorkflow:
     """Code checks the fields, one agent reads the text, code decides."""
 
     name = "leads"
-    version = "1"
+    version = "2"
     input_model = LeadInput
     draft_model = LeadDraft
     correction_fields = [  # noqa: RUF012

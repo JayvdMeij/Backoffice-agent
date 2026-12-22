@@ -128,8 +128,9 @@ def test_a_company_that_is_not_in_the_news_text_does_not_count() -> None:
     assert "owner" in draft.missing
 
 
-def test_open_maintenance_makes_the_owner_the_lead() -> None:
-    draft = run(news_answers(), NEWS)
+@pytest.mark.parametrize("role", ["unclear", "already_installed"])
+def test_open_maintenance_makes_the_owner_the_lead(role: str) -> None:
+    draft = run(news_answers(pump_role=says(role, "news.text.2", "leverde het gemaal")), NEWS)
 
     assert (draft.outcome, draft.lead_role) == ("lead", "owner")
     assert draft.company is not None
@@ -167,6 +168,8 @@ def test_several_winners_need_a_person() -> None:
         ({"pumps": says("unclear")}, "needs_human"),
         ({"pump_role": says("unclear")}, "needs_human"),
         ({"pump_role": says("the_contract_itself", "lot-1.title", "Los II-2.01")}, "no_lead"),
+        # Finished, so nobody buys pumps any more.
+        ({"pump_role": says("already_installed", "lot-1.title", "Los II-2.01")}, "no_lead"),
         # A lead that rests on a quote that does not exist.
         ({"pumps": says("our_pumps", "lot-1.title", "zwanzig Pumpen")}, "needs_human"),
         ({"pumps": says("our_pumps")}, "needs_human"),

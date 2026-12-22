@@ -17,6 +17,7 @@ Why = Literal[
     "maintenance_is_open",
     "not_our_pumps",
     "contractor_has_pumps",
+    "already_installed",
     "outside_our_area",
     "unclear",
 ]
@@ -60,7 +61,7 @@ class PumpNeed(StrictModel):
 class PumpRole(StrictModel):
     """Is the contract about pumps, or are pumps a part of something larger?"""
 
-    answer: Literal["part_of_larger_work", "the_contract_itself", "unclear"]
+    answer: Literal["part_of_larger_work", "already_installed", "the_contract_itself", "unclear"]
     reason: str
     sources: list[SourceRef]
 

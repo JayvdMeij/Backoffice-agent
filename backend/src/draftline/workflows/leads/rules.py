@@ -90,6 +90,8 @@ def decide(
         return _one("maintenance_is_open", "owner", owners, maintenance.reason)
     if role.answer == "unclear" and not makes_pumps:
         return Verdict("needs_human", "unclear", None, None, role.reason)
+    if role.answer == "already_installed" and not makes_pumps:
+        return Verdict("no_lead", "already_installed", None, None, role.reason)
     reason = "The contractor makes or sells pumps itself." if makes_pumps else role.reason
     return Verdict("no_lead", "contractor_has_pumps", None, None, reason)
 
