@@ -20,6 +20,8 @@ from draftline.core.config import Settings, get_settings
 from draftline.core.context import RunContext
 from draftline.core.daily import AlreadyRunningError, Limits, run_batch
 from draftline.core.db.connection import connect, migrate, session_factory
+from draftline.core.db.roles import set_up_app_role
+from draftline.core.demo import seed
 from draftline.core.evals.cases import Split, load_cases
 from draftline.core.evals.harness import run_eval
 from draftline.core.evals.report import EvalMeta, load_report, regressions, save_report, to_markdown
@@ -113,10 +115,13 @@ BudgetOption = Annotated[
 
 @app.command("migrate")
 def migrate_command() -> None:
-    """Bring the database tables up to date."""
+    """Bring the database tables up to date, and the user of the application if it is set."""
     try:
-        with connect(get_settings().database_url) as engine:
+        settings = get_settings()
+        with connect(settings.database_url) as engine:
             migrate(engine)
+            if settings.app_database_user and settings.app_database_password:
+                set_up_app_role(engine, settings.app_database_user, settings.app_database_password)
     except OperationalError as error:
         raise _fail("cannot reach the database; start it with `docker compose up`") from error
     typer.echo("Database is up to date")
@@ -263,6 +268,22 @@ def eval_command(
         typer.echo(f"Worse than the baseline: {problem}", err=True)
     if problems or report.errors:
         raise typer.Exit(1)
+
+
+@app.command("demo-seed")
+def demo_seed() -> None:
+    """Fill the public demo with fixed drafts. Free, and safe to repeat."""
+    settings = get_settings()
+    if not settings.demo:
+        raise _fail("this is not the demo; set DRAFTLINE_DEMO=true for its own database")
+    try:
+        with connect(settings.database_url) as engine:
+            made = seed(session_factory(engine), settings)
+    except OperationalError as error:
+        raise _fail("cannot reach the database; start it with `docker compose up`") from error
+    except ProgrammingError as error:
+        raise _fail("the database is not ready; run `draftline migrate` first") from error
+    typer.echo(f"The demo is ready, with {made} new drafts")
 
 
 class RoleOption(StrEnum):

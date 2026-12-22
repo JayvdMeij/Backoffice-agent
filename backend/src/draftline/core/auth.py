@@ -55,6 +55,10 @@ class Accounts:
         """Block a user and sign them out. The name stays, because decisions refer to it."""
         self._change(username, active=False)
 
+    def enable(self, username: str) -> None:
+        """Let a blocked user in again."""
+        self._change(username, active=True)
+
     def _change(self, username: str, **values: object) -> None:
         with self._sessions.begin() as session:
             found = session.scalar(
@@ -77,13 +81,24 @@ class Accounts:
             return None
         if user is None or not user.active:
             return None
+        return self._start_session(user)
+
+    def sign_in_without_password(self, username: str) -> tuple[str, Actor] | None:
+        """Start a session for the demo. Only a viewer can do this."""
+        with self._sessions() as session:
+            user = session.get(UserRow, username)
+        if user is None or not user.active or user.role != "viewer":
+            return None
+        return self._start_session(user)
+
+    def _start_session(self, user: UserRow) -> tuple[str, Actor]:
         token = secrets.token_urlsafe(32)
         with self._sessions.begin() as session:
             session.execute(delete(SessionRow).where(SessionRow.expires_at <= func.now()))
             session.add(
                 SessionRow(
-                    token_hash=_token_hash(token),
-                    username=username,
+                    token_hash=token_hash(token),
+                    username=user.username,
                     expires_at=func.now() + SESSION_LENGTH,
                 )
             )
@@ -96,7 +111,7 @@ class Accounts:
                 select(UserRow)
                 .join(SessionRow, SessionRow.username == UserRow.username)
                 .where(
-                    SessionRow.token_hash == _token_hash(token),
+                    SessionRow.token_hash == token_hash(token),
                     SessionRow.expires_at > func.now(),
                     UserRow.active,
                 )
@@ -106,7 +121,7 @@ class Accounts:
     def sign_out(self, token: str) -> None:
         """End one session."""
         with self._sessions.begin() as session:
-            session.execute(delete(SessionRow).where(SessionRow.token_hash == _token_hash(token)))
+            session.execute(delete(SessionRow).where(SessionRow.token_hash == token_hash(token)))
 
 
 def _actor(user: UserRow) -> Actor:
@@ -121,6 +136,6 @@ def _hash(password: str) -> str:
     return _hasher.hash(password)
 
 
-def _token_hash(token: str) -> str:
+def token_hash(token: str) -> str:
     """A token is random and long, so a fast hash is enough here."""
     return hashlib.sha256(token.encode()).hexdigest()

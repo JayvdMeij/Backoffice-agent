@@ -9,7 +9,10 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import Field
 
 from draftline.api.sessions import COOKIE, AccountsDep, AppSettings, SignedIn
+from draftline.core.approval import Actor
 from draftline.core.auth import SESSION_LENGTH
+from draftline.core.config import Settings
+from draftline.core.demo import DEMO_USER
 from draftline.core.models import StrictModel
 
 router = APIRouter()
@@ -82,7 +85,20 @@ def login(
         throttle.failed(credentials.username)
         raise HTTPException(401, "wrong username or password")
     throttle.succeeded(credentials.username)
-    token, actor = found
+    return _signed_in(found, response, settings)
+
+
+# Only added to the API in demo mode.
+def demo_login(response: Response, accounts: AccountsDep, settings: AppSettings) -> Me:
+    """Let a visitor look around without a password."""
+    found = accounts.sign_in_without_password(DEMO_USER)
+    if found is None:
+        raise HTTPException(503, "the demo is not ready yet")
+    return _signed_in(found, response, settings)
+
+
+def _signed_in(session: tuple[str, Actor], response: Response, settings: Settings) -> Me:
+    token, actor = session
     response.set_cookie(
         COOKIE,
         token,
