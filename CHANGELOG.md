@@ -21,13 +21,24 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - Dashboard: sign in, review drafts next to their source, approve or reject, and look at evals and runs.
 - A rejected draft can become an eval case that fails until the mistake is fixed.
 - `draftline user add`, `password` and `disable` manage who can sign in, as reviewer or viewer.
+- `draftline daily` prepares drafts for new input only, within a limit per day and month.
+- A public demo with fixed drafts, a "View demo" button and no API key.
+- Files to run on Azure, and a workflow that deploys after a merge to main. Off until it is configured.
+- JSON logs with a run id, a `/ready` check and email alerts. `docs/operations.md` explains how to find a problem.
 
 ### Changed
 
 - The input, the source text and the view are saved with every draft. Drafts from before this change can only be rejected or shown without details.
+- The backend image contains the evals and fixtures, and is built from the root of the repository.
+
+### Fixed
+
+- The sign-in page lost what someone typed before it was ready.
 
 ### Security
 
+- The API uses a database user that cannot switch off the approval rules or change users.
+- Errors that the API logs are redacted. Before, only the lines of the web server were.
 - Invisible characters are removed from outside text, so nobody can imitate the marker of a data block.
 - Outbound connections, also to the model, only go to chosen hosts with a public address.
 - Agents and tools must be on an allowlist.

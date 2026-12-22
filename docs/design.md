@@ -1,6 +1,6 @@
 # Design
 
-How Draftline works. The platform core, an example workflow, the tender workflow and the dashboard are built. Leads, inbound email and the MCP server are still plans.
+How Draftline works. The platform core, an example workflow, the tender workflow, the dashboard and the files to put it live are built. Leads, inbound email and the MCP server are still plans.
 
 ## Architecture
 
@@ -129,6 +129,12 @@ Choices:
 4. A person reads the files and commits them. The dashboard does nothing with git.
 
 The case goes in `dev`, because someone has seen the mistake. If the input is already in `holdout`, the case joins it. The CI gate stays green, because it only compares cases that are in the baseline. When the answer was not recorded, or redaction changed the text, the page says that one live run is needed before committing.
+
+## Live
+
+There are two versions of the same images on Azure ([ADR 0013](adr/0013-hosting.md)): a public demo with fixed drafts and no API key, and a private one. How to run them is in [operations](operations.md).
+
+Every morning a job looks for new tenders and prepares at most 5 drafts. It does every tender once and stops at a limit per day and month ([ADR 0014](adr/0014-daily-job.md)). Logs are JSON with a run id. A failed run, a reached limit or a job that did not run gives an email.
 
 ## Decision rules
 

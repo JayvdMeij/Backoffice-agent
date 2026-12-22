@@ -42,7 +42,7 @@ Everyone who can write text that we read: buyers who publish tenders, and later 
 | The IP address must be public, and we connect to the address we checked | `test_a_good_name_with_an_internal_address_is_refused` |
 | Only one module can open connections | `test_only_one_module_opens_connections` |
 
-**Still open:** these checks are in our code. Code that goes around them could still reach the network. For the live version, a firewall rule on the server is a good second layer.
+**Still open:** these checks are in our code. Code that goes around them could still reach the network. A firewall that knows host names is a good second layer, but the live version does not have one: that needs an extra paid service.
 
 ### 3. Acting without approval
 
@@ -56,9 +56,10 @@ Who may approve is explained in [ADR 0012](adr/0012-login.md):
 | A viewer cannot change anything, also not by skipping the dashboard | `test_a_viewer_can_read_and_change_nothing` |
 | The database refuses a decision that is not from an active reviewer | `test_the_database_refuses_a_decision_by_someone_else` |
 | Scripts cannot read the session cookie, and other sites cannot use it | `test_the_cookie_is_out_of_reach_for_scripts_and_other_sites`, `review.spec.ts` |
+| The application is not the owner of the tables. It cannot switch the rules off, or change a user | `test_it_cannot_get_around_the_rules` |
 | After 5 wrong passwords a name has to wait 5 minutes | `test_guessing_is_stopped_after_five_attempts` |
 
-**Still open:** someone who knows a username can keep it blocked by guessing wrong. That only stops a new sign-in, not a session that is open. There is no second factor. The application still owns its database tables, so it could switch the rules off. The live version gets its own database user.
+**Still open:** someone who knows a username can keep it blocked by guessing wrong. That only stops a new sign-in, not a session that is open. There is no second factor. Code that runs as the application could still record a decision in the name of an existing reviewer, because that is how a real decision is saved.
 
 ### 4. Leaking personal data
 
@@ -67,6 +68,7 @@ Who may approve is explained in [ADR 0012](adr/0012-login.md):
 | Contact details in a notice are not read | `test_a_fixture_has_no_contact_details` |
 | Traces store a reference and a hash, not the text | `test_the_trace_holds_no_source_text_and_redacts_the_output` |
 | Email addresses, phone numbers and IBANs are removed from traces, stored errors and logs | `test_redaction.py`, `test_logs.py` |
+| The public demo has its own database with test data only | [ADR 0013](adr/0013-hosting.md) |
 
 **Still open:** names are not recognised. A name in a tender text goes to the model, and is saved with the draft. Everyone who can sign in can read it. Test data is therefore read by hand before it is published. The dashboard lists text that may be a name, but it misses names without a title or initials. Old drafts are not deleted automatically yet.
 
@@ -79,15 +81,19 @@ XML with a DTD or entities is refused, and downloads have a maximum size. See `t
 | What stops it | How we know |
 |---|---|
 | Every live run has a maximum. The worst case of a call is reserved before it starts | `test_a_call_that_does_not_fit_the_budget_is_never_sent` |
+| All live runs together stop at $0.50 per day and $2 per month | `test_daily.py` |
+| The demo has no API key and refuses to start with one | `test_the_demo_refuses_to_start_with_an_api_key` |
 | The API accepts 120 requests per minute per user, and 60 per address for everyone else | `test_rate_limit.py` |
 
-**Still open:** the limit is counted per process. Everyone who is not signed in shares the address of the dashboard, so a visitor could fill that limit and keep others from signing in.
+Behind the proxy of Azure, visitors count by the address that the proxy adds. What they put in that header themselves is ignored, see `visitor.test.ts`.
+
+**Still open:** the limit is counted per process, so there is only one copy of the backend. On your own computer everyone who is not signed in still shares one address. Many visitors at once can keep the demo awake and use up the free hours of Azure.
 
 ### 7. Secrets
 
-Keys are only in environment variables. A commit hook looks for private keys. The API key is not shown in errors, because messages from the API are not passed on.
+Keys are only in environment variables. The live version keeps them in Azure. GitHub has none: it signs in with a short-lived token that only works from the `production` environment. A commit hook looks for private keys. The API key is not shown in errors, because messages from the API are not passed on.
 
-**Still open:** nothing scans for other kinds of keys, and dependencies are not checked for known problems automatically.
+**Still open:** that token may change everything in the Azure group of this project, so whoever can change `main` can reach the secrets. The database accepts connections from anywhere inside Azure, also from other customers, and is protected by a password and TLS. Both versions share one container environment. Also, nothing scans for other kinds of keys, and dependencies are not checked for known problems automatically.
 
 ## Reporting a problem
 

@@ -228,3 +228,26 @@ One real tender ran live for $0.02. In a copy of the repository we rejected that
 
 - **What happened:** CI failed on `test_without_write_access_it_shows_the_case`, which passed on Windows. When the evals folder cannot be written, the code removes what it wrote so far. On Linux, removing a file under a path that is not a folder raises "not a directory" instead of "not found", so the clean-up crashed.
 - **Fix:** both errors are expected now. The test already covered it: CI runs on Linux, our own computer on Windows.
+
+## 2026-12-22: The errors of the API were not redacted
+
+- **Found:** while making the logs JSON. In phase 4 we wrote that all logs go through one filter. That was true for the command line and for the web server, but the API had no log handler for our own messages. Python then prints errors as they are.
+- **Evidence:** the old version, asked to log `from anna@example.com`, printed exactly that. The existing tests added a handler themselves, so they did not see it.
+- **Fix:** the API sets up its own handler. Guarded by `test_the_api_redacts_its_own_logs`, which starts a separate process.
+
+## 2026-12-22: A daily run would have repeated itself
+
+- **Found:** while planning the scheduled job. `fetch_inputs` looks back 30 days and nothing remembered what was done, so the job would have made and paid for the same drafts every day. One notice that we cannot read would also have hidden all notices after it.
+- **Our mistake:** `fetch_inputs` was described as "return new work", but nothing checked that the work was new.
+- **Fix:** see [ADR 0014](adr/0014-daily-job.md). Guarded by `test_daily.py` and `test_fetching_skips_what_cannot_fit`.
+
+## 2026-12-22: The sign-in page lost what was typed too early
+
+- **What happened:** a browser test failed while the computer was also building images. The password field was empty and no request was sent. The page was already visible, but its code had not started yet and then cleared the field. Repeating the test 8 times at once told us nothing, because the wrong passwords in it locked the account.
+- **Why it matters:** on a slow connection the "View demo" button would have done nothing.
+- **Fix:** the fields and buttons are off until the page works. The test passed 6 times in a row after that.
+
+## 2026-12-22: A sleeping backend would have hidden the demo button
+
+- **Found:** while writing the Azure files. The dashboard asked the backend whether this is the demo and waited 3 seconds. A container that has to start first can take longer, and a visitor would then see a password form.
+- **Fix:** the dashboard knows this itself. With the backend stopped, the page still shows the button.

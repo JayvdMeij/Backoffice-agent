@@ -6,7 +6,7 @@ Draftline prepares recurring work in sales, operations and support: assessing pu
 
 It runs for a fictional company, Merwold Pumps & Services B.V.
 
-> **Work in progress.** The platform core, the tender workflow and the dashboard work. Leads and incoming email come later. See the [design](docs/design.md) for where this is going.
+> **Work in progress.** The platform core, the tender workflow and the dashboard work, and everything to put them live is ready. Leads and incoming email come later. See the [design](docs/design.md) for where this is going.
 
 ![A tender in the dashboard: findings on the left, the source text with marked quotes on the right](docs/images/review.png)
 
@@ -47,5 +47,14 @@ uv run draftline eval tenders
 ```
 
 The first command starts everything, and the second asks for a password. The next two prepare drafts: a work order from a maintenance note, and a proposal for a real Belgian tender. Sign in on [localhost:3000](http://localhost:3000) to review them. The last command measures the tender workflow on its 62 cases.
+
+To see it as a visitor of the public demo does, with a button instead of an account:
+
+```bash
+docker compose down
+docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build --wait
+```
+
+How it runs in the cloud, with a daily job and alerts, is in [operations](docs/operations.md).
 
 Tender data comes from TED and is reduced and redacted. It may be reused under the policy of the European Commission.
