@@ -98,6 +98,14 @@ describe('useSession', () => {
     expect(user.value).toBeNull()
   })
 
+  it('starts the demo without a password', async () => {
+    registerEndpoint('/api/demo-login', { method: 'POST', handler: () => ({ username: 'demo', role: 'viewer' }) })
+    const { user, isReviewer, viewDemo } = useSession()
+
+    expect(await viewDemo()).toBeNull()
+    expect([user.value?.username, isReviewer.value]).toEqual(['demo', false])
+  })
+
   it('goes to the login page after signing out', async () => {
     registerEndpoint('/api/logout', { method: 'POST', handler: () => null })
     const { user, signOut } = useSession()

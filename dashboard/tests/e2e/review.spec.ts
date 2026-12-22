@@ -112,6 +112,7 @@ test('another site cannot make a change', async ({ request }) => {
 
 test('checking a claim works with only a keyboard', async ({ page }) => {
   await page.goto('/')
+  await expect(page.getByLabel('Username')).toBeEnabled()
   await page.getByLabel('Username').focus()
   await page.keyboard.type('rita')
   await page.keyboard.press('Tab')

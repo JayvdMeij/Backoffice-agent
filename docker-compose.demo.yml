@@ -1,0 +1,17 @@
+# The public demo on your own computer: fixed drafts, a sign-in button and no API key.
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml -p draftline-demo up
+name: draftline-demo
+
+services:
+  migrate:
+    command: ["sh", "-c", "/app/.venv/bin/draftline migrate && /app/.venv/bin/draftline demo-seed"]
+    environment:
+      DRAFTLINE_DEMO: "true"
+
+  backend:
+    environment:
+      DRAFTLINE_DEMO: "true"
+
+  dashboard:
+    environment:
+      NUXT_DEMO: "true"

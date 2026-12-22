@@ -60,6 +60,20 @@ A lesson is added once its fix is guarded by a test or an eval case.
 - Fix: trim the text while reading, so both give the same question.
 - Guarded by: `test_the_copy_survives_a_hook_that_trims_lines`.
 
+## Test what the program sets up, not what the test sets up
+
+- What happened: errors of the API were logged with email addresses in them, while the tests for redaction passed.
+- Cause: the tests added a log handler themselves. The API had none.
+- Fix: the API sets up its own handler, and the test starts the real module in a separate process.
+- Guarded by: `test_the_api_redacts_its_own_logs`.
+
+## Something that runs every day must know what it did yesterday
+
+- What happened: the scheduled job would have made and paid for the same drafts every day.
+- Cause: looking back 30 days was fine for a command that a person starts.
+- Fix: every run saves a hash of its input, and limits are counted over all runs.
+- Guarded by: `test_the_same_input_is_done_once` and `test_the_limit_of_the_month_counts_earlier_days`.
+
 <!--
 ## Title
 - What happened:

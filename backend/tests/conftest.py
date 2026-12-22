@@ -30,4 +30,4 @@ def sessions(engine: Engine) -> Iterator[sessionmaker[Session]]:
         session.add(UserRow(username="vic", password_hash="none", role="viewer"))
     yield made
     with engine.begin() as connection:  # TRUNCATE skips the row triggers that forbid DELETE.
-        connection.execute(text("TRUNCATE runs, users CASCADE"))
+        connection.execute(text("TRUNCATE runs, batches, users CASCADE"))

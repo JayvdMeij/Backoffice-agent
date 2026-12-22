@@ -15,6 +15,8 @@ Core principle: if information is missing or uncertain, the system asks or flags
 - `fixtures/` – fictional company profile, fake emails, fake news items, cached public data. No real customer or personal data.
 - `evals/<workflow>/cases/` – eval cases (YAML), `evals/results/` – saved eval runs
 - `skills/` – Claude skill for colleagues
+- `infra/` – Azure (Bicep) and the deploy scripts
+- `docs/operations.md` – how to put it live, go back and find a problem
 - `docs/design.md` – architecture, workflow interface, decision rules, eval case format
 - `docs/adr/` – Architecture Decision Records
 - `docs/journal.md` – build log of real problems found while building
@@ -26,12 +28,13 @@ All code, comments, commits, docs and UI text are in English.
 
 ## Commands
 - Backend: `uv run ruff check`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest` (needs Docker; `-m "not db"` runs without)
-- Database: `uv run draftline migrate`. A change to `core/db/tables.py` needs a migration in `core/db/migrations/versions/`.
+- Database: `uv run draftline migrate`. A change to `core/db/tables.py` needs a migration in `core/db/migrations/versions/`, and a new table needs rights in `core/db/roles.py`. The version before it must keep working on the new tables.
 - Run a workflow: `uv run draftline run <workflow> --input <file>` puts a draft in the approval queue
+- Daily job: `uv run draftline daily <workflow>` does only new input, within the limits per day and month
 - Users: `uv run draftline user add <name> --role reviewer|viewer`
 - Evals: `uv run draftline eval <workflow> --mode mock` (free, deterministic) and `--mode live --budget-usd <n>`. Add `--record` after changing a prompt, input or output model, and `--baseline <file>` to compare
 - Dashboard: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e` (needs Docker; starts its own database and backend)
-- Everything locally: `docker compose up`
+- Everything locally: `docker compose up`. The public demo: add `-f docker-compose.yml -f docker-compose.demo.yml`
 
 ## Code standards
 - Python: ruff (lint + format), mypy strict, no `Any` without a comment why. Pydantic models for every LLM input and output.

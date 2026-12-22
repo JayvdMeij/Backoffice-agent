@@ -16,7 +16,7 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "nuxt build && playwright test"
   },
   "dependencies": {
     "nuxt": "^4.7.1",

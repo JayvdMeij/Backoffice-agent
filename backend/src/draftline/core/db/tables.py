@@ -54,6 +54,27 @@ class RunRow(Base):
     cost_usd: Mapped[Decimal] = mapped_column(Numeric(12, 6), default=Decimal(0))
     started_at: Mapped[datetime] = mapped_column(server_default=func.now())
     finished_at: Mapped[datetime | None]
+    input_hash: Mapped[str | None] = mapped_column(index=True)
+    """Recognises the same input. Empty for runs from before migration 0005 without a draft."""
+
+
+class BatchRow(Base):
+    """One round of the daily job. It also tells when looking for input failed."""
+
+    __tablename__ = "batches"
+    __table_args__ = (
+        CheckConstraint("status IN ('running', 'succeeded', 'failed')", name="status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    workflow: Mapped[str]
+    status: Mapped[str] = mapped_column(default="running")
+    prepared: Mapped[int] = mapped_column(default=0)
+    skipped: Mapped[int] = mapped_column(default=0)
+    failed: Mapped[int] = mapped_column(default=0)
+    error: Mapped[str | None]
+    started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    finished_at: Mapped[datetime | None]
 
 
 class StepRow(Base):

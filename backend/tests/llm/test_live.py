@@ -8,7 +8,7 @@ import anthropic
 import httpx2
 import pytest
 
-from draftline.core.llm.errors import ApiCallError
+from draftline.core.llm.errors import AccountError, ApiCallError
 from draftline.core.llm.live import AnthropicBackend
 from draftline.core.llm.request import LlmRequest
 
@@ -92,8 +92,15 @@ def test_an_api_error_is_not_billed_and_does_not_quote_the_api() -> None:
 def test_an_empty_account_is_explained() -> None:
     body = {"error": {"type": "invalid_request_error", "message": "Your credit balance is too low"}}
 
-    with pytest.raises(ApiCallError, match="no credit left"):
+    with pytest.raises(AccountError, match="no credit left"):
         backend(lambda _: httpx2.Response(400, json=body)).send(REQUEST)
+
+
+def test_a_refused_key_is_an_account_problem() -> None:
+    body = {"error": {"type": "authentication_error", "message": "invalid x-api-key"}}
+
+    with pytest.raises(AccountError, match="status 401"):
+        backend(lambda _: httpx2.Response(401, json=body)).send(REQUEST)
 
 
 def test_another_address_for_the_model_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -126,5 +133,5 @@ def test_a_missing_api_key_is_explained(monkeypatch: pytest.MonkeyPatch) -> None
     live = backend(lambda _: httpx2.Response(500))
     monkeypatch.setattr(live._client.messages, "count_tokens", no_credentials)
 
-    with pytest.raises(ApiCallError, match="set ANTHROPIC_API_KEY"):
+    with pytest.raises(AccountError, match="set ANTHROPIC_API_KEY"):
         live.max_input_tokens(REQUEST)

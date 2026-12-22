@@ -60,6 +60,23 @@ def test_a_forwarded_address_does_not_help(connect: Connect) -> None:
     assert client.get("/", headers={"X-Forwarded-For": "1.1.1.1"}).status_code == 429
 
 
+def test_the_address_from_the_dashboard_counts_only_when_we_trust_it(connect: Connect) -> None:
+    client = connect("8.8.8.8")
+    header = "X-Draftline-Visitor"
+
+    assert statuses(client, 3) == [200] * 3
+    assert statuses(client, 1, **{header: "1.1.1.1"}) == [429]
+
+    tested = FastAPI()
+    tested.add_api_route("/", lambda: "ok")
+    trusting = TestClient(
+        RateLimitMiddleware(tested, 1, trust_visitor_header=True), client=("8.8.8.8", 1)
+    )
+    assert statuses(trusting, 2, **{header: "1.1.1.1"}) == [200, 429]
+    assert statuses(trusting, 1, **{header: "9.9.9.9"}) == [200]
+    assert statuses(trusting, 2, **{header: "nonsense"}) == [200, 429], "counted by connection"
+
+
 def test_one_ipv6_network_is_one_client(connect: Connect) -> None:
     statuses(connect("2606:4700::1"), 3)
 
@@ -83,7 +100,7 @@ def test_the_real_api_allows_60_requests_per_minute() -> None:
 def test_users_behind_one_address_have_their_own_limit() -> None:
     tested = FastAPI()
     tested.add_api_route("/", lambda: "ok")
-    known = {"a": Actor("anna", "viewer"), "b": Actor("bert", "viewer")}
+    known = {"a": (Actor("anna", "viewer"), "anna"), "b": (Actor("bert", "viewer"), "bert")}
     limited = RateLimitMiddleware(
         tested, 1, per_user=2, identify=lambda c: known.get(c.headers.get("who", ""))
     )

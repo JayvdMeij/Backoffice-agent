@@ -15,7 +15,10 @@ from draftline.core.approval import Actor
 
 _WINDOW_SECONDS = 60.0
 
-Identify = Callable[[HTTPConnection], Actor | None]
+VISITOR_HEADER = "x-draftline-visitor"
+
+Identify = Callable[[HTTPConnection], tuple[Actor, str] | None]
+"""Returns the user, and the name to count them by."""
 
 
 class RateLimitMiddleware:
@@ -24,7 +27,7 @@ class RateLimitMiddleware:
     A signed-in user has a limit of their own, because the dashboard sends the requests of
     all users from one address. Everyone else is counted by the address of the connection, also
     with a cookie that is not valid. ``X-Forwarded-For`` is ignored, because anyone can put
-    anything in it.
+    anything in it. With ``trust_visitor_header`` the dashboard says which address it is.
     """
 
     def __init__(
@@ -34,6 +37,7 @@ class RateLimitMiddleware:
         *,
         per_user: int = 0,
         identify: Identify = lambda _: None,
+        trust_visitor_header: bool = False,
         clock: Callable[[], float] = time.monotonic,
         max_clients: int = 10_000,
     ) -> None:
@@ -41,6 +45,7 @@ class RateLimitMiddleware:
         self._per_minute = per_minute
         self._per_user = per_user
         self._identify = identify
+        self._trust_visitor_header = trust_visitor_header
         self._clock = clock
         self._max_clients = max_clients
         self._recent: OrderedDict[str, deque[float]] = OrderedDict()
@@ -48,12 +53,13 @@ class RateLimitMiddleware:
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Pass the request on, or answer 429."""
         if scope["type"] == "http":
-            actor = await run_in_threadpool(self._identify, HTTPConnection(scope))
-            scope.setdefault("state", {})["actor"] = actor
+            connection = HTTPConnection(scope)
+            found = await run_in_threadpool(self._identify, connection)
+            scope.setdefault("state", {})["actor"] = found[0] if found else None
             wait = (
-                self._seconds_to_wait(f"user {actor.user_id}", self._per_user)
-                if actor
-                else self._seconds_to_wait(_client(scope), self._per_minute)
+                self._seconds_to_wait(f"user {found[1]}", self._per_user)
+                if found
+                else self._seconds_to_wait(self._address(connection), self._per_minute)
             )
             if wait:
                 response = JSONResponse(
@@ -62,6 +68,14 @@ class RateLimitMiddleware:
                 await response(scope, receive, send)
                 return
         await self._app(scope, receive, send)
+
+    def _address(self, connection: HTTPConnection) -> str:
+        host = connection.client.host if connection.client else "unknown"
+        if self._trust_visitor_header:
+            visitor = _network(connection.headers.get(VISITOR_HEADER, ""))
+            if visitor:
+                return visitor
+        return _network(host) or host
 
     def _seconds_to_wait(self, client: str, limit: int) -> int:
         now = self._clock()
@@ -77,12 +91,11 @@ class RateLimitMiddleware:
         return 0
 
 
-def _client(scope: Scope) -> str:
-    host = scope["client"][0] if scope.get("client") else "unknown"
+def _network(host: str) -> str | None:
     try:
         address = ip_address(host)
     except ValueError:
-        return str(host)
+        return None
     if isinstance(address, IPv6Address):
         # One IPv6 customer gets a whole /64, so separate addresses would each get a limit.
         return str(ip_network((address, 64), strict=False))

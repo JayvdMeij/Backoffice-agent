@@ -15,7 +15,7 @@ from tests.api.conftest import PASSWORD, ROOT, Prepare, SignIn
 
 pytestmark = pytest.mark.db
 
-OPEN = {("GET", "/health"), ("POST", "/login")}
+OPEN = {("GET", "/health"), ("GET", "/ready"), ("POST", "/login")}
 
 
 def endpoints() -> Iterator[tuple[str, str]]:
@@ -190,6 +190,10 @@ def test_runs_show_their_steps(sign_in: SignIn, prepare: Prepare) -> None:
     assert (run["workflow"], run["steps"], run["status"]) == ("example", 1, "succeeded")
     assert detail["draft_id"] == str(draft_id)
     assert detail["steps"][0]["prompt"] == "triage.v1"
+
+
+def test_ready_checks_the_database(sign_in: SignIn) -> None:
+    assert sign_in("").get("/ready").json() == {"status": "ready"}
 
 
 def test_unknown_things_are_not_found(sign_in: SignIn) -> None:

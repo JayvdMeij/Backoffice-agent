@@ -18,7 +18,7 @@ from draftline.core.llm.budget import Budget
 from draftline.core.llm.client import LlmClient
 from draftline.core.trace import MemoryTrace
 from draftline.workflows.tenders import workflow
-from draftline.workflows.tenders.notice import Notice, Segment
+from draftline.workflows.tenders.notice import Notice, NoticeError, Segment
 from draftline.workflows.tenders.schemas import TenderDraft, TenderInput
 from draftline.workflows.tenders.workflow import assess_agent
 from tests.fakes import FakeBackend, reply
@@ -295,20 +295,26 @@ def test_fetching_skips_what_cannot_fit(
             assert query["cpv"] == ["42122000", "50511000"]
             assert query["countries"] == ["NLD", "BEL", "DEU"]
             assert query["until"] == AS_OF
-            return list(notices)
+            return ["1-2026", "4-2026", "2-2026", "3-2026"]
 
         def notice_xml(self, number: str) -> str:
             return number
 
     monkeypatch.setattr(get_settings(), "fixtures_dir", Path(__file__).parents[3] / "fixtures")
     monkeypatch.setattr(MODULE, "TedClient", FakeTed)
-    monkeypatch.setattr(MODULE, "parse_notice", lambda number: notices[number])
+
+    def parse(number: str) -> Notice:
+        if number not in notices:
+            raise NoticeError("not a contract notice")
+        return notices[number]
+
+    monkeypatch.setattr(MODULE, "parse_notice", parse)
     llm = LlmClient(FakeBackend(lambda _: reply("{}")), "m", Budget(Decimal(0)), MemoryTrace())
     caplog.set_level("INFO", logger="draftline")
 
     found = list(workflow.fetch_inputs(RunContext(as_of=AS_OF, llm=llm)))
 
-    assert [item.notice for item in found] == ["1-2026", "3-2026"]
+    assert [item.notice for item in found] == ["1-2026", "4-2026", "3-2026"]
     assert "Skipped 2-2026: 0 calendar days" in caplog.text
 
 

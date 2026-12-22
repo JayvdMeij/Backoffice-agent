@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Never stop a deployment halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   backend:
@@ -92,3 +93,27 @@ jobs:
           curl --fail --silent http://127.0.0.1:3000/login | grep 'backend: ok'
       - if: failure()
         run: docker compose logs
+      - name: The demo works without an API key
+        run: |
+          docker compose down
+          docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build --detach --wait --wait-timeout 120
+          infra/check.sh http://127.0.0.1:3000 demo
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      # Compiles the files and checks names and types. It does not sign in to Azure.
+      - run: az bicep build --file infra/main.bicep --stdout > /dev/null
+      - run: shellcheck infra/*.sh
+
+  deploy:
+    needs: [backend, dashboard, e2e, compose, infrastructure]
+    # Off until the variable exists, so main stays green without an Azure account.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

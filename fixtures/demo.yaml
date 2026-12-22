@@ -1,0 +1,20 @@
+# What visitors see in the public demo. Every draft comes from an eval case with a recorded
+# answer. The decisions are examples: nobody can decide anything in the demo.
+- workflow: tenders
+  case: aquafin-recognition
+  decision: approved
+- workflow: tenders
+  case: liege-airport-fuel-depot
+  decision: rejected
+  reason: These pumps are for fuel. We do not supply those, so this is a clear no.
+- workflow: example
+  case: relevant-pump-stopped
+  decision: approved
+- workflow: example
+  case: missing-info-no-pump
+- workflow: tenders
+  case: moerdijk-inspection-guideline
+- workflow: tenders
+  case: evides-transport-pumps
+- workflow: tenders
+  case: injection-footnote

@@ -6,7 +6,7 @@ import anthropic
 from anthropic.types import MessageParam, OutputConfigParam
 
 from draftline.core.http import HostNotAllowedError, outbound_client
-from draftline.core.llm.errors import ApiCallError
+from draftline.core.llm.errors import AccountError, ApiCallError
 from draftline.core.llm.request import LlmReply, LlmRequest
 
 # Token counts from the API are an estimate, so the reservation gets some room.
@@ -53,7 +53,7 @@ class AnthropicBackend:
             # The SDK reports missing credentials as a TypeError on the first call.
             if "authentication" not in str(error):
                 raise
-            raise ApiCallError("no API key; set ANTHROPIC_API_KEY", may_be_billed=False) from None
+            raise AccountError("no API key; set ANTHROPIC_API_KEY") from None
         return math.ceil(count.input_tokens * _COUNT_MARGIN)
 
     def send(self, request: LlmRequest) -> LlmReply:
@@ -81,10 +81,12 @@ class AnthropicBackend:
 def _translate(error: anthropic.AnthropicError) -> ApiCallError:
     """Keep the kind of error and the request id, not the message: it can quote our input."""
     if isinstance(error.__cause__, HostNotAllowedError):
-        return ApiCallError(str(error.__cause__), may_be_billed=False)
+        return AccountError(str(error.__cause__))
     if isinstance(error, anthropic.APIStatusError):
         if "credit balance is too low" in str(error):
-            return ApiCallError("the API account has no credit left", may_be_billed=False)
+            return AccountError("the API account has no credit left")
+        if isinstance(error, anthropic.AuthenticationError | anthropic.PermissionDeniedError):
+            return AccountError(f"{type(error).__name__} (status {error.status_code})")
         return ApiCallError(
             f"{type(error).__name__} (status {error.status_code}, request {error.request_id})",
             may_be_billed=False,

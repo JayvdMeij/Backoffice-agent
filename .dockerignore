@@ -1,0 +1,9 @@
+# For backend/Dockerfile. Everything is left out, except what the image needs.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/src
+!evals
+!fixtures
+evals/results/**/*-mock.*
+**/__pycache__
