@@ -1,0 +1,15 @@
+id: bad-salzig-plant-equipment
+category: relevant
+split: dev
+origin: real
+as_of: 2026-12-22
+input:
+  fixture: 803043-2026.xml
+  lot: lot-1
+expected:
+  fields:
+    outcome: lead
+    lead_role: contractor
+    company.name: KLAWA Anlagenbau GmbH
+why: The winner equips a treatment plant. The list names four pumping stations, so it needs our kind
+  of pumps.

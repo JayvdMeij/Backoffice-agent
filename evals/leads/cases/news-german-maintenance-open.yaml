@@ -1,0 +1,13 @@
+id: news-german-maintenance-open
+category: relevant
+split: holdout
+origin: synthetic
+as_of: 2026-12-22
+input:
+  news: niederau-pumpwerk.yaml
+expected:
+  fields:
+    outcome: lead
+    lead_role: owner
+    company.name: Abwasserverband Niederau
+why: A new pumping station, and the owner will award the maintenance later.

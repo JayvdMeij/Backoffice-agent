@@ -1,0 +1,15 @@
+id: ennigerloh-lifting-unit
+category: borderline
+split: dev
+origin: real
+as_of: 2026-12-22
+input:
+  fixture: 729773-2026.xml
+  lot: lot-1
+expected:
+  fields:
+    outcome: lead
+    lead_role: contractor
+    company.name: Dreger Tiefbau GmbH
+why: Mostly earthworks, but the list has a sewage lifting unit with two pumps. A small chance is still
+  a lead. The reviewer sees how small.

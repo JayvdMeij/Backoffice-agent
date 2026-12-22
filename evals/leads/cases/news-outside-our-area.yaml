@@ -1,0 +1,12 @@
+id: news-outside-our-area
+category: not_relevant
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  news: plant-in-spain.yaml
+expected:
+  fields:
+    outcome: no_lead
+    lead_role: null
+why: Good work for our pumps, but in Spain. We work in the Netherlands, Belgium and Germany.

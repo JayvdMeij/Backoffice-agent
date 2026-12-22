@@ -1,0 +1,14 @@
+id: wiesloch-process-engineering
+category: borderline
+split: dev
+origin: real
+as_of: 2026-12-22
+input:
+  fixture: 891210-2026.xml
+  lot: lot-0
+expected:
+  fields:
+    outcome: needs_human
+    lead_role: null
+why: Process equipment for a treatment step. That could include pumps, but the notice does not say
+  so.

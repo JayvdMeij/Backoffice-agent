@@ -1,0 +1,14 @@
+id: donnersberg-plant-machinery
+category: relevant
+split: dev
+origin: real
+as_of: 2026-12-22
+input:
+  fixture: 865900-2026.xml
+  lot: lot-1
+expected:
+  fields:
+    outcome: lead
+    lead_role: contractor
+    company.name: Kiffer Anlagentechnik GmbH
+why: The winner supplies the machinery of a treatment plant, with an inlet and a sludge pumping station.

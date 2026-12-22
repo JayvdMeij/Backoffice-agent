@@ -1,0 +1,13 @@
+id: vacuum-pumping-system
+category: not_relevant
+split: dev
+origin: real
+as_of: 2026-12-22
+input:
+  fixture: 667772-2026.xml
+  lot: lot-1
+expected:
+  fields:
+    outcome: no_lead
+    lead_role: null
+why: Vacuum equipment for a laboratory. We do not supply vacuum pumps.
