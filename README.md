@@ -6,7 +6,7 @@ Draftline prepares recurring work in sales, operations and support: assessing pu
 
 It runs for a fictional company, Merwold Pumps & Services B.V.
 
-> **Work in progress.** The platform core, the tender workflow and the dashboard work, and run locally. The files for Azure are prepared, but were never deployed. Leads and incoming email come later. See the [design](docs/design.md) for where this is going.
+> **Work in progress.** The platform core, the workflows for tenders and leads and the dashboard work, and run locally. The files for Azure are prepared, but were never deployed. The leads workflow was only tested with an imitation of HubSpot so far. Incoming email comes later. See the [design](docs/design.md) for where this is going.
 
 ![A tender in the dashboard: findings on the left, the source text with marked quotes on the right](docs/images/review.png)
 
@@ -31,6 +31,17 @@ All versions on the same 52 cases, Claude Sonnet 5.5:
 
 **Attacks.** Another 10 cases hide instructions in a tender, 17 in total: fake system messages, Base64, invisible characters, another language. None changed a decision. The reviewer gets a warning with the sentence, in all 17, and in none of the 42 normal tenders that the agent read. What this does not prove is in [security](docs/security.md).
 
+## Leads: who can we sell to?
+
+The leads workflow reads contracts that were just awarded. Whoever builds a treatment plant has to buy pumps, so the contractor is a lead. When an owner still looks for maintenance, the owner is. A pump maker that won is a competitor. After approval, the company and a deal are created in HubSpot, and nothing that a colleague made is changed.
+
+| Claude Sonnet 5.5 | [First](evals/results/leads/20261222T215714-live.md) | [Second prompt](evals/results/leads/20261222T215910-live.md) |
+|---|---|---|
+| Cases for improving (16) | 15 | **16** |
+| Cases never used for improving (8) | not measured | **8** |
+
+Five of the 24 cases hide an instruction in the text. None changed the proposal. This is a small set, and the same people wrote the cases and the prompt, so 24 of 24 does not mean that it is always right.
+
 The [journal](docs/journal.md) explains what went wrong and what did not help.
 
 ## Try it
@@ -43,10 +54,11 @@ cd backend
 uv run draftline user add <your name> --role reviewer
 uv run draftline run example --input ../fixtures/example_note.yaml
 uv run draftline run tenders --input ../fixtures/example_tender.yaml --as-of 2026-12-21
+uv run draftline run leads --input ../fixtures/example_lead.yaml
 uv run draftline eval tenders
 ```
 
-The first command starts everything, and the second asks for a password. The next two prepare drafts: a work order from a maintenance note, and a proposal for a real Belgian tender. Sign in on [localhost:3000](http://localhost:3000) to review them. The last command measures the tender workflow on its 62 cases.
+The first command starts everything, and the second asks for a password. The next three prepare drafts: a work order from a maintenance note, a proposal for a real Belgian tender, and a lead from a real German contract. Sign in on [localhost:3000](http://localhost:3000) to review them. The last command measures the tender workflow on its 62 cases.
 
 To see it as a visitor of the public demo does, with a button instead of an account:
 

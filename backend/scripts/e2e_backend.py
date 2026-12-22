@@ -20,6 +20,7 @@ PASSWORD = "only for browser tests"  # noqa: S105
 APP_USER = "draftline_app"
 DRAFTS = {
     "tenders": ("injection-footnote", "aquafin-recognition", "buch-maintenance"),
+    "leads": ("bad-salzig-plant-equipment",),
     "example": ("borderline-noise", "missing-info-no-pump"),
 }
 

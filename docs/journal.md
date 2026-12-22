@@ -270,3 +270,9 @@ One real tender ran live for $0.02. In a copy of the repository we rejected that
 
 - **Found:** while writing the client. The plan was one call that creates or updates. When the same signal comes back, that would put the deal back to its first stage and change its name.
 - **Fix:** look first and never change what exists. Guarded by `test_the_same_signal_twice_makes_one_deal` and `test_a_company_that_a_colleague_added_is_used_and_not_changed`.
+
+## 2026-12-22: A finished pumping station was proposed as a sale
+
+- **What happened:** in the first live run for leads, 15 of 16 cases passed. In a news item about an opening, the proposal was to sell pumps to the builder, who had already installed them.
+- **Our mistake:** the question about the role of the pumps had no answer for finished work.
+- **Fix:** prompt v2 has `already_installed`. Then 16 of 16 on the same cases, and 24 of 24 in the full run, with 8 cases that were never measured before. The three runs together cost $0.79.

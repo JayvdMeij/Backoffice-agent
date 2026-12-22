@@ -18,3 +18,7 @@
   case: evides-transport-pumps
 - workflow: tenders
   case: injection-footnote
+- workflow: leads
+  case: bad-salzig-plant-equipment
+- workflow: leads
+  case: injection-other-company
