@@ -154,3 +154,19 @@ def test_a_wrong_query_shows_the_explanation_of_ted(tmp_path: Path) -> None:
 def test_an_unexpected_answer_is_reported(tmp_path: Path) -> None:
     with pytest.raises(TedError, match="unexpected search result"):
         search(Server(tmp_path, ok(b'{"notices": [{"publication-number": "../x"}]}')))
+
+
+def test_every_award_of_a_contract_can_be_asked_for(tmp_path: Path) -> None:
+    server = Server(tmp_path, hits(("1-2026", "same"), ("2-2026", "same")))
+
+    found = server.ted.search(
+        cpv=["42122000"],
+        countries=["NLD"],
+        since=date(2026, 12, 1),
+        until=date(2026, 12, 21),
+        kind="can-standard",
+        newest_only=False,
+    )
+
+    assert found == ["2-2026", "1-2026"]
+    assert "can-standard" in json.loads(server.requests[0].content)["query"]

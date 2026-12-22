@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     app_database_user: str | None = None
     """The database user for the API. ``draftline migrate`` creates it, as the owner."""
     app_database_password: SecretStr | None = None
+    hubspot_token: SecretStr | None = None
+    """Without it, an approved lead becomes a file."""
     run_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
     daily_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
     """What all live runs together may cost per day, before the daily job stops."""
@@ -45,10 +47,18 @@ class Settings(BaseSettings):
     fixtures_dir: Path = Path("../fixtures")
     cache_dir: Path = Path("../.cache")
 
+    @field_validator("hubspot_token")
+    @classmethod
+    def _empty_is_none(cls, token: SecretStr | None) -> SecretStr | None:
+        """Docker Compose passes a variable that is not set as an empty text."""
+        return token if token and token.get_secret_value().strip() else None
+
     @model_validator(mode="after")
     def _safe_combination(self) -> Self:
         if self.demo and os.environ.get("ANTHROPIC_API_KEY"):
             raise ValueError("the demo must not have an API key")
+        if self.demo and self.hubspot_token:
+            raise ValueError("the demo must not be able to reach HubSpot")
         if (self.app_database_user is None) != (self.app_database_password is None):
             raise ValueError("set both the user and the password of the application, or neither")
         return self

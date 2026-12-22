@@ -13,7 +13,7 @@ from draftline.core.models import StrictModel
 EXT = "UBLExtensions/UBLExtension/ExtensionContent/EformsExtension"
 ORGANIZATION = f"{EXT}/Organizations/Organization/Company"
 
-_COUNTRIES = {
+COUNTRIES = {
     "AUT": "AT", "BEL": "BE", "BGR": "BG", "CHE": "CH", "CYP": "CY", "CZE": "CZ", "DEU": "DE",
     "DNK": "DK", "EST": "EE", "ESP": "ES", "FIN": "FI", "FRA": "FR", "GBR": "GB", "GRC": "GR",
     "HRV": "HR", "HUN": "HU", "IRL": "IE", "ISL": "IS", "ITA": "IT", "LIE": "LI", "LTU": "LT",
@@ -98,7 +98,7 @@ def countries(project: Element) -> list[str]:
         *values(project, "RealizedLocation/Address/Country/IdentificationCode"),
         *values(project, "RealizedLocation/Address/Region"),
     ]
-    return sorted({_COUNTRIES.get(code, code) for code in codes} - {_ANYWHERE_IN_COUNTRY})
+    return sorted({COUNTRIES.get(code, code) for code in codes} - {_ANYWHERE_IN_COUNTRY})
 
 
 def read_date(text: str) -> date:

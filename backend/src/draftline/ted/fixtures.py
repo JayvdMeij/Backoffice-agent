@@ -18,12 +18,20 @@ _MAYBE_A_NAME = re.compile(
 
 
 def reduce_notice(
-    xml: bytes, number: str, *, keep: Collection[str], parse: Callable[[bytes], object]
+    xml: bytes,
+    number: str,
+    *,
+    keep: Collection[str],
+    parse: Callable[[bytes], object],
+    clean: Callable[[str, str], str] = lambda _, text: text,
 ) -> bytes:
-    """Keep only the fields a parser reads, without email addresses and phone numbers."""
-    if parse(_write(_reduce(xml, keep, redact=False), number)) != parse(xml):
+    """Keep only the fields a parser reads, without email addresses and phone numbers.
+
+    ``clean`` gets the path and the text of a field, for what a workflow wants to change.
+    """
+    if parse(_write(_reduce(xml, keep, clean, redact=False), number)) != parse(xml):
         raise ValueError(f"{number}: the reduced file does not read the same")
-    return _write(_reduce(xml, keep, redact=True), number)
+    return _write(_reduce(xml, keep, clean, redact=True), number)
 
 
 def possible_names(segments: Iterable[Segment]) -> list[str]:
@@ -35,7 +43,9 @@ def possible_names(segments: Iterable[Segment]) -> list[str]:
     ]
 
 
-def _reduce(xml: bytes, keep: Collection[str], *, redact: bool) -> Element:
+def _reduce(
+    xml: bytes, keep: Collection[str], clean: Callable[[str, str], str], *, redact: bool
+) -> Element:
     """Copy only the elements on the way to a field we read."""
     source = fromstring(xml, forbid_dtd=True)
     target = Element(source.tag.rsplit("}", 1)[-1])
@@ -56,7 +66,7 @@ def _reduce(xml: bytes, keep: Collection[str], *, redact: bool) -> Element:
             kept = {k: v for k, v in child.attrib.items() if k in ("languageID", "currencyID")}
             element = SubElement(reduced, name, kept)
             if child_path in keep:
-                text = tidy(child.text)
+                text = clean(child_path, tidy(child.text))
                 element.text = redact_text(text) if redact and "languageID" in kept else text
             copy(child, element, child_path)
             if child_path not in keep and not len(element):

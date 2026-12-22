@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ContractAwardNotice>
+  <!-- Source: TED, notice 632527-2026. Reduced and redacted by Draftline. -->
+  <UBLExtensions>
+    <UBLExtension>
+      <ExtensionContent>
+        <EformsExtension>
+          <NoticeResult>
+            <LotResult>
+              <TenderResultCode>selec-w</TenderResultCode>
+              <LotTender>
+                <ID>TEN-0001</ID>
+              </LotTender>
+              <TenderLot>
+                <ID>LOT-0001</ID>
+              </TenderLot>
+            </LotResult>
+            <LotTender>
+              <ID>TEN-0001</ID>
+              <LegalMonetaryTotal>
+                <PayableAmount currencyID="EUR">3974568.60</PayableAmount>
+              </LegalMonetaryTotal>
+              <TenderingParty>
+                <ID>TPA-0001</ID>
+              </TenderingParty>
+            </LotTender>
+            <TenderingParty>
+              <ID>TPA-0001</ID>
+              <Tenderer>
+                <ID>ORG-0003</ID>
+              </Tenderer>
+            </TenderingParty>
+          </NoticeResult>
+          <Organizations>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0001</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Stadtwerke Pirmasens Versorgungs GmbH</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>209688184</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0002</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Vergabekammer Rheinland-Pfalz</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>07315000</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0003</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">WBH Water GmbH</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>285101636</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+            <Organization>
+              <Company>
+                <PartyIdentification>
+                  <ID>ORG-0004</ID>
+                </PartyIdentification>
+                <PartyName>
+                  <Name languageID="DEU">Datenservice Öffentlicher Einkauf (in Verantwortung des Beschaffungsamts des BMI)</Name>
+                </PartyName>
+                <PostalAddress>
+                  <Country>
+                    <IdentificationCode>DEU</IdentificationCode>
+                  </Country>
+                </PostalAddress>
+                <PartyLegalEntity>
+                  <CompanyID>removed</CompanyID>
+                </PartyLegalEntity>
+              </Company>
+            </Organization>
+          </Organizations>
+          <Publication>
+            <NoticePublicationID>00632527-2026</NoticePublicationID>
+            <PublicationDate>2026-09-14+02:00</PublicationDate>
+          </Publication>
+        </EformsExtension>
+      </ExtensionContent>
+    </UBLExtension>
+  </UBLExtensions>
+  <ContractFolderID>e1ae38d2-46b8-4708-ad4a-68c9548e1bef</ContractFolderID>
+  <NoticeLanguageCode>DEU</NoticeLanguageCode>
+  <ContractingParty>
+    <Party>
+      <PartyIdentification>
+        <ID>ORG-0001</ID>
+      </PartyIdentification>
+    </Party>
+  </ContractingParty>
+  <ProcurementProject>
+    <Name languageID="DEU">Neubau Wasserwerk Rodalben</Name>
+    <Description languageID="DEU">In einem neu zu erbauenden Gebäude am Standort des Wasserwerks Rodalben soll die zukünftige Aufbereitungstechnik des Wasserwerks Rodalben mit filtrativer Teilentsäuerung und physikalischer Restentsäuerung inklusive Anlagentechnik und EMSR-Technik errichtet werden. Darüber hinaus ist ein Absetzbecken zur mechanischen Reinigung der Filterspülwässer neu zu errichten. Die neue Aufbereitungstechnik soll in die bestehende Rohwasserförderung eingebunden werden. Der Aufbereitungstechnik nachgeschaltet sollen zwei Reinwasserzwischenbehälter als Vorlagebehälter der neuen Reinwasserförderung im neuen Gebäude errichtet werden. Gewerke: Baukonstruktion / erdverlegte Rohrleitung / Außenanlagen, Stahlbau / Unterkonstruktion – Fassade, Dachdecker-, Fassaden- und Spenglerarbeiten, Aluverbund Fassadenplatten, Glasfassade, Elektrotechnik -Beleuchtung Glasfassade, Fußgängerbrücke, Verfahrens- und Prozesstechnik -Reinwasserzwischenbehälter, Verfahrens- und Prozesstechnik -Trinkwasseraufbereitung und -förderung, EMSR-Technik und Brandschutztechnik</Description>
+    <MainCommodityClassification>
+      <ItemClassificationCode>45252126</ItemClassificationCode>
+    </MainCommodityClassification>
+    <RealizedLocation>
+      <Address>
+        <Country>
+          <IdentificationCode>DEU</IdentificationCode>
+        </Country>
+      </Address>
+    </RealizedLocation>
+  </ProcurementProject>
+  <ProcurementProjectLot>
+    <ID>LOT-0001</ID>
+    <ProcurementProject>
+      <Name languageID="DEU">Gewerk 09 Trinkwasseraufbereitung und -förderung</Name>
+      <Description languageID="DEU">5 St.      Druckfilter PN 6; 1.4571; Durchmesser 3,5 m; zyl. Höhe 4,7 m,
+Entsäuerungsmaterial: CaCO3
+1 St.      Stahlblech-Filtermaterialsilo V=45 m³
+3 St.      Kerzen-Flachbettbelüfter à 12 m²; 1.4571
+6 St.      Gasringverdichter Prozessluft
+ca. 160 St.         Armaturen DN 50 – DN 500; PN 10/16, Antrieb per Hand, pneumatischen Kraftkolbenantrieb, Elektro-Stellantrieb
+ca. 1.250 m geflanschte Rohrleitung DN 50 – DN 500; PN 10/16 aus Edelstahl 1.4571
+ca. 150 m           gepresste Rohrleitung 18 – 28 mm, PN 16 aus Edelstahl 1.4401
+1 Stück Blasen-Druckstoßdämpfer 4.000 l; PN 40
+3 Stück Horizontale Kreiselpumpen je Q=240 m³/h, H=234m, P=250kW
+ca. 25 St.            Armaturen DN 50 – DN 400; PN 40, Antrieb per Hand, Elektro-Stellantrieb
+ca. 110 m           geflanschte Rohrleitung DN 50 – DN 400; PN 40 aus Edelstahl 1.4571
+ca. 1,5 t              Profilstahlkonstruktionen aus Edelstahl 1.4571
+ca. 2,75 t            Profilstahlkonstruktionen aus Baustahl S235, verzinkt
+ca. 50 m²            Gitterroste aus Baustahl S235, verzinkt
+sowie diverse Nebenarbeiten</Description>
+      <Note languageID="DEU">#Besonders auch geeignet für:other-sme#</Note>
+      <MainCommodityClassification>
+        <ItemClassificationCode>45252126</ItemClassificationCode>
+      </MainCommodityClassification>
+      <RealizedLocation>
+        <Address>
+          <Country>
+            <IdentificationCode>DEU</IdentificationCode>
+          </Country>
+        </Address>
+      </RealizedLocation>
+    </ProcurementProject>
+  </ProcurementProjectLot>
+</ContractAwardNotice>
