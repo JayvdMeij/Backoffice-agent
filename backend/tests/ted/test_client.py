@@ -7,7 +7,7 @@ import httpx2
 import pytest
 
 from draftline.core.http import outbound_client
-from draftline.workflows.tenders.ted_client import TED_HOSTS, TedClient, TedError
+from draftline.ted.client import TED_HOSTS, TedClient, TedError
 
 
 class Server:
@@ -50,7 +50,11 @@ def hits(*pairs: tuple[str, str | None], total: int | None = None) -> httpx2.Res
 
 def search(server: Server) -> list[str]:
     return server.ted.search(
-        cpv=["42122000"], countries=["NLD"], since=date(2026, 12, 1), until=date(2026, 12, 21)
+        cpv=["42122000"],
+        countries=["NLD"],
+        since=date(2026, 12, 1),
+        until=date(2026, 12, 21),
+        kind="cn-standard",
     )
 
 

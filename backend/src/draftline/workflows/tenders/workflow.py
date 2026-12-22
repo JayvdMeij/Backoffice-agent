@@ -31,10 +31,12 @@ from draftline.core.evals.cases import (
 from draftline.core.evals.scoring import Score
 from draftline.core.llm.prompts import AgentSpec, Prompt, load_prompt
 from draftline.core.llm.untrusted import UntrustedData
+from draftline.ted.client import TedClient
+from draftline.ted.evidence import locate
+from draftline.ted.xml import NoticeError
 from draftline.workflows.tenders import rules
-from draftline.workflows.tenders.evidence import locate
 from draftline.workflows.tenders.fixtures import make_fixture, possible_names
-from draftline.workflows.tenders.notice import Lot, Notice, NoticeError, parse_notice
+from draftline.workflows.tenders.notice import Lot, Notice, parse_notice
 from draftline.workflows.tenders.schemas import (
     Assessment,
     Finding,
@@ -43,7 +45,6 @@ from draftline.workflows.tenders.schemas import (
     TenderDraft,
     TenderInput,
 )
-from draftline.workflows.tenders.ted_client import TedClient
 
 logger = logging.getLogger(__name__)
 
@@ -136,6 +137,7 @@ class TenderWorkflow:
             countries=[_TED_COUNTRY[code] for code in hard.countries.allowed],
             since=ctx.as_of - timedelta(days=SEARCH_DAYS),
             until=ctx.as_of,
+            kind="cn-standard",
         )
         logger.info("TED has %d tenders from the last %d days", len(numbers), SEARCH_DAYS)
         for number in numbers:
