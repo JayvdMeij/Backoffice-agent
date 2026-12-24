@@ -29,10 +29,10 @@ from draftline.core.evals.cases import (
     RightAnswer,
 )
 from draftline.core.evals.scoring import Score
+from draftline.core.evidence import locate
 from draftline.core.llm.prompts import AgentSpec, Prompt, load_prompt
 from draftline.core.llm.untrusted import UntrustedData
 from draftline.ted.client import TedClient
-from draftline.ted.evidence import locate
 from draftline.ted.xml import NoticeError
 from draftline.workflows.leads import rules
 from draftline.workflows.leads.award import (
