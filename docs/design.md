@@ -57,6 +57,7 @@ class Workflow(Protocol[InputT, DraftT]):
 - `to_view` returns a generic view: warnings, facts and claims with their quotes. The dashboard and the eval harness need no code per workflow.
 - The input, the source text and the view are saved with the draft, and the database refuses changes to them. So we can always see what someone approved, also after the code has changed.
 - A workflow whose result lives on in another system can also have `follow_up`. It says what became of the result, such as the stage of a deal ([ADR 0016](adr/0016-follow-up.md)).
+- A workflow can let the reviewer change a text before approving, with `with_text`. The draft keeps what the workflow made, and the change is saved with the decision ([ADR 0018](adr/0018-edit-before-approval.md)).
 - Workflows are found by their folder. The core never names one.
 - `workflows/tool_allowlist.yaml` lists every agent with its tools. An agent that is not listed, or has a tool that is not allowed, is refused. No agent has a tool at the moment.
 - The code is synchronous. The Postgres driver does not support the default async event loop on Windows, and plain functions are easier to test. Evals run in threads.
@@ -87,7 +88,7 @@ News items are made up, and only used in evals and the demo. The daily job never
 2. Code reads the email. Plain text goes before HTML, older emails below the new text are kept apart, and email addresses, phone numbers and IBANs are removed. Attachments and links are never opened.
 3. One agent lists the questions, says which details are given and answers from the knowledge base, with quotes.
 4. Code checks the answers, decides and puts the reply together from checked answers and fixed sentences. See [ADR 0017](adr/0017-inbound.md).
-5. After approval, the reply is saved as a draft email in `outbox/`. Nothing is sent.
+5. The reviewer can change the reply. After approval, it is saved as a draft email in `outbox/`. Nothing is sent.
 
 There is no connection to a mailbox. The emails in the fixtures are made up, and the daily job never mixes them with files in `inbox/`.
 
@@ -130,7 +131,7 @@ The browser only talks to Nuxt. Nuxt passes requests on to the backend, which ch
 | Page | What it is for |
 |---|---|
 | Drafts | what waits for a decision, per workflow |
-| Draft | the proposal next to the source text. A claim marks its quotes in the source. Approve, or reject with a reason |
+| Draft | the proposal next to the source text. A claim marks its quotes in the source. Approve, or reject with a reason. A reply can be changed first |
 | Evals | live measurements, per category, with a trend |
 | Runs | status, cost and duration, with every model call |
 

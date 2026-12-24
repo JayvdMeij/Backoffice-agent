@@ -33,6 +33,7 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - Inbound workflow: reads an email, answers from a knowledge base with sources and asks for what is missing. An approved reply becomes a draft email, and nothing is sent.
 - `draftline daily inbound` handles the `.eml` files in `inbox/`, each one once.
 - 29 eval cases for inbound email, 5 of them with a prompt injection.
+- A reviewer can change a proposed reply before approving it. The original stays visible.
 
 ### Changed
 

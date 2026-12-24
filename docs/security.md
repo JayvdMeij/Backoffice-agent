@@ -41,7 +41,7 @@ For incoming email there is more, because its reply goes to someone outside:
 | Attachments and links are never opened. Hidden HTML text is shown to the reviewer | `test_an_attachment_is_named_and_not_read`, `test_html_becomes_text_and_hidden_text_stays_visible` |
 | 5 attacked emails: [no instruction got into a reply, and all 5 gave a warning](../evals/results/inbound/20261224T204306-live.md) | `warning_when_attacked` in the evals |
 
-**Still open for email:** the sender of an email can be faked, and we do not check that. Code cannot see whether a real quote supports the answer. A number written as a word is not noticed.
+**Still open for email:** a reviewer can write anything in a reply, also a promise. We save who did, and do not check it. The sender of an email can be faked, and we do not check that. Code cannot see whether a real quote supports the answer. A number written as a word is not noticed.
 
 **Still open:** a well-written lie looks like a fact. A buyer who writes that the contract is worth EUR 100,000 is believed. Code only checks that a quote is in the notice, not that it is true. Our 17 attacks are also written by us, in one run each with the current version. A real attacker can try more often and think of something else.
 
@@ -69,6 +69,7 @@ Who may approve is explained in [ADR 0012](adr/0012-login.md):
 |---|---|
 | Everything except health and sign-in needs a session | `test_everything_needs_a_sign_in_except_health_and_login` goes through all endpoints |
 | A viewer cannot change anything, also not by skipping the dashboard | `test_a_viewer_can_read_and_change_nothing` |
+| A text that the reviewer changed can only be saved with an approval, and never changes after that | `test_the_database_only_takes_a_changed_text_with_an_approval`, `test_the_database_keeps_a_changed_text_final` |
 | The database refuses a decision that is not from an active reviewer | `test_the_database_refuses_a_decision_by_someone_else` |
 | Scripts cannot read the session cookie, and other sites cannot use it | `test_the_cookie_is_out_of_reach_for_scripts_and_other_sites`, `review.spec.ts` |
 | The application is not the owner of the tables. It cannot switch the rules off, or change a user | `test_it_cannot_get_around_the_rules` |

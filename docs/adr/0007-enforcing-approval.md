@@ -31,3 +31,5 @@ Tests attack each layer separately, including with plain SQL. The database rules
 Limits: Python cannot fully prevent code from creating an `ApprovedDraft` or from opening its own connection inside `run`. Someone who owns the database can switch the triggers off. The live version should therefore use a database user that is not the owner of the tables.
 
 **Added on 2026-12-22, phase 6.** It does now, and so does `docker compose`. See [ADR 0013](0013-hosting.md).
+
+**Added on 2026-12-24, phase 8.** A reviewer can change a text while approving. The draft stays as it was, and the new text is a part of the decision. See [ADR 0018](0018-edit-before-approval.md).
