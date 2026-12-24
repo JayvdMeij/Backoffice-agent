@@ -3,5 +3,6 @@ id: manuals
 title: Manuals
 team: support
 needs: [pump_type]
+to_do: Add the manual to the email.
 text: >-
   Manuals are available in Dutch, English and German. We send them by email, free of charge.

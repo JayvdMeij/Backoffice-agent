@@ -55,8 +55,8 @@ _RECEIVED: dict[Language, dict[Kind, str]] = {
     },
 }
 _ASK: dict[Language, str] = {
-    "dutch": "Wilt u ons nog het volgende laten weten?",
-    "english": "Could you also tell us the following?",
+    "dutch": "Om u verder te helpen, hebben we het volgende nodig:",
+    "english": "To help you further, we need the following:",
 }
 _ASK_URGENT: dict[Language, str] = {
     "dutch": "Houd bij het bellen deze gegevens bij de hand:",

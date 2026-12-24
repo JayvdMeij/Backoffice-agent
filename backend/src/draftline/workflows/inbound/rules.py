@@ -62,7 +62,7 @@ def decide(reading: Reading, articles: Sequence[Article]) -> Verdict:
     teams: set[Team] = set()
     rejected: list[str] = []
     for question in reading.questions:
-        teams.add(TEAM.get(question.kind, question.team))
+        cited: set[str] = set()
         if reading.language == "other":
             handled.append(_open(question, "We only answer in Dutch and English."))
         elif first and question.kind != first:
@@ -79,6 +79,8 @@ def decide(reading: Reading, articles: Sequence[Article]) -> Verdict:
                 answers.append(question.answer.strip())
         else:
             handled.append(_work_for_a_colleague(question))
+        # An article knows better than the model who handles this.
+        teams |= {known[name].team for name in cited} or {TEAM.get(question.kind, question.team)}
     statuses = {item.status for item in handled}
     outcome: Outcome
     if "asks_details" in statuses:

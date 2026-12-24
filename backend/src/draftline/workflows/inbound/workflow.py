@@ -69,7 +69,7 @@ _STATUS = {
 
 def read_mail_agent(profile: CompanyProfile, articles: list[Article]) -> AgentSpec[Reading]:
     """Combine the prompt with the company and the knowledge base. All count for the hash."""
-    prompt = load_prompt("draftline.workflows.inbound", "read_mail.v1")
+    prompt = load_prompt("draftline.workflows.inbound", "read_mail.v2")
     company = yaml.safe_dump(
         {
             "name": profile.name,
@@ -108,7 +108,7 @@ class InboundWorkflow:
     """One agent reads the email, code decides and writes most of the reply."""
 
     name = "inbound"
-    version = "1"
+    version = "2"
     input_model = InboundInput
     draft_model = InboundDraft
     correction_fields = [  # noqa: RUF012
@@ -179,6 +179,7 @@ class InboundWorkflow:
             missing=sorted({detail for handled in verdict.handled for detail in handled.missing}),
             unanswered=sum(handled.status == "open" for handled in verdict.handled),
             rejected_answers=verdict.rejected,
+            to_do=[a.to_do for a in articles if a.id in verdict.articles and a.to_do],
             reply=reply,
             unverified_quotes=[ref for ref in quoted if locate(ref, texts) is None],
             suspicious_text=[locate(ref, texts) or ref for ref in reading.suspicious_text],
@@ -209,6 +210,7 @@ class InboundWorkflow:
             notes.append("Attachments were not opened. The answer may be in there.")
         if draft.unanswered:
             notes.append(f"Still to be answered by a colleague: {draft.unanswered}.")
+        notes += [f"To do for a colleague: {to_do}" for to_do in draft.to_do]
         groups = []
         if draft.reply:
             groups.append(

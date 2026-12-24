@@ -50,6 +50,8 @@ class Article(StrictModel):
     needs: list[Detail] = Field(default_factory=list)
     """What a customer has to tell us before this article answers the question."""
     text: str
+    to_do: str | None = None
+    """What a colleague still has to do when this article is used in a reply."""
 
 
 class Question(StrictModel):
@@ -108,6 +110,8 @@ class InboundDraft(StrictModel):
     """How many questions a colleague still has to answer."""
     rejected_answers: list[str]
     """Answers of the model that code refused, with the reason."""
+    to_do: list[str]
+    """What the reply says that we will do."""
     reply: str | None
     unverified_quotes: list[SourceRef]
     suspicious_text: list[SourceRef]

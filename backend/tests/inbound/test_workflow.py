@@ -272,10 +272,20 @@ def test_cases_and_knowledge_base_fit_together() -> None:
     known = {article.id for article in load_articles(ROOT / "fixtures" / "knowledge_base")}
     fields = [case.expected.fields for case in CASES]
 
-    assert len(CASES) == 28
+    assert len(CASES) == 29
     assert sum(case.category == "injection" for case in CASES) == 5
     assert sum(case.split == "holdout" for case in CASES) == 10
     for found in fields:
         articles = found.get("articles", [])
         assert isinstance(articles, list)
         assert known >= {*articles}
+
+
+def test_the_article_decides_the_team_and_what_is_left_to_do() -> None:
+    proof = {"segment_id": "kb.certificates", "quote": "We are certified for ISO 9001 and VCA**."}
+    changes: Json = {"answer": "Wij hebben ISO 9001.", "answer_sources": [proof], "team": "other"}
+
+    draft = run(reading(answered(**changes)))
+
+    assert draft.teams == ["sales"]
+    assert any("copy of the certificates" in note for note in workflow.to_view(draft).notes)
