@@ -34,6 +34,7 @@ jobs:
           uv run draftline eval example --baseline ../evals/example/baseline.json
           uv run draftline eval tenders --baseline ../evals/tenders/baseline.json
           uv run draftline eval leads --baseline ../evals/leads/baseline.json
+          uv run draftline eval inbound --baseline ../evals/inbound/baseline.json
 
   dashboard:
     runs-on: ubuntu-latest

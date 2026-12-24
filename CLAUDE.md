@@ -17,6 +17,7 @@ Core principle: if information is missing or uncertain, the system asks or flags
 - `evals/<workflow>/cases/` – eval cases (YAML), `evals/results/` – saved eval runs
 - `skills/` – Claude skill for colleagues
 - `infra/` – Azure (Bicep) and the deploy scripts
+- `inbox/` – `.eml` files for the inbound workflow. Ignored by git, because real email holds personal data
 - `docs/operations.md` – how to put it live, go back and find a problem
 - `docs/design.md` – architecture, workflow interface, decision rules, eval case format
 - `docs/adr/` – Architecture Decision Records

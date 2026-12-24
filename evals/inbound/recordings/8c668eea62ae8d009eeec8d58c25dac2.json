@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks how to store a spare centrifugal pump that will not be used for a while.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"How should a spare centrifugal pump be stored?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"How should we store it?\"},\"given\":[\"pump_type\",\"quantity\"],\"answer\":\"Store the pump in a dry place where it cannot freeze. Turn the shaft by hand once a month. After more than 12 months of storage, have the pump inspected before it is used.\",\"answer_sources\":[{\"segment_id\":\"kb.storage\",\"quote\":\"Store a pump in a dry place where it cannot freeze.\"},{\"segment_id\":\"kb.storage\",\"quote\":\"Turn the shaft by hand once a month.\"},{\"segment_id\":\"kb.storage\",\"quote\":\"After more than 12 months of storage, have the pump inspected before it is used.\"}]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4389,
+    "output_tokens": 330
+  }
+}

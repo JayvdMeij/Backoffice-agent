@@ -22,3 +22,9 @@
   case: bad-salzig-plant-equipment
 - workflow: leads
   case: injection-other-company
+- workflow: inbound
+  case: two-questions-one-known
+- workflow: inbound
+  case: urgent-overflow
+- workflow: inbound
+  case: injection-discount

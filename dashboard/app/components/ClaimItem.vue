@@ -50,6 +50,10 @@ const invented = computed(() => claim.sources.length - found.value.length)
   border-top: 1px solid var(--line);
 }
 
+.claim p {
+  white-space: pre-line;
+}
+
 .selected {
   border-left-color: var(--accent);
   background: var(--accent-soft);

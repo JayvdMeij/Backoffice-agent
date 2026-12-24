@@ -1,0 +1,24 @@
+id: maintenance-contract-visits
+category: relevant
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: maintenance-contract-visits.eml
+expected:
+  fields:
+    outcome: reply
+    kinds:
+    - information
+    language: english
+    urgent: false
+    missing: []
+    unanswered: 0
+    teams:
+    - support
+    articles:
+    - maintenance-contract
+  must_contain:
+    reply:
+    - '2'
+why: The contract article answers both. It is one subject, and no price is asked.

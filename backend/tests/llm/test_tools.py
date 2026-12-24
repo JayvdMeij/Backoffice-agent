@@ -9,12 +9,13 @@ from draftline.core.llm.tools import ToolNotAllowedError, check_tools, tool_allo
 from draftline.core.llm.untrusted import UntrustedData
 from draftline.core.trace import MemoryTrace
 from draftline.workflows.example.workflow import TRIAGE
+from draftline.workflows.inbound.workflow import read_mail_agent
 from draftline.workflows.leads.workflow import qualify_agent
 from draftline.workflows.tenders.workflow import assess_agent
 from tests.fakes import FakeBackend, reply
 from tests.tenders.build import PROFILE
 
-AGENTS = [TRIAGE, assess_agent(PROFILE), qualify_agent(PROFILE)]
+AGENTS = [TRIAGE, assess_agent(PROFILE), qualify_agent(PROFILE), read_mail_agent(PROFILE, [])]
 
 
 def test_the_list_is_exactly_our_agents_and_none_has_a_tool() -> None:

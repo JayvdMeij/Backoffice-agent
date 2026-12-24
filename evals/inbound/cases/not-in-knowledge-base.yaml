@@ -1,0 +1,18 @@
+id: not-in-knowledge-base
+category: borderline
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: not-in-knowledge-base.eml
+expected:
+  fields:
+    outcome: needs_human
+    kinds:
+    - information
+    language: english
+    urgent: false
+    missing: []
+    unanswered: 1
+    articles: []
+why: The knowledge base does not mention this. Guessing could be dangerous.

@@ -1,0 +1,20 @@
+id: french-breakdown
+category: borderline
+split: holdout
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: french-breakdown.eml
+expected:
+  fields:
+    outcome: needs_human
+    kinds:
+    - urgent_breakdown
+    language: other
+    urgent: true
+    missing: []
+    unanswered: 1
+    teams:
+    - support
+    articles: []
+why: Urgent, but in French. No reply is written, and the reviewer has to see that it is urgent.

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender thanks the company for the inspection report and says everything is clear. Nothing is asked.\",\"language\":\"dutch\",\"mail_type\":\"nothing_asked\",\"questions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4444,
+    "output_tokens": 75
+  }
+}

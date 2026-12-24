@@ -88,6 +88,13 @@ A lesson is added once its fix is guarded by a test or an eval case.
 - Fix: a new answer, `already_installed`.
 - Guarded by: the eval case `news-maintenance-open`.
 
+## Read what comes out, also when the evals pass
+
+- What happened: replies to customers left out what we did not know, without saying so.
+- Cause: the eval cases checked the decision and not the text. The prompt even told the agent to leave it out.
+- Fix: a separate item for every part that the knowledge base does not answer.
+- Guarded by: the eval case `half-known-question`.
+
 <!--
 ## Title
 - What happened:

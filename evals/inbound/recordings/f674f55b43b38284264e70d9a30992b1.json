@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender reports that the pump at their station has broken down and water is already overflowing, and asks for immediate intervention.\",\"language\":\"other\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"urgent_breakdown\",\"question\":\"The pump at the station in Valbrune has failed and water is overflowing; can someone come immediately?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"La pompe de notre station à Valbrune est en panne et l'eau déborde déjà.\"},\"given\":[\"location\",\"quantity\",\"symptoms\"],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4415,
+    "output_tokens": 218
+  }
+}

@@ -1,0 +1,22 @@
+id: spare-part-no-serial
+category: missing_info
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: spare-part-no-serial.eml
+expected:
+  fields:
+    outcome: ask_customer
+    kinds:
+    - information
+    language: english
+    urgent: false
+    missing:
+    - serial_number
+    unanswered: 0
+    teams:
+    - support
+    articles:
+    - spare-parts
+why: Spare parts are chosen by the serial number, and it is not in the email.

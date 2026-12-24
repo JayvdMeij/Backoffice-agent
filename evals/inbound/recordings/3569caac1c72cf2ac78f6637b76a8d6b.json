@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks how long the warranty on a submersible pump delivered in May lasts and whether the bearings are covered.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"How long is the warranty on a delivered submersible pump, and are the bearings covered?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Hoe lang zit daar garantie op, en vallen de lagers daar ook onder?\"},\"given\":[\"pump_type\",\"quantity\"],\"answer\":\"De garantie op een nieuwe pomp is 24 maanden vanaf de dag van levering. Slijtdelen, zoals afdichtingen en lagers, vallen niet onder de garantie.\",\"answer_sources\":[{\"segment_id\":\"kb.warranty\",\"quote\":\"The warranty on a new pump is 24 months from the day of delivery.\"},{\"segment_id\":\"kb.warranty\",\"quote\":\"Wear parts, such as seals and bearings, are not covered.\"}]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4432,
+    "output_tokens": 356
+  }
+}

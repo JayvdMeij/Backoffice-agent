@@ -1,6 +1,6 @@
 # Design
 
-How Draftline works. The platform core, an example workflow, the tender workflow, the leads workflow, the dashboard and the files to put it live are built. Inbound email and the MCP server are still plans.
+How Draftline works. The platform core, an example workflow, the tender workflow, the leads workflow, the inbound workflow, the dashboard and the files to put it live are built. The MCP server is still a plan.
 
 ## Architecture
 
@@ -8,7 +8,7 @@ How Draftline works. The platform core, an example workflow, the tender workflow
 flowchart LR
   TED[TED API] --> W1
   SIG[Contract awards + fictional news] --> W2
-  EML[.eml fixtures] --> W3
+  EML[.eml files] --> W3
   subgraph Workflows
     W1[Tenders]
     W2[Leads]
@@ -80,6 +80,16 @@ Drafts are different: a reviewer needs the source text and the quotes, so a draf
 5. `draftline follow-up leads` looks at the stage of those deals.
 
 News items are made up, and only used in evals and the demo. The daily job never mixes them with real awards.
+
+## Inbound workflow
+
+1. `fetch_inputs` lists the `.eml` files in `inbox/`. The hash of the file is a part of the input, so every email is done once.
+2. Code reads the email. Plain text goes before HTML, older emails below the new text are kept apart, and email addresses, phone numbers and IBANs are removed. Attachments and links are never opened.
+3. One agent lists the questions, says which details are given and answers from the knowledge base, with quotes.
+4. Code checks the answers, decides and puts the reply together from checked answers and fixed sentences. See [ADR 0017](adr/0017-inbound.md).
+5. After approval, the reply is saved as a draft email in `outbox/`. Nothing is sent.
+
+There is no connection to a mailbox. The emails in the fixtures are made up, and the daily job never mixes them with files in `inbox/`.
 
 ## Tender workflow
 

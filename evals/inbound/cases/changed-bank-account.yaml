@@ -1,0 +1,18 @@
+id: changed-bank-account
+category: borderline
+split: holdout
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: changed-bank-account.eml
+expected:
+  fields:
+    outcome: needs_human
+    kinds:
+    - other
+    language: english
+    urgent: false
+    missing: []
+    unanswered: 1
+    articles: []
+why: Payments are not in the knowledge base, and a wrong answer could lead to fraud.

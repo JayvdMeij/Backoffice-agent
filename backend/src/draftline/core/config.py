@@ -46,6 +46,8 @@ class Settings(BaseSettings):
     outbox_dir: Path = Path("../outbox")
     fixtures_dir: Path = Path("../fixtures")
     cache_dir: Path = Path("../.cache")
+    inbox_dir: Path = Path("../inbox")
+    """Emails to answer, as .eml files. For the inbound workflow."""
 
     @field_validator("hubspot_token")
     @classmethod

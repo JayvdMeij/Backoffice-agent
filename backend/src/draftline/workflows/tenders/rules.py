@@ -10,7 +10,8 @@ from typing import Literal
 
 from draftline.core.company_profile import CompanyProfile, HardRules, IfNotStated
 from draftline.core.drafts import SourceRef
-from draftline.ted.evidence import locate, locate_all, mentions_amount
+from draftline.core.evidence import locate, locate_all
+from draftline.ted.evidence import mentions_amount
 from draftline.ted.xml import Value
 from draftline.workflows.tenders.notice import Lot, Notice
 from draftline.workflows.tenders.schemas import (

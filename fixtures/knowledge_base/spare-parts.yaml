@@ -1,0 +1,8 @@
+# Made up.
+id: spare-parts
+title: Which spare part fits
+team: support
+needs: [serial_number]
+text: >-
+  We choose spare parts by the serial number of the pump. The serial number is on the name
+  plate. We keep spare parts available for 10 years after a pump model is no longer made.

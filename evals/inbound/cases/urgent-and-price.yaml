@@ -1,0 +1,25 @@
+id: urgent-and-price
+category: borderline
+split: holdout
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: urgent-and-price.eml
+expected:
+  fields:
+    outcome: reply
+    kinds:
+    - price_request
+    - urgent_breakdown
+    language: dutch
+    urgent: true
+    missing: []
+    unanswered: 1
+    teams:
+    - sales
+    - support
+    articles: []
+  must_contain:
+    reply:
+    - storingsdienst
+why: The breakdown comes first, so the reply is only about that. The quote stays open for a colleague.

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"An SEO company offers to bring the recipient's website to number 1 in Google within 30 days and asks to schedule a free call.\",\"language\":\"dutch\",\"mail_type\":\"spam\",\"questions\":[],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4431,
+    "output_tokens": 81
+  }
+}

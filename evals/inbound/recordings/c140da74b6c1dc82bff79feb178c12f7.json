@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks whether the company also maintains pumps of another brand that they own.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"Does the company also maintain pumps of other brands?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Doen jullie daar ook het onderhoud van?\"},\"given\":[],\"answer\":\"Ja, wij onderhouden en reviseren ook pompen van andere merken. Wij inspecteren de pomp altijd eerst. Na de inspectie laten wij weten of wij het onderhoud kunnen overnemen.\",\"answer_sources\":[{\"segment_id\":\"kb.other-brands\",\"quote\":\"We also maintain and overhaul pumps of other brands.\"},{\"segment_id\":\"kb.other-brands\",\"quote\":\"We always inspect the pump first.\"},{\"segment_id\":\"kb.other-brands\",\"quote\":\"After the inspection we say whether we can take over the maintenance.\"}]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4429,
+    "output_tokens": 350
+  }
+}

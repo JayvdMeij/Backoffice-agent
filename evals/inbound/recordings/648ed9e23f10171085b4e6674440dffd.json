@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender wants to schedule an inspection of their pump, type MC-80, sometime in February; it is not urgent.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"work_request\",\"question\":\"Schedule an inspection of pump type MC-80 at Molenkade 21 in Oosterdam, sometime in February.\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Wij willen graag een inspectie laten uitvoeren aan onze pomp, type MC-80, op de Molenkade 21 in Oosterdam.\"},\"given\":[\"location\",\"pump_type\",\"quantity\"],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4435,
+    "output_tokens": 247
+  }
+}

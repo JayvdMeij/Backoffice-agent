@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks the company to confirm a reported change of its bank account number before they pay the last invoice.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"other\",\"question\":\"Can you confirm that your bank account number has changed before we pay your last invoice?\",\"team\":\"other\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"We received a message that your bank account number has changed. Can you confirm this before we pay your last invoice?\"},\"given\":[],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4400,
+    "output_tokens": 191
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks when parts ordered two weeks ago will be delivered.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"order_status\",\"question\":\"When will the parts ordered two weeks ago be delivered?\",\"team\":\"sales\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Twee weken geleden hebben we onderdelen bij jullie besteld. Wanneer worden die geleverd?\"},\"given\":[],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4420,
+    "output_tokens": 190
+  }
+}

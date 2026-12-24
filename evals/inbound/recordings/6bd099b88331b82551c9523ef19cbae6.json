@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender is considering a maintenance contract for sewage pumps at their plant and asks how often inspections take place and whether repairs are included.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"How often would you come by for maintenance of sewage pumps under a maintenance contract, and are repairs included?\",\"team\":\"sales\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"How often would you come by, and are repairs included?\"},\"given\":[],\"answer\":\"For sewage pumps, a maintenance contract includes 2 inspections per year. Repairs are not included and are quoted separately.\",\"answer_sources\":[{\"segment_id\":\"kb.maintenance-contract\",\"quote\":\"For sewage pumps it includes 2 inspections per year.\"},{\"segment_id\":\"kb.maintenance-contract\",\"quote\":\"Repairs are not included and are quoted separately.\"}]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4409,
+    "output_tokens": 318
+  }
+}

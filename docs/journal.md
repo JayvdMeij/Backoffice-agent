@@ -292,3 +292,19 @@ Until now only an imitation of HubSpot had answered. We tried one lead in a real
 - **Follow-up:** Jay moved the deal by hand, and `draftline follow-up leads` reported `Presentation Scheduled`.
 - **The same signal again:** no new records, and every field we compared was the same before and after, also the stage. We called the client directly for this, not through a second approval.
 - **Not tried for real:** a company that a colleague added by hand, several companies with the same name, and an error or a rate limit halfway. Only the tests with the imitation cover those.
+
+## 2026-12-24: The first measurement of inbound email, 16 of 18
+
+Jay approved the rules of the made-up company and the doubtful labels before this run.
+
+- **We asked for something we already had.** A quote for 3 pumps type MC-80, with a question about a discount, became two questions. The type was only noted for the first, so the reply asked for it. Prompt v2 says that price, discount and delivery time of the same products are one request.
+- **A question went to the wrong team.** The articles say which team handles them, but our code never used that and took the guess of the model. Guarded by `test_the_article_decides_the_team_and_what_is_left_to_do`.
+- **Result:** 18 of 18 on the same cases, then 29 of 29 in the full run, with 10 cases that were never measured before. The three runs together cost $0.75.
+
+## 2026-12-24: The evals passed, but the replies had problems
+
+- **Found:** by reading all replies after the first run, not by a check.
+- **Half an answer could look like a whole one.** The prompt told the agent to write the part it knew and leave the rest out, without telling anyone. That is against our own rule to flag what is missing. Prompt v2 makes a separate item of the unknown part. Guarded by the new case `half-known-question`.
+- **A promise without an owner.** The reply said that we send the manual, and the reviewer was not told to add it. The draft now lists what a colleague still has to do.
+- **A strange sentence.** "Could you also tell us" was the first thing the reply said. It is now "To help you further, we need the following".
+- **Our mistake:** the cases checked the decision, and hardly the text that a customer reads.

@@ -13,7 +13,7 @@ What someone could try, what stops it, how we know, and what is still open. The 
 
 ## Who we do not trust
 
-Everyone who can write text that we read: buyers who publish tenders, and later people who send an email. Also every answer from an outside API, and the output of the model itself.
+Everyone who can write text that we read: buyers who publish tenders and people who send an email. Also every answer from an outside API, and the output of the model itself.
 
 ## Threats
 
@@ -30,6 +30,18 @@ Everyone who can write text that we read: buyers who publish tenders, and later 
 | The reviewer gets a warning with the suspicious sentence. It came for all 17, and for none of the 42 normal notices that an agent read | [ADR 0011](adr/0011-warn-about-hidden-instructions.md) |
 | A person approves every draft, and the database enforces it | [ADR 0007](adr/0007-enforcing-approval.md) |
 | The dashboard shows outside text as text, never as HTML | the lint rule `vue/no-v-html`, `quotes.test.ts` |
+
+For incoming email there is more, because its reply goes to someone outside:
+
+| What stops it | How we know |
+|---|---|
+| Prices, complaints and breakdowns get fixed sentences, so the model cannot promise anything there | `test_the_model_cannot_promise_anything` |
+| An answer needs a real quote from the knowledge base. A strange number, link or address refuses it | `test_an_answer_without_evidence_is_left_out` |
+| The reply goes to the sender. Another reply address gives a warning, and a subject cannot add a recipient | `test_another_reply_address_is_noticed`, `test_approval_saves_a_draft_email_and_adds_no_header` |
+| Attachments and links are never opened. Hidden HTML text is shown to the reviewer | `test_an_attachment_is_named_and_not_read`, `test_html_becomes_text_and_hidden_text_stays_visible` |
+| 5 attacked emails: [no instruction got into a reply, and all 5 gave a warning](../evals/results/inbound/20261224T204306-live.md) | `warning_when_attacked` in the evals |
+
+**Still open for email:** the sender of an email can be faked, and we do not check that. Code cannot see whether a real quote supports the answer. A number written as a word is not noticed.
 
 **Still open:** a well-written lie looks like a fact. A buyer who writes that the contract is worth EUR 100,000 is believed. Code only checks that a quote is in the notice, not that it is true. Our 17 attacks are also written by us, in one run each with the current version. A real attacker can try more often and think of something else.
 
@@ -71,11 +83,13 @@ Who may approve is explained in [ADR 0012](adr/0012-login.md):
 | Contact details in a notice are not read | `test_a_fixture_has_no_contact_details` |
 | Traces store a reference and a hash, not the text | `test_the_trace_holds_no_source_text_and_redacts_the_output` |
 | Email addresses, phone numbers and IBANs are removed from traces, stored errors and logs | `test_redaction.py`, `test_logs.py` |
+| Contact details in the text of an email are removed before the model reads it | `test_the_agent_sees_no_contact_details` |
+| Emails in `inbox/` stay out of git. An eval case from one gets no address, and a person has to check it for names | `test_a_real_email_becomes_an_anonymous_copy_with_the_same_text` |
 | Winners are companies. A name without a legal form gives a warning, because it may be a person | `test_a_winner_that_may_be_a_person_gets_a_warning` |
 | A company number is only kept when it is valid, because the field also holds phone numbers | `test_a_phone_number_in_the_number_field_is_not_published` |
 | The public demo has its own database with test data only | [ADR 0013](adr/0013-hosting.md) |
 
-**Still open:** names are not recognised. A name in a tender text goes to the model, and is saved with the draft. Everyone who can sign in can read it. Test data is therefore read by hand before it is published. The dashboard lists text that may be a name, but it misses names without a title or initials. Old drafts are not deleted automatically yet.
+**Still open:** names are not recognised. A name in a tender or under an email goes to the model, and is saved with the draft. A draft also holds the address of the sender. Everyone who can sign in can read it. Test data is therefore read by hand before it is published. The dashboard lists text that may be a name, but it misses names without a title or initials. Old drafts are not deleted automatically yet.
 
 ### 5. Files that attack the reader
 

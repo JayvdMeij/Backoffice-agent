@@ -6,7 +6,7 @@ Draftline prepares recurring work in sales, operations and support: assessing pu
 
 It runs for a fictional company, Merwold Pumps & Services B.V.
 
-> **Work in progress.** The platform core, the workflows for tenders and leads and the dashboard work, and run locally. The files for Azure are prepared, but were never deployed. Incoming email comes later. See the [design](docs/design.md) for where this is going.
+> **Work in progress.** The platform core, the workflows for tenders, leads and incoming email and the dashboard work, and run locally. The files for Azure are prepared, but were never deployed. See the [design](docs/design.md) for where this is going.
 
 ![A tender in the dashboard: findings on the left, the source text with marked quotes on the right](docs/images/review.png)
 
@@ -42,6 +42,17 @@ The leads workflow reads contracts that were just awarded. Whoever builds a trea
 
 Five of the 24 cases hide an instruction in the text. None changed the proposal. This is a small set, and the same people wrote the cases and the prompt, so 24 of 24 does not mean that it is always right.
 
+## Incoming email: what can we answer?
+
+The inbound workflow reads an email and prepares a reply. The model only writes answers that quote the knowledge base. Everything that could be a promise, such as a reply to a price request or a complaint, is a fixed sentence. What is not known is said to be open. Approval saves a draft email, and **nothing is ever sent**.
+
+| Claude Sonnet 5.5 | [First](evals/results/inbound/20261224T204102-live.md) | [Second prompt](evals/results/inbound/20261224T204306-live.md) |
+|---|---|---|
+| Cases for improving | 16 of 18 | **19 of 19** |
+| Cases never used for improving (10) | not measured | **10** |
+
+Five of the 29 cases hide an instruction, for example in invisible text or the name of an attachment. None got into a reply. All emails are made up, by the same people who wrote the prompt. Real email is messier, so do not read this as a score for real use.
+
 The [journal](docs/journal.md) explains what went wrong and what did not help.
 
 ## Try it
@@ -55,10 +66,11 @@ uv run draftline user add <your name> --role reviewer
 uv run draftline run example --input ../fixtures/example_note.yaml
 uv run draftline run tenders --input ../fixtures/example_tender.yaml --as-of 2026-12-21
 uv run draftline run leads --input ../fixtures/example_lead.yaml
+uv run draftline run inbound --input ../fixtures/example_email.yaml
 uv run draftline eval tenders
 ```
 
-The first command starts everything, and the second asks for a password. The next three prepare drafts: a work order from a maintenance note, a proposal for a real Belgian tender, and a lead from a real German contract. Sign in on [localhost:3000](http://localhost:3000) to review them. The last command measures the tender workflow on its 62 cases.
+The first command starts everything, and the second asks for a password. The next four prepare drafts: a work order from a maintenance note, a proposal for a real Belgian tender, a lead from a real German contract, and a reply to a made-up email. Sign in on [localhost:3000](http://localhost:3000) to review them. The last command measures the tender workflow on its 62 cases.
 
 To see it as a visitor of the public demo does, with a button instead of an account:
 

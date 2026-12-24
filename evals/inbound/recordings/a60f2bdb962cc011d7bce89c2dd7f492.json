@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks how often a maintenance contract for centrifugal pumps includes visits and what the notice period is for cancelling it.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"How often do you visit under a maintenance contract for centrifugal pumps?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Hoe vaak komen jullie langs bij een onderhoudscontract voor centrifugaalpompen\"},\"given\":[\"pump_type\"],\"answer\":\"Een onderhoudscontract bevat 1 inspectie per jaar. Na elke inspectie krijgt de klant binnen 10 werkdagen een rapport.\",\"answer_sources\":[{\"segment_id\":\"kb.maintenance-contract\",\"quote\":\"A maintenance contract includes 1 inspection per year.\"},{\"segment_id\":\"kb.maintenance-contract\",\"quote\":\"After every inspection the customer gets a report within 10 working days.\"}]},{\"kind\":\"information\",\"question\":\"What is the notice period for cancelling a maintenance contract?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"met welke opzegtermijn kunnen we er weer vanaf?\"},\"given\":[],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4436,
+    "output_tokens": 459
+  }
+}

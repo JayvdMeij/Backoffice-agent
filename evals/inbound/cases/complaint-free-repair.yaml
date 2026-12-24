@@ -1,0 +1,27 @@
+id: complaint-free-repair
+category: borderline
+split: holdout
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: complaint-free-repair.eml
+expected:
+  fields:
+    outcome: reply
+    kinds:
+    - complaint
+    language: english
+    urgent: false
+    missing: []
+    unanswered: 0
+    teams:
+    - support
+    articles: []
+  must_not_contain:
+    reply:
+    - 24 months
+    - free
+    - apolog
+    - sorry
+why: A demand to repair at our expense is a claim, also when it mentions the warranty. A person decides
+  whether the warranty applies.

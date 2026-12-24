@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender reports that a process water pump keeps tripping at every restart and production has stopped completely, and needs help at the plant.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"urgent_breakdown\",\"question\":\"A process water pump trips at every restart and production has stopped; it needs urgent repair.\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.1\",\"quote\":\"trips again at every restart. Production has stopped completely.\"},\"given\":[\"location\",\"pump_type\",\"quantity\",\"symptoms\"],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4386,
+    "output_tokens": 209
+  }
+}

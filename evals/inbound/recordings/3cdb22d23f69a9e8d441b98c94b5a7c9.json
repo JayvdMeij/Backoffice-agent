@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks whether the company offers maintenance contracts for sewage pumps in Lower Saxony, Germany.\",\"language\":\"other\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"Does the company offer maintenance contracts for sewage pumps in Lower Saxony?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"bieten Sie auch Wartungsverträge für Abwasserpumpen in Niedersachsen an?\"},\"given\":[],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4423,
+    "output_tokens": 207
+  }
+}

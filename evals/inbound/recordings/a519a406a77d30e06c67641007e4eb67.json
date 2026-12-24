@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks whether the company supplies vacuum pumps for a packaging line.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"Does the company supply vacuum pumps for a packaging line?\",\"team\":\"sales\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Do you supply vacuum pumps for a packaging line?\"},\"given\":[],\"answer\":\"We do not supply vacuum pumps. We also do not maintain them.\",\"answer_sources\":[{\"segment_id\":\"kb.not-supplied\",\"quote\":\"We do not supply vacuum pumps, pumps for gases, pumps for fuel, firefighting pumps or medical pumps.\"},{\"segment_id\":\"kb.not-supplied\",\"quote\":\"We do not maintain them either.\"}]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4389,
+    "output_tokens": 286
+  }
+}
