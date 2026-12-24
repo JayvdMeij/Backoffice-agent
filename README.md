@@ -6,7 +6,7 @@ Draftline prepares recurring work in sales, operations and support: assessing pu
 
 It runs for a fictional company, Merwold Pumps & Services B.V.
 
-> **Work in progress.** The platform core, the workflows for tenders and leads and the dashboard work, and run locally. The files for Azure are prepared, but were never deployed. The leads workflow was only tested with an imitation of HubSpot so far. Incoming email comes later. See the [design](docs/design.md) for where this is going.
+> **Work in progress.** The platform core, the workflows for tenders and leads and the dashboard work, and run locally. The files for Azure are prepared, but were never deployed. Incoming email comes later. See the [design](docs/design.md) for where this is going.
 
 ![A tender in the dashboard: findings on the left, the source text with marked quotes on the right](docs/images/review.png)
 
@@ -33,7 +33,7 @@ All versions on the same 52 cases, Claude Sonnet 5.5:
 
 ## Leads: who can we sell to?
 
-The leads workflow reads contracts that were just awarded. Whoever builds a treatment plant has to buy pumps, so the contractor is a lead. When an owner still looks for maintenance, the owner is. A pump maker that won is a competitor. After approval, the company and a deal are created in HubSpot, and nothing that a colleague made is changed.
+The leads workflow reads contracts that were just awarded. Whoever builds a treatment plant has to buy pumps, so the contractor is a lead. When an owner still looks for maintenance, the owner is. A pump maker that won is a competitor. After approval, the company and a deal are created in HubSpot, and nothing that a colleague made is changed. We checked this once by hand with one lead in a real HubSpot account: see the [journal](docs/journal.md). The automatic tests use an imitation of HubSpot.
 
 | Claude Sonnet 5.5 | [First](evals/results/leads/20261222T215714-live.md) | [Second prompt](evals/results/leads/20261222T215910-live.md) |
 |---|---|---|

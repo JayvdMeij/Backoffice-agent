@@ -27,6 +27,7 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - JSON logs with a run id, a `/ready` check and email alerts. `docs/operations.md` explains how to find a problem.
 - Leads workflow: reads awarded contracts on TED and proposes who could become a customer, with sources.
 - An approved lead becomes a company and a deal in HubSpot, without duplicates and without changing what is there.
+- Steps to connect a HubSpot account, in `docs/operations.md`. Checked with one lead in a real account.
 - `draftline follow-up leads` shows in the dashboard what became of those deals.
 - 24 eval cases for leads, 5 of them with a prompt injection.
 
