@@ -10,7 +10,7 @@ from pydantic import Field, StringConstraints
 from sqlalchemy import func, select
 
 from draftline.api.sessions import AppSettings, Database, Reviewer
-from draftline.core.approval import ApprovalError, ApprovalQueue
+from draftline.core.approval import MAX_EDITED_TEXT, ApprovalError, ApprovalQueue
 from draftline.core.config import Settings
 from draftline.core.context import ActionContext
 from draftline.core.db.tables import DraftRow, EvalCaseRow, ExecutionRow, FollowUpRow
@@ -75,6 +75,8 @@ class DraftDetail(StrictModel):
     decided_by: str | None
     decided_at: datetime | None
     reason: str | None
+    edited_text: str | None
+    """The text as the reviewer changed it. The view keeps what the workflow made."""
     created_at: datetime
     execution: Execution | None
     follow_ups: list[FollowUp]
@@ -88,6 +90,12 @@ class Correction(StrictModel):
     """What the draft should have been."""
 
     correction: Annotated[dict[str, list[str]], Field(max_length=20)]
+
+
+class Approval(StrictModel):
+    """An approval, with the text of the reviewer when they changed it."""
+
+    edited_text: Annotated[str, Field(max_length=MAX_EDITED_TEXT)] | None = None
 
 
 class Rejection(StrictModel):
@@ -146,6 +154,7 @@ def get_draft(draft_id: UUID, sessions: Database) -> DraftDetail:
         decided_by=row.decided_by,
         decided_at=row.decided_at,
         reason=row.reason,
+        edited_text=row.edited_text,
         created_at=row.created_at,
         execution=Execution.model_validate(
             {"status": done.status, "result": done.result, "error": done.error}
@@ -160,7 +169,11 @@ def get_draft(draft_id: UUID, sessions: Database) -> DraftDetail:
 
 @router.post("/{draft_id}/approve")
 def approve(
-    draft_id: UUID, actor: Reviewer, sessions: Database, settings: AppSettings
+    draft_id: UUID,
+    actor: Reviewer,
+    sessions: Database,
+    settings: AppSettings,
+    approval: Approval | None = None,
 ) -> DraftDetail:
     """Approve a draft and carry it out right away.
 
@@ -170,7 +183,7 @@ def approve(
     workflow = _workflow_of(get_draft(draft_id, sessions))
     queue = ApprovalQueue(sessions)
     try:
-        queue.approve(draft_id, actor, workflow)
+        queue.approve(draft_id, actor, workflow, approval.edited_text if approval else None)
     except ApprovalError as error:
         raise HTTPException(409, str(error)) from error
     try:

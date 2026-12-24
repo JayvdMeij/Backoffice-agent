@@ -71,6 +71,17 @@ class FollowsUp(Protocol):
         """Return the state of a result now, in a few words. None when there is none."""
 
 
+@runtime_checkable
+class Editable[DraftT: BaseModel](Protocol):
+    """Optional, for a workflow with a text that a reviewer may change before approving.
+
+    ``to_view`` shows that text in ``editable``.
+    """
+
+    def with_text(self, draft: DraftT, text: str) -> DraftT:
+        """Return the draft with the text of the reviewer."""
+
+
 # Any: the registry holds workflows with different input and draft types.
 AnyWorkflow = Workflow[Any, Any]
 

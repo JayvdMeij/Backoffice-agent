@@ -50,6 +50,13 @@ class ClaimGroup(StrictModel):
     claims: list[Claim]
 
 
+class EditableText(StrictModel):
+    """Text that a reviewer may change before approving, such as a reply."""
+
+    label: str
+    text: str
+
+
 class DraftView(StrictModel):
     """A draft in a form every reviewer screen and eval can show, whatever the workflow."""
 
@@ -64,6 +71,8 @@ class DraftView(StrictModel):
     missing: list[str] = Field(default_factory=list)
     """Information the agent reports as missing instead of guessing."""
     groups: list[ClaimGroup] = Field(default_factory=list)
+    editable: EditableText | None = None
+    """Only for a workflow that is ``Editable``."""
     link: str | None = None
     """Where to read the original. Built by our code, never taken from the input."""
     on_approval: str = ""
