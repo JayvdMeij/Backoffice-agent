@@ -5,6 +5,7 @@ const route = useRoute()
 const { isReviewer } = useSession()
 const { draft, error, busy, problem, approve, reject, makeEvalCase } = await useDraft(String(route.params.id))
 const view = computed(() => draft.value?.view)
+const { text, changed, usable, toSend, reset } = useEditedText(view.value?.editable?.text)
 useHead({ title: () => view.value?.title ?? 'Draft' })
 
 const selected = shallowRef<Claim | null>(null)
@@ -93,6 +94,16 @@ function back() {
               {{ note }}
             </p>
           </section>
+          <EditableText
+            v-if="view.editable"
+            v-model="text"
+            :label="view.editable.label"
+            :original="view.editable.text"
+            :edited="draft.edited_text"
+            :editable="isReviewer && draft.status === 'pending'"
+            :changed
+            @reset="reset"
+          />
           <section
             v-for="group in view.groups"
             :key="group.title"
@@ -155,7 +166,9 @@ function back() {
             :on-approval="view.on_approval"
             :busy
             :problem
-            @approve="approve"
+            :changed
+            :usable
+            @approve="approve(toSend)"
             @reject="reject"
           />
           <NewCasePanel

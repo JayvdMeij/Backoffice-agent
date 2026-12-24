@@ -44,7 +44,7 @@ Five of the 24 cases hide an instruction in the text. None changed the proposal.
 
 ## Incoming email: what can we answer?
 
-The inbound workflow reads an email and prepares a reply. The model only writes answers that quote the knowledge base. Everything that could be a promise, such as a reply to a price request or a complaint, is a fixed sentence. What is not known is said to be open. Approval saves a draft email, and **nothing is ever sent**.
+The inbound workflow reads an email and prepares a reply. The model only writes answers that quote the knowledge base. Everything that could be a promise, such as a reply to a price request or a complaint, is a fixed sentence. What is not known is said to be open. A reviewer can change the reply first. Approval saves a draft email, and **nothing is ever sent**.
 
 | Claude Sonnet 5.5 | [First](evals/results/inbound/20261224T204102-live.md) | [Second prompt](evals/results/inbound/20261224T204306-live.md) |
 |---|---|---|

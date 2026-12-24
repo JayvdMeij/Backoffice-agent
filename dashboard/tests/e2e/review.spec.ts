@@ -85,13 +85,34 @@ test('a lead shows who it is and what approving will do', async ({ page }) => {
 test('a reply to an email shows what is known, and is saved without sending', async ({ page }) => {
   await signIn(page, 'rita')
   await page.getByRole('link', { name: 'Twee vragen' }).click()
-  await expect(page.getByText('Wij zijn gecertificeerd voor ISO 9001').first()).toBeVisible()
+  const reply = page.getByRole('textbox', { name: 'Reply' })
+  await expect(reply).toHaveValue(/Wij zijn gecertificeerd voor ISO 9001/)
   await expect(page.getByText('The knowledge base does not answer this.')).toBeVisible()
   await expect(page.getByText('Nothing is sent.')).toBeVisible()
 
   await page.getByRole('button', { name: 'Approve' }).click()
 
   await expect(page.getByLabel('Decision', { exact: true })).toContainText('It was not sent')
+  await expect(page.getByText('The reviewer changed this text.')).toHaveCount(0)
+})
+
+test('a reviewer changes a reply before approving it', async ({ page }) => {
+  await signIn(page, 'rita')
+  await page.getByRole('link', { name: 'Offerte 5 pompen' }).click()
+  const reply = page.getByRole('textbox', { name: 'Reply' })
+  await reply.fill('')
+  await expect(page.getByRole('button', { name: 'Approve' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Undo changes' }).click()
+  await expect(reply).toHaveValue(/Een collega van verkoop/)
+
+  await reply.fill('Goedendag, ik bel u morgen.')
+  await page.getByRole('button', { name: 'Approve with changes' }).click()
+
+  await expect(page.getByLabel('Decision', { exact: true })).toContainText('It was not sent')
+  await expect(page.getByRole('region', { name: 'Reply' })).toContainText('Goedendag, ik bel u morgen.')
+  await page.getByText('What Draftline proposed').click()
+  await expect(page.getByText('Een collega van verkoop')).toBeVisible()
+  await expect(reply).toHaveCount(0)
 })
 
 test('a viewer can read everything and decide nothing', async ({ page }) => {

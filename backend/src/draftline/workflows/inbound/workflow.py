@@ -18,6 +18,7 @@ from draftline.core.drafts import (
     Claim,
     ClaimGroup,
     DraftView,
+    EditableText,
     Fact,
     SourceRef,
     SourceText,
@@ -212,10 +213,6 @@ class InboundWorkflow:
             notes.append(f"Still to be answered by a colleague: {draft.unanswered}.")
         notes += [f"To do for a colleague: {to_do}" for to_do in draft.to_do]
         groups = []
-        if draft.reply:
-            groups.append(
-                ClaimGroup(title="Proposed reply", claims=[Claim(label="Text", text=draft.reply)])
-            )
         if draft.handled:
             claims = [
                 Claim(
@@ -236,12 +233,19 @@ class InboundWorkflow:
             facts=[Fact(label=label, value=text) for label, text in facts.items() if text],
             missing=[*draft.missing],
             groups=groups,
+            editable=EditableText(label="Reply", text=draft.reply) if draft.reply else None,
             on_approval=(
                 "Saves the reply as a draft email in a file. Nothing is sent."
                 if draft.reply
                 else "Records this. There is no reply, and nothing is sent."
             ),
         )
+
+    def with_text(self, draft: InboundDraft, text: str) -> InboundDraft:
+        """Use the reply as the reviewer changed it."""
+        if draft.reply is None:
+            raise ValueError("this draft has no reply to change")
+        return draft.model_copy(update={"reply": text})
 
     def execute(self, approved: ApprovedDraft[InboundDraft], ctx: ActionContext) -> ActionResult:
         """Save the reply as a draft email. A person sends it."""

@@ -13,13 +13,16 @@ from draftline.core.db.tables import DraftRow, ExecutionRow
 from draftline.core.drafts import (
     ActionResult,
     ApprovedDraft,
+    DraftView,
     draft_payload,
     input_payload,
     issue_approved_draft,
     payload_hash,
 )
 from draftline.core.redaction import redact_text
-from draftline.core.workflow import AnyWorkflow
+from draftline.core.workflow import AnyWorkflow, Editable
+
+MAX_EDITED_TEXT = 20_000
 
 
 class ApprovalError(Exception):
@@ -59,9 +62,19 @@ class ApprovalQueue:
             session.add(row)
         return row.id
 
-    def approve(self, draft_id: UUID, actor: Actor, workflow: AnyWorkflow) -> None:
-        """Approve a pending draft. Refuses one that this version could not carry out."""
-        self._decide(draft_id, actor, "approved", None, workflow)
+    def approve(
+        self,
+        draft_id: UUID,
+        actor: Actor,
+        workflow: AnyWorkflow,
+        edited_text: str | None = None,
+    ) -> None:
+        """Approve a pending draft. Refuses one that this version could not carry out.
+
+        ``edited_text`` replaces the text that the reviewer may change. The draft itself keeps
+        what the workflow made.
+        """
+        self._decide(draft_id, actor, "approved", None, workflow, edited_text)
 
     def reject(self, draft_id: UUID, actor: Actor, reason: str) -> None:
         """Reject a pending draft. The reason can become an eval case later."""
@@ -76,6 +89,7 @@ class ApprovalQueue:
         status: str,
         reason: str | None,
         workflow: AnyWorkflow | None = None,
+        edited_text: str | None = None,
     ) -> None:
         if actor.role != "reviewer":
             raise ApprovalError("only a reviewer can decide")
@@ -89,11 +103,16 @@ class ApprovalQueue:
                 raise ApprovalError(
                     "this draft was made by an older version; reject it and run it again"
                 )
+            edited_text = _checked_edit(row, workflow, edited_text)
             session.execute(
                 update(DraftRow)
                 .where(DraftRow.id == draft_id)
                 .values(
-                    status=status, reason=reason, decided_by=actor.user_id, decided_at=func.now()
+                    status=status,
+                    reason=reason,
+                    edited_text=edited_text,
+                    decided_by=actor.user_id,
+                    decided_at=func.now(),
                 )
             )
 
@@ -122,6 +141,10 @@ class ApprovalQueue:
             if session.scalar(select(ExecutionRow.id).where(ExecutionRow.draft_id == draft_id)):
                 raise ApprovalError(f"draft {draft_id} was already carried out")
             draft: BaseModel = workflow.draft_model.model_validate(row.payload)
+            if row.edited_text is not None:
+                if not isinstance(workflow, Editable):
+                    raise ApprovalError(f"workflow {workflow.name!r} cannot use a changed text")
+                draft = workflow.with_text(draft, row.edited_text)
             session.add(ExecutionRow(draft_id=draft_id))
             return issue_approved_draft(draft_id, draft, row.decided_by)
 
@@ -155,6 +178,21 @@ def _fits(row: DraftRow, workflow: AnyWorkflow) -> bool:
     except ValidationError:
         return False
     return True
+
+
+def _checked_edit(row: DraftRow, workflow: AnyWorkflow | None, text: str | None) -> str | None:
+    """Return the text to save, or None when nothing was changed."""
+    if text is None:
+        return None
+    original = DraftView.model_validate(row.view).editable if row.view else None
+    if original is None or not isinstance(workflow, Editable):
+        raise ApprovalError("the text of this draft cannot be changed")
+    text = text.replace("\r\n", "\n").strip()
+    if not text or "\x00" in text:
+        raise ApprovalError("the changed text is empty or cannot be saved")
+    if len(text) > MAX_EDITED_TEXT:
+        raise ApprovalError(f"the changed text is longer than {MAX_EDITED_TEXT} characters")
+    return None if text == original.text.strip() else text
 
 
 def _locked_draft(session: Session, draft_id: UUID) -> DraftRow:

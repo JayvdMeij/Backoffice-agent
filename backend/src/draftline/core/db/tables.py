@@ -115,6 +115,10 @@ class DraftRow(Base):
             "status <> 'rejected' OR (reason IS NOT NULL AND btrim(reason) <> '')",
             name="rejection_has_reason",
         ),
+        CheckConstraint(
+            "edited_text IS NULL OR (status = 'approved' AND btrim(edited_text) <> '')",
+            name="edited_when_approved",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
@@ -132,6 +136,8 @@ class DraftRow(Base):
     decided_by: Mapped[str | None] = mapped_column(ForeignKey("users.username"))
     decided_at: Mapped[datetime | None]
     reason: Mapped[str | None]
+    edited_text: Mapped[str | None]
+    """The text as the reviewer changed it. The payload keeps what the workflow made."""
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 

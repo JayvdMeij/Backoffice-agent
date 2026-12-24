@@ -24,7 +24,7 @@ A reply to a customer can cost money: a price, a date or an admission of guilt t
 - **An answer needs evidence.** Every quote must be in the knowledge base. An answer with a number that is not in the article it quotes, or with a link or address, is refused. The question then goes to a person.
 - **Which details are missing is a list in code**, per kind of question. An article can need details too, such as the serial number for a spare part. The agent only says what is given.
 - **The knowledge base is a part of the prompt**, like the company profile. It is small and it is ours, so it does not need a search or a data block.
-- **Approval saves a draft email.** A person opens it, can change it and sends it. The address is the sender in the email, never something the model wrote.
+- **Approval saves a draft email.** A person opens it and sends it. The address is the sender in the email, never something the model wrote.
 
 Jay chose the rules for prices, breakdowns, complaints, languages and half-known emails, and checked the rules of the made-up company.
 

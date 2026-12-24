@@ -35,6 +35,7 @@ export interface DraftView {
   facts: { label: string, value: string }[]
   missing: string[]
   groups: { title: string, claims: Claim[] }[]
+  editable: { label: string, text: string } | null
   link: string | null
   on_approval: string
 }
@@ -85,6 +86,7 @@ export interface DraftDetail {
   decided_by: string | null
   decided_at: string | null
   reason: string | null
+  edited_text: string | null
   created_at: string
   execution: {
     status: 'started' | 'succeeded' | 'failed'

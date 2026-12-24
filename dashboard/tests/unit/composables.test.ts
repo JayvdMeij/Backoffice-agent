@@ -56,6 +56,29 @@ describe('useCorrection', () => {
   })
 })
 
+describe('useEditedText', () => {
+  it('sends only a real change', () => {
+    const { text, changed, toSend, reset } = useEditedText('Hello')
+    text.value = 'Hello \n'
+    expect(changed.value).toBe(false)
+    expect(toSend.value).toBeUndefined()
+
+    text.value = 'Hi'
+    expect(toSend.value).toBe('Hi')
+
+    reset()
+    expect(text.value).toBe('Hello')
+  })
+
+  it('refuses an empty text, but not a draft without one', () => {
+    const { text, usable } = useEditedText('Hello')
+    text.value = ' '
+
+    expect(usable.value).toBe(false)
+    expect(useEditedText(undefined)).toMatchObject({ usable: { value: true }, changed: { value: false } })
+  })
+})
+
 describe('useEvalRuns', () => {
   const run = (workflow: string, category: string) => ({
     workflow,

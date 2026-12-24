@@ -13,10 +13,16 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
-from draftline.core.approval import Actor, ApprovalError, ApprovalQueue
+from draftline.core.approval import MAX_EDITED_TEXT, Actor, ApprovalError, ApprovalQueue
 from draftline.core.context import ActionContext, RunContext
-from draftline.core.db.tables import ExecutionRow, RunRow
-from draftline.core.drafts import ActionResult, ApprovedDraft, DraftView, SourceText
+from draftline.core.db.tables import DraftRow, ExecutionRow, RunRow
+from draftline.core.drafts import (
+    ActionResult,
+    ApprovedDraft,
+    DraftView,
+    EditableText,
+    SourceText,
+)
 from draftline.core.evals.cases import CaseInput, CorrectionField, EvalCase, RightAnswer
 from draftline.core.evals.scoring import Score
 
@@ -73,6 +79,17 @@ class Mailer:
         return []
 
 
+class EditableMailer(Mailer):
+    """Lets the reviewer change the body."""
+
+    def to_view(self, draft: Letter) -> DraftView:
+        view = super().to_view(draft)
+        return view.model_copy(update={"editable": EditableText(label="Body", text=draft.body)})
+
+    def with_text(self, draft: Letter, text: str) -> Letter:
+        return draft.model_copy(update={"body": text})
+
+
 @pytest.fixture
 def queue(sessions: sessionmaker[Session]) -> ApprovalQueue:
     return ApprovalQueue(sessions)
@@ -84,6 +101,15 @@ def draft_id(sessions: sessionmaker[Session], queue: ApprovalQueue) -> UUID:
         run = RunRow(workflow="mailer", workflow_version="1", mode="mock", as_of=CONTEXT.as_of)
         session.add(run)
     return queue.submit(run.id, Mailer(), Letter(body="Hallo é"), Letter(body="Hallo é"))
+
+
+@pytest.fixture
+def editable_id(sessions: sessionmaker[Session], queue: ApprovalQueue) -> UUID:
+    with sessions.begin() as session:
+        run = RunRow(workflow="mailer", workflow_version="1", mode="mock", as_of=CONTEXT.as_of)
+        session.add(run)
+    letter = Letter(body="Hello", price=2.0)
+    return queue.submit(run.id, EditableMailer(), letter, letter)
 
 
 def sql(sessions: sessionmaker[Session], statement: str, **values: object) -> None:
@@ -313,3 +339,78 @@ def test_the_database_refuses_a_decision_by_a_disabled_reviewer(
 
     with pytest.raises(DBAPIError, match="only an active reviewer"):
         queue.approve(draft_id, REVIEWER, Mailer())
+
+
+def test_a_changed_text_is_carried_out_and_the_original_is_kept(
+    queue: ApprovalQueue, sessions: sessionmaker[Session], editable_id: UUID
+) -> None:
+    mailer = EditableMailer()
+    queue.approve(editable_id, REVIEWER, mailer, " Hello\r\nthere ")
+
+    queue.execute(editable_id, mailer, CONTEXT)
+
+    assert mailer.sent[0].draft == Letter(body="Hello\nthere", price=2.0)
+    with sessions() as session:
+        row = session.get_one(DraftRow, editable_id)
+        assert (row.payload["body"], row.edited_text) == ("Hello", "Hello\nthere")
+
+
+@pytest.mark.parametrize("text", [None, "Hello", "  Hello\n"])
+def test_the_same_text_is_not_a_change(
+    queue: ApprovalQueue, sessions: sessionmaker[Session], editable_id: UUID, text: str | None
+) -> None:
+    queue.approve(editable_id, REVIEWER, EditableMailer(), text)
+
+    with sessions() as session:
+        assert session.get_one(DraftRow, editable_id).edited_text is None
+
+
+@pytest.mark.parametrize("text", ["", " \n ", "a\x00b", "x" * (MAX_EDITED_TEXT + 1)])
+def test_an_unusable_text_is_refused_and_nothing_is_decided(
+    queue: ApprovalQueue, sessions: sessionmaker[Session], editable_id: UUID, text: str
+) -> None:
+    with pytest.raises(ApprovalError, match="changed text"):
+        queue.approve(editable_id, REVIEWER, EditableMailer(), text)
+
+    with sessions() as session:
+        assert session.get_one(DraftRow, editable_id).status == "pending"
+
+
+def test_only_a_draft_that_offers_it_can_be_changed(
+    queue: ApprovalQueue, draft_id: UUID, editable_id: UUID
+) -> None:
+    """The first draft shows no text to change, and the second workflow cannot use one."""
+    for draft, workflow in ((draft_id, EditableMailer()), (editable_id, Mailer())):
+        with pytest.raises(ApprovalError, match="cannot be changed"):
+            queue.approve(draft, REVIEWER, workflow, "Other")
+
+
+def test_a_viewer_cannot_change_a_text(queue: ApprovalQueue, editable_id: UUID) -> None:
+    with pytest.raises(ApprovalError, match="only a reviewer"):
+        queue.approve(editable_id, Actor("vic", "viewer"), EditableMailer(), "Other")
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "UPDATE drafts SET edited_text = 'evil'",
+        "UPDATE drafts SET edited_text = 'evil', status = 'rejected', reason = 'no',"
+        " decided_by = 'rita', decided_at = now()",
+        "UPDATE drafts SET edited_text = ' ', status = 'approved',"
+        " decided_by = 'rita', decided_at = now()",
+    ],
+)
+def test_the_database_only_takes_a_changed_text_with_an_approval(
+    sessions: sessionmaker[Session], draft_id: UUID, statement: str
+) -> None:
+    with pytest.raises(IntegrityError, match="edited_when_approved"):
+        sql(sessions, statement)
+
+
+def test_the_database_keeps_a_changed_text_final(
+    queue: ApprovalQueue, sessions: sessionmaker[Session], editable_id: UUID
+) -> None:
+    queue.approve(editable_id, REVIEWER, EditableMailer(), "Other")
+
+    with pytest.raises(DBAPIError, match="is final"):
+        sql(sessions, "UPDATE drafts SET edited_text = 'evil'")

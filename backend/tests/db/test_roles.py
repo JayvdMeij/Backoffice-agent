@@ -73,6 +73,31 @@ def test_the_whole_review_works_as_this_user(
     assert rejected["status"] == "rejected"
 
 
+def test_a_reply_can_be_changed_as_this_user(
+    settings: Settings, sessions: sessionmaker[Session], app_engine: Engine, tmp_path: Path
+) -> None:
+    Accounts(sessions).set_password("rita", PASSWORD)
+    limited = session_factory(app_engine)
+    drafts = [
+        f"/drafts/{draft_from_case('inbound', case, limited, settings)}"
+        for case in ("warranty-period", "spam-seo")
+    ]
+
+    with TestClient(create_app(settings)) as client:
+        client.post("/login", json={"username": "rita", "password": PASSWORD})
+        proposed = client.get(drafts[0]).json()["view"]["editable"]["text"]
+        too_long = client.post(f"{drafts[0]}/approve", json={"edited_text": "x" * 20_001})
+        changed = client.post(f"{drafts[0]}/approve", json={"edited_text": "Mijn eigen tekst"})
+        no_reply = client.post(f"{drafts[1]}/approve", json={"edited_text": "Hallo"})
+
+    assert (too_long.status_code, no_reply.status_code) == (422, 409)
+    assert changed.json()["edited_text"] == "Mijn eigen tekst"
+    assert changed.json()["view"]["editable"]["text"] == proposed
+    [saved] = tmp_path.glob("reply-*.eml")
+    assert b"Mijn eigen tekst" in saved.read_bytes()
+    assert b"garantie" not in saved.read_bytes()
+
+
 def test_the_daily_job_works_as_this_user(settings: Settings, app_engine: Engine) -> None:
     result = run_batch(
         workflow,
