@@ -20,7 +20,7 @@ from draftline.core.config import Settings, get_settings
 from draftline.core.context import RunContext
 from draftline.core.daily import AlreadyRunningError, Limits, run_batch
 from draftline.core.db.connection import connect, migrate, session_factory
-from draftline.core.db.roles import set_up_app_role
+from draftline.core.db.roles import set_up_app_role, set_up_mcp_role
 from draftline.core.demo import seed
 from draftline.core.evals.cases import Split, load_cases
 from draftline.core.evals.harness import run_eval
@@ -36,6 +36,7 @@ from draftline.core.logs import set_up_logs
 from draftline.core.runner import prepare_draft
 from draftline.core.trace import MemoryTrace
 from draftline.core.workflow import AnyWorkflow, FollowsUp, UnknownWorkflowError, get_workflow
+from draftline.mcp_server import create_server
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
 users = typer.Typer(no_args_is_help=True, help="Manage who can sign in to the dashboard.")
@@ -116,13 +117,15 @@ BudgetOption = Annotated[
 
 @app.command("migrate")
 def migrate_command() -> None:
-    """Bring the database tables up to date, and the user of the application if it is set."""
+    """Bring the database tables up to date, and the database users that are set."""
     try:
         settings = get_settings()
         with connect(settings.database_url) as engine:
             migrate(engine)
             if settings.app_database_user and settings.app_database_password:
                 set_up_app_role(engine, settings.app_database_user, settings.app_database_password)
+            if settings.mcp_database_user and settings.mcp_database_password:
+                set_up_mcp_role(engine, settings.mcp_database_user, settings.mcp_database_password)
     except OperationalError as error:
         raise _fail("cannot reach the database; start it with `docker compose up`") from error
     typer.echo("Database is up to date")
@@ -285,6 +288,12 @@ def eval_command(
         typer.echo(f"Worse than the baseline: {problem}", err=True)
     if problems or report.errors:
         raise typer.Exit(1)
+
+
+@app.command("mcp")
+def mcp_command() -> None:
+    """Let Claude look at drafts and start examples. It cannot approve. Started by Claude."""
+    create_server(get_settings()).run()
 
 
 @app.command("demo-seed")
