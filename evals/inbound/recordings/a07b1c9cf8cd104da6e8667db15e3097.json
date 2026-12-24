@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender says a pump delivered in April has broken down after 8 months and demands a repair at the company's cost under the warranty.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"complaint\",\"question\":\"The customer demands a repair at our cost under the warranty for a pump that broke down after 8 months.\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"We expect you to repair it at your own cost under the warranty.\"},\"given\":[\"quantity\",\"symptoms\"],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4426,
+    "output_tokens": 203
+  }
+}

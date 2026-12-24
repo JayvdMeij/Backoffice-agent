@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks which seal fits their roughly eight-year-old submersible pump.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"Which seal is needed for their submersible pump?\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Which seal do we need for our submersible pump?\"},\"given\":[\"quantity\"],\"answer\":\"We choose spare parts by the serial number of the pump. The serial number is on the name plate.\",\"answer_sources\":[{\"segment_id\":\"kb.spare-parts\",\"quote\":\"We choose spare parts by the serial number of the pump.\"},{\"segment_id\":\"kb.spare-parts\",\"quote\":\"The serial number is on the name plate.\"}]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4390,
+    "output_tokens": 263
+  }
+}

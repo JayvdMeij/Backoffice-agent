@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender reports that a pumping station has stopped with a fault and water is almost on the road, and asks for someone to come immediately.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"urgent_breakdown\",\"question\":\"A mechanic is needed immediately because the pumping station has stopped and is about to overflow.\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.1\",\"quote\":\"Er moet nu iemand komen!\"},\"given\":[\"location\",\"quantity\",\"symptoms\"],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4426,
+    "output_tokens": 205
+  }
+}

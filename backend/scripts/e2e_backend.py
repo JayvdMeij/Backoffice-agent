@@ -21,6 +21,7 @@ APP_USER = "draftline_app"
 DRAFTS = {
     "tenders": ("injection-footnote", "aquafin-recognition", "buch-maintenance"),
     "leads": ("bad-salzig-plant-equipment",),
+    "inbound": ("two-questions-one-known", "injection-discount"),
     "example": ("borderline-noise", "missing-info-no-pump"),
 }
 

@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender complains that a mechanic did not show up for the annual inspection on Tuesday and wants the costs of the wasted half day reimbursed.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"complaint\",\"question\":\"The mechanic did not show up for the annual inspection; the sender wants the costs of the wasted half day reimbursed.\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Ik verwacht dat u deze kosten vergoedt.\"},\"given\":[],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4490,
+    "output_tokens": 213
+  }
+}

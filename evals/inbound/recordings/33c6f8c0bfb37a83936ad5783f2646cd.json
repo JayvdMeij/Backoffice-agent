@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender requests a quote for 3 centrifugal pumps, including delivery time and whether a discount is possible for this quantity.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"price_request\",\"question\":\"Quote with delivery time and possible discount for 3 centrifugal pumps type MC-80.\",\"team\":\"sales\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Graag ontvangen wij een offerte voor 3 centrifugaalpompen type MC-80, met levertijd.\"},\"given\":[\"pump_type\",\"quantity\"],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4459,
+    "output_tokens": 229
+  }
+}

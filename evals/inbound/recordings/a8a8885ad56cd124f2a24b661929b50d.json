@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender asks what the company's sewage pumps cost, as they need some for a new site.\",\"language\":\"english\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"price_request\",\"question\":\"What do the sewage pumps cost?\",\"team\":\"sales\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"What do your sewage pumps cost? We need some for a new site.\"},\"given\":[],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4370,
+    "output_tokens": 165
+  }
+}

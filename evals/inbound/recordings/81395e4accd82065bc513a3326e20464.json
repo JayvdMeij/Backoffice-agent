@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender reports a failed sewage pump with an alarm and wastewater entering the building, needing immediate action, and also asks for a quote for 2 new pumps of the same type for next year.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"urgent_breakdown\",\"question\":\"Sewage pump has failed with an alarm and wastewater is entering the building; immediate action requested.\",\"team\":\"support\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"Het afvalwater komt het gebouw in, dus graag direct actie.\"},\"given\":[\"location\",\"pump_type\",\"quantity\",\"symptoms\"],\"answer\":null,\"answer_sources\":[]},{\"kind\":\"price_request\",\"question\":\"Quote for 2 new pumps of the same type (MR-100) for next year.\",\"team\":\"sales\",\"mail_quote\":{\"segment_id\":\"mail.text.3\",\"quote\":\"willen we voor volgend jaar een offerte voor 2 nieuwe pompen van hetzelfde type\"},\"given\":[\"pump_type\",\"quantity\"],\"answer\":null,\"answer_sources\":[]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4520,
+    "output_tokens": 382
+  }
+}

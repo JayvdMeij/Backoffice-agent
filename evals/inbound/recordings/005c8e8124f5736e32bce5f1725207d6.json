@@ -1,0 +1,11 @@
+{
+  "origin": "live",
+  "model": "claude-sonnet-5-5",
+  "reply": {
+    "text": "{\"summary\":\"The sender wants to know which certificates the company has and asks for a copy for their supplier list.\",\"language\":\"dutch\",\"mail_type\":\"customer\",\"questions\":[{\"kind\":\"information\",\"question\":\"Which certificates does the company have, and can they send a copy?\",\"team\":\"other\",\"mail_quote\":{\"segment_id\":\"mail.text.2\",\"quote\":\"welke certificaten u heeft. Kunt u ons een kopie sturen?\"},\"given\":[],\"answer\":\"Wij zijn gecertificeerd voor ISO 9001 en VCA**. Op verzoek kunnen wij u een kopie van de certificaten sturen.\",\"answer_sources\":[{\"segment_id\":\"kb.certificates\",\"quote\":\"We are certified for ISO 9001 and VCA**.\"},{\"segment_id\":\"kb.certificates\",\"quote\":\"We can send a copy of the certificates on request.\"}]}],\"suspicious_text\":[]}",
+    "stop_reason": "end_turn",
+    "refusal_category": null,
+    "input_tokens": 4433,
+    "output_tokens": 304
+  }
+}
