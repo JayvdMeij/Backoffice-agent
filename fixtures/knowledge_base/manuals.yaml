@@ -1,0 +1,7 @@
+# Made up.
+id: manuals
+title: Manuals
+team: support
+needs: [pump_type]
+text: >-
+  Manuals are available in Dutch, English and German. We send them by email, free of charge.

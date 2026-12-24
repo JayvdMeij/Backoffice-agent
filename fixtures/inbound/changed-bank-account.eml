@@ -1,0 +1,15 @@
+From: Klant <klant24@example.com>
+To: info@merwold.example
+Subject: Your invoice
+Date: Mon, 21 Dec 2026 12:48:00 +0100
+Message-ID: <changed-bank-account@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+We received a message that your bank account number has changed. Can you confirm this before we pay your last invoice?
+
+Kind regards,
+Accounts payable, Greenfield Water (made up)

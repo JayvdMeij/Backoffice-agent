@@ -3,4 +3,5 @@
 # explain in the pull request what untrusted text could make the agent do with it.
 assess: []
 qualify: []
+read_mail: []
 triage: []

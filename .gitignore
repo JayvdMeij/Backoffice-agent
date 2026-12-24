@@ -32,6 +32,10 @@ evals/results/**/*-mock.*
 # Downloaded public data
 .cache/
 
+# Emails to answer. Real ones hold personal data
+inbox/*
+!inbox/README.md
+
 # Files written by approved actions
 outbox/
 
