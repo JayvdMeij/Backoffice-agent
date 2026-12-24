@@ -308,3 +308,9 @@ Jay approved the rules of the made-up company and the doubtful labels before thi
 - **A promise without an owner.** The reply said that we send the manual, and the reviewer was not told to add it. The draft now lists what a colleague still has to do.
 - **A strange sentence.** "Could you also tell us" was the first thing the reply said. It is now "To help you further, we need the following".
 - **Our mistake:** the cases checked the decision, and hardly the text that a customer reads.
+
+## 2026-12-24: A phone number could slip through the filter for Claude
+
+- **Found:** by reading our own code again, before it was committed.
+- **What happened:** the MCP server turned a draft into JSON and then removed contact details. In JSON a line break is written as `\n`. The letter `n` then stands right before a phone number on a new line, and our filter only looks for a number that does not follow a letter.
+- **Fix:** every text is cleaned before it becomes JSON. Guarded by `test_text_from_outside_is_cleaned_and_cannot_leave_its_block`, which has a phone number on a new line.

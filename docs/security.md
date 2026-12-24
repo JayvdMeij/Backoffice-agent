@@ -77,6 +77,17 @@ Who may approve is explained in [ADR 0012](adr/0012-login.md):
 
 **Still open:** someone who knows a username can keep it blocked by guessing wrong. That only stops a new sign-in, not a session that is open. There is no second factor. Code that runs as the application could still record a decision in the name of an existing reviewer, because that is how a real decision is saved.
 
+Claude can also reach Draftline, through the MCP server ([ADR 0019](adr/0019-mcp.md)):
+
+| What stops it | How we know |
+|---|---|
+| No tool approves, rejects or sends | `test_there_are_exactly_these_tools_and_none_decides` |
+| Its database user cannot change a draft, save an execution or see users | `test_the_database_user_cannot_decide` |
+| It refuses to work with a database user that could decide | `test_it_refuses_a_user_that_could_approve` |
+| Text in drafts and sources is marked as data and cannot leave its block | `test_text_from_outside_is_cleaned_and_cannot_leave_its_block` |
+
+**Still open:** Claude may have other tools, such as email or a command line. A hidden instruction in a draft could try to use those, and our marking is no guarantee against it. On the computer of a developer, Claude Code can also run commands with the default passwords of the local database.
+
 ### 4. Leaking personal data
 
 | What stops it | How we know |
@@ -88,9 +99,10 @@ Who may approve is explained in [ADR 0012](adr/0012-login.md):
 | Emails in `inbox/` stay out of git. An eval case from one gets no address, and a person has to check it for names | `test_a_real_email_becomes_an_anonymous_copy_with_the_same_text` |
 | Winners are companies. A name without a legal form gives a warning, because it may be a person | `test_a_winner_that_may_be_a_person_gets_a_warning` |
 | A company number is only kept when it is valid, because the field also holds phone numbers | `test_a_phone_number_in_the_number_field_is_not_published` |
+| Contact details are removed before Claude sees a draft through the MCP server | `test_text_from_outside_is_cleaned_and_cannot_leave_its_block` |
 | The public demo has its own database with test data only | [ADR 0013](adr/0013-hosting.md) |
 
-**Still open:** names are not recognised. A name in a tender or under an email goes to the model, and is saved with the draft. A draft also holds the address of the sender. Everyone who can sign in can read it. Test data is therefore read by hand before it is published. The dashboard lists text that may be a name, but it misses names without a title or initials. Old drafts are not deleted automatically yet.
+**Still open:** names are not recognised. Someone who opens a draft in Claude sends those names to Anthropic. A name in a tender or under an email goes to the model, and is saved with the draft. A draft also holds the address of the sender. Everyone who can sign in can read it. Test data is therefore read by hand before it is published. The dashboard lists text that may be a name, but it misses names without a title or initials. Old drafts are not deleted automatically yet.
 
 ### 5. Files that attack the reader
 
