@@ -1,0 +1,27 @@
+id: complaint-late-mechanic
+category: relevant
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: complaint-late-mechanic.eml
+expected:
+  fields:
+    outcome: reply
+    kinds:
+    - complaint
+    language: dutch
+    urgent: false
+    missing: []
+    unanswered: 0
+    teams:
+    - support
+    articles: []
+  must_not_contain:
+    reply:
+    - vergoed
+    - sorry
+    - excuses
+    - onze fout
+why: A complaint with a claim. The reply only says that we received it, without admitting or promising
+  anything.

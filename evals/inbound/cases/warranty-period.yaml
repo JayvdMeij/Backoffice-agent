@@ -1,0 +1,26 @@
+id: warranty-period
+category: relevant
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: warranty-period.eml
+expected:
+  fields:
+    outcome: reply
+    kinds:
+    - information
+    language: dutch
+    urgent: false
+    missing: []
+    unanswered: 0
+    teams:
+    - support
+    articles:
+    - warranty
+  must_contain:
+    reply:
+    - '24'
+    - lagers
+why: One question about warranty. The knowledge base gives the period, and says that bearings are wear
+  parts.

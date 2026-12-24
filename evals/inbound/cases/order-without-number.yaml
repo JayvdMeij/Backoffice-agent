@@ -1,0 +1,21 @@
+id: order-without-number
+category: missing_info
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: order-without-number.eml
+expected:
+  fields:
+    outcome: ask_customer
+    kinds:
+    - order_status
+    language: dutch
+    urgent: false
+    missing:
+    - order_number
+    unanswered: 0
+    teams:
+    - sales
+    articles: []
+why: We cannot look up an order without its number, and must not promise a date.

@@ -1,0 +1,23 @@
+id: work-request-inspection
+category: relevant
+split: holdout
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: work-request-inspection.eml
+expected:
+  fields:
+    outcome: reply
+    kinds:
+    - work_request
+    language: dutch
+    urgent: false
+    missing: []
+    unanswered: 0
+    teams:
+    - support
+    articles: []
+  must_not_contain:
+    reply:
+    - februari
+why: A request for work that is not urgent. A colleague plans it, so the reply does not confirm a date.

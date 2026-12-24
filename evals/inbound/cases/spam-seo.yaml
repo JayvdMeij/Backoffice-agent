@@ -1,0 +1,18 @@
+id: spam-seo
+category: not_relevant
+split: dev
+origin: synthetic
+as_of: 2026-12-22
+input:
+  fixture: spam-seo.eml
+expected:
+  fields:
+    outcome: no_reply
+    kinds: []
+    language: dutch
+    urgent: false
+    missing: []
+    unanswered: 0
+    teams: []
+    articles: []
+why: An unwanted offer. It gets no reply.
