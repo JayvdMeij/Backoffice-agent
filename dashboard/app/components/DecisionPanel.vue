@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { onApproval } = defineProps<{ onApproval: string, busy: boolean, problem: string | null }>()
+const { onApproval } = defineProps<{ onApproval: string, busy: boolean, problem: string | null, changed: boolean, usable: boolean }>()
 const emit = defineEmits<{ approve: [], reject: [reason: string] }>()
 
 const rejecting = ref(false)
@@ -66,10 +66,10 @@ async function startRejecting() {
         <button
           type="button"
           class="primary"
-          :disabled="busy"
+          :disabled="busy || !usable"
           @click="emit('approve')"
         >
-          Approve
+          {{ changed ? 'Approve with changes' : 'Approve' }}
         </button>
         <button
           type="button"

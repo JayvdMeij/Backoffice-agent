@@ -29,7 +29,7 @@ export async function useDraft(id: string) {
     error,
     busy,
     problem,
-    approve: () => send('approve'),
+    approve: (editedText?: string) => send('approve', { edited_text: editedText ?? null }),
     reject: (reason: string) => send('reject', { reason }),
     makeEvalCase: (correction: Correction) => send('eval-case', { correction }),
   }
