@@ -4,6 +4,25 @@
 
 How to put Draftline live, how to go back, and how to find out what went wrong. The choices are in [ADR 0013](adr/0013-hosting.md) and [ADR 0014](adr/0014-daily-job.md).
 
+## Connect HubSpot
+
+Works locally. Without a key, an approved lead becomes a file.
+
+1. **Choose an account without real customers.** A free account or a developer test account.
+2. **Make a service key** as super admin: Development, Keys, Service keys, Create service key. A personal access key (for the HubSpot command line) and a developer API key are refused with status 401.
+3. **Give it these scopes:**
+
+   | Scope | What for |
+   |---|---|
+   | `crm.objects.companies.read`, `crm.objects.companies.write` | find and create companies |
+   | `crm.objects.deals.read`, `crm.objects.deals.write` | find and create deals, and read their stage |
+   | `crm.schemas.companies.read`, `crm.schemas.companies.write`, `crm.schemas.deals.read`, `crm.schemas.deals.write` | only for the setup in step 5 |
+
+4. **Put it in `.env`** as `DRAFTLINE_HUBSPOT_TOKEN`, and run `docker compose up --detach --wait` again so the backend gets it.
+5. **Prepare the account**, from `backend/`: `uv run --env-file ../.env python scripts/setup_hubspot.py`. It adds two properties and is safe to repeat.
+
+A draft keeps the destination it was made with. One from before the key still becomes a file, so run the signal again. Also pass `--env-file ../.env` to `draftline run leads` and `draftline follow-up leads`.
+
 ## What runs where
 
 | | Demo | Private |

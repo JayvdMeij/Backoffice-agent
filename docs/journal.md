@@ -276,3 +276,19 @@ One real tender ran live for $0.02. In a copy of the repository we rejected that
 - **What happened:** in the first live run for leads, 15 of 16 cases passed. In a news item about an opening, the proposal was to sell pumps to the builder, who had already installed them.
 - **Our mistake:** the question about the role of the pumps had no answer for finished work.
 - **Fix:** prompt v2 has `already_installed`. Then 16 of 16 on the same cases, and 24 of 24 in the full run, with 8 cases that were never measured before. The three runs together cost $0.79.
+
+## 2026-12-24: The first two HubSpot keys were of the wrong kind
+
+- **What happened:** the first try with a real account used a personal access key and a developer API key. HubSpot refused both with status 401. A service key worked.
+- **Our mistake:** `.env.example` only said "key of a HubSpot test account". HubSpot has several kinds of keys, and we did not say which one or where to make it.
+- **Fix:** the kind of key, the steps and the scopes are in [operations](operations.md#connect-hubspot). No test guards this.
+
+## 2026-12-24: The leads workflow with a real HubSpot account
+
+Until now only an imitation of HubSpot had answered. We tried one lead in a real account that was empty except for the example company of HubSpot. The client needed no change.
+
+- **Setup:** made the two properties. A second time it made nothing.
+- **Approval in the dashboard:** one company and one deal, linked, without an amount.
+- **Follow-up:** Jay moved the deal by hand, and `draftline follow-up leads` reported `Presentation Scheduled`.
+- **The same signal again:** no new records, and every field we compared was the same before and after, also the stage. We called the client directly for this, not through a second approval.
+- **Not tried for real:** a company that a colleague added by hand, several companies with the same name, and an error or a rate limit halfway. Only the tests with the imitation cover those.
