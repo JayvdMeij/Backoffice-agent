@@ -23,6 +23,25 @@ Works locally. Without a key, an approved lead becomes a file.
 
 A draft keeps the destination it was made with. One from before the key still becomes a file, so run the signal again. Also pass `--env-file ../.env` to `draftline run leads` and `draftline follow-up leads`.
 
+## Connect Claude Desktop
+
+Works locally. For Claude Code, see the [README](../README.md#use-it-from-claude). Start Draftline first.
+
+Go to Settings, Developer, Edit Config, and add this with your own paths. `where uv` (Windows) or `which uv` (macOS) gives the first one. Then quit Claude completely and start it again.
+
+```json
+{
+  "mcpServers": {
+    "draftline": {
+      "command": "C:\\Users\\you\\.local\\bin\\uv.exe",
+      "args": ["run", "--directory", "C:\\path\\to\\Backoffice-agent\\backend", "draftline", "mcp"]
+    }
+  }
+}
+```
+
+On macOS the paths look like `/Users/you/Backoffice-agent/backend`. For the skill, make a zip of the folder `skills/draftline` and upload it under Customize, Skills. That needs code execution to be on.
+
 ## What runs where
 
 | | Demo | Private |
