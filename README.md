@@ -6,7 +6,7 @@ Sales, operations and support spend hours on the same steps: read something, loo
 
 It runs for a fictional company, Merwold Pumps & Services B.V.
 
-![A tender in the dashboard: findings on the left, the source text with marked quotes on the right](docs/images/review.png)
+![A reviewer checks a claim in its source, rejects a draft with a reason and approves another one](docs/images/review.gif)
 
 There is no live demo online. It runs on your own computer in a few minutes, without an API key: see [Try it](#try-it).
 
