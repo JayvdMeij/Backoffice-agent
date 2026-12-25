@@ -1,6 +1,6 @@
 [project]
 name = "draftline"
-version = "0.1.0"
+version = "1.0.0"
 description = "AI agents that prepare back-office work, humans who approve it"
 authors = [{ name = "Jay van der Meij" }]
 license = "MIT"
