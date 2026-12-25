@@ -35,6 +35,15 @@ class Settings(BaseSettings):
     app_database_user: str | None = None
     """The database user for the API. ``draftline migrate`` creates it, as the owner."""
     app_database_password: SecretStr | None = None
+    mcp_database_user: str | None = None
+    """The database user for the MCP server, which cannot decide. Also made by ``migrate``."""
+    mcp_database_password: SecretStr | None = None
+    mcp_database_url: SecretStr = SecretStr(
+        "postgresql+psycopg://draftline_mcp:draftline-mcp@127.0.0.1:5432/draftline"
+    )
+    """What the MCP server connects with. It never uses ``database_url``."""
+    dashboard_url: str = "http://localhost:3000"
+    """Where a person reviews a draft. The MCP server links to it."""
     hubspot_token: SecretStr | None = None
     """Without it, an approved lead becomes a file."""
     run_budget_usd: Annotated[Decimal, Field(gt=0)] = Decimal("0.50")
@@ -63,6 +72,8 @@ class Settings(BaseSettings):
             raise ValueError("the demo must not be able to reach HubSpot")
         if (self.app_database_user is None) != (self.app_database_password is None):
             raise ValueError("set both the user and the password of the application, or neither")
+        if (self.mcp_database_user is None) != (self.mcp_database_password is None):
+            raise ValueError("set both the user and the password of the MCP server, or neither")
         return self
 
 

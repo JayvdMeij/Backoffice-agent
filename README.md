@@ -79,6 +79,37 @@ docker compose down
 docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build --wait
 ```
 
+## Use it from Claude
+
+Claude can list and explain drafts, start an example and help to write a good reason for a rejection. **It cannot approve, reject or send**: there is no tool for it, and its database user has no right to do it ([ADR 0019](docs/adr/0019-mcp.md)). Contact details are removed, but names are not. What Claude reads goes to Anthropic, so do not use this with real email without permission.
+
+Start Draftline first, with `docker compose up --detach --build --wait`.
+
+**Claude Code.** Start `claude` in this repository and accept the `draftline` server. `/mcp` shows whether it works. To add the skill, copy it to your own skills:
+
+```bash
+mkdir -p ~/.claude/skills && cp -r skills/draftline ~/.claude/skills/
+```
+
+**Claude Desktop.** Go to Settings, Developer, Edit Config, and add this with your own paths. `where uv` (Windows) or `which uv` (macOS) gives the first one. Then quit Claude completely and start it again.
+
+```json
+{
+  "mcpServers": {
+    "draftline": {
+      "command": "C:\\Users\\you\\.local\\bin\\uv.exe",
+      "args": ["run", "--directory", "C:\\path\\to\\Backoffice-agent\\backend", "draftline", "mcp"]
+    }
+  }
+}
+```
+
+On macOS the paths look like `/Users/you/Backoffice-agent/backend`. For the skill, make a zip of the folder `skills/draftline` and upload it under Customize, Skills. That needs code execution to be on.
+
+Then ask, for example: "What waits for review in Draftline?" or "Help me explain why this draft is wrong."
+
+## In the cloud
+
 How it would run in the cloud, with a daily job and alerts, is in [operations](docs/operations.md).
 
 Tender data comes from TED and is reduced and redacted. It may be reused under the policy of the European Commission.

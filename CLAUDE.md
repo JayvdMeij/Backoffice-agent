@@ -30,12 +30,13 @@ All code, comments, commits, docs and UI text are in English.
 
 ## Commands
 - Backend: `uv run ruff check`, `uv run ruff format`, `uv run mypy --strict src tests`, `uv run pytest` (needs Docker; `-m "not db"` runs without)
-- Database: `uv run draftline migrate`. A change to `core/db/tables.py` needs a migration in `core/db/migrations/versions/`, and a new table needs rights in `core/db/roles.py`. The version before it must keep working on the new tables.
+- Database: `uv run draftline migrate`. A change to `core/db/tables.py` needs a migration in `core/db/migrations/versions/`, and a new table needs a choice in both lists of rights in `core/db/roles.py`. The version before it must keep working on the new tables.
 - Run a workflow: `uv run draftline run <workflow> --input <file>` puts a draft in the approval queue
 - Daily job: `uv run draftline daily <workflow>` does only new input, within the limits per day and month
 - Follow-up: `uv run draftline follow-up <workflow>` looks at what became of approved drafts, such as deals in HubSpot
 - HubSpot: `uv run --env-file ../.env python scripts/setup_hubspot.py` once per account. Never change a record that exists
 - Users: `uv run draftline user add <name> --role reviewer|viewer`
+- MCP server: `uv run draftline mcp`, normally started by Claude through `.mcp.json`. A new tool must not be able to decide or send (ADR 0019)
 - Evals: `uv run draftline eval <workflow> --mode mock` (free, deterministic) and `--mode live --budget-usd <n>`. Add `--record` after changing a prompt, input or output model, and `--baseline <file>` to compare
 - Dashboard: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e` (needs Docker; starts its own database and backend)
 - Everything locally: `docker compose up`. The public demo: add `-f docker-compose.yml -f docker-compose.demo.yml`

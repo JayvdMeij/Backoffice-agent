@@ -1,6 +1,6 @@
 # Design
 
-How Draftline works. The platform core, an example workflow, the tender workflow, the leads workflow, the inbound workflow, the dashboard and the files to put it live are built. The MCP server is still a plan.
+How Draftline works. The platform core, an example workflow, the tender workflow, the leads workflow, the inbound workflow, the dashboard, the MCP server and the files to put it live are built.
 
 ## Architecture
 
@@ -28,7 +28,8 @@ flowchart LR
   Q -->|approved only| HS[HubSpot]
   EV --> Workflows
   D -->|rejection| EV
-  MCP[MCP server, no approve tool] --> Core
+  CL[Claude] <--> MCP[MCP server, no approve tool]
+  MCP -->|read, add examples| Q
 ```
 
 ## Workflow interface
@@ -123,6 +124,12 @@ Checked against the live API on 2026-12-21:
 - The place code `anyw-cou` means anywhere in the given country, so it adds nothing to the country.
 - A correction is a new notice with a new number.
 - Notices contain personal data, also in free text. Removing the contact fields is not enough. Fixtures get redaction on free text and a manual check before they are committed.
+
+## MCP server
+
+`draftline mcp` lets Claude list workflows, start an example, read drafts and see eval results. It talks over stdin and stdout, so it opens no port. The code that reads drafts and evals is in `core/`, and the API uses the same.
+
+It has its own database user, which can add and read drafts but not decide. Every call checks that. See [ADR 0019](adr/0019-mcp.md). `skills/draftline/` tells Claude how to help a reviewer.
 
 ## Dashboard
 

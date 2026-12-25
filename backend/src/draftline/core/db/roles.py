@@ -1,12 +1,16 @@
-"""A database user for the application, which cannot switch off the approval rules.
+"""Database users that cannot switch off the approval rules.
 
 The owner of the tables runs the migrations and manages users. The API and the daily job
-sign in as this user. See ADR 0007 and ADR 0013.
+sign in as the user of the application, and the MCP server as one that cannot decide.
+See ADR 0007, ADR 0013 and ADR 0019.
 """
+
+from collections.abc import Mapping
 
 from psycopg import Connection, sql
 from pydantic import SecretStr
-from sqlalchemy import Engine
+from sqlalchemy import Engine, text
+from sqlalchemy.orm import Session
 
 # Every table is listed, so a new one is a conscious choice. A test guards this.
 RIGHTS = {
@@ -23,8 +27,43 @@ RIGHTS = {
     "sessions": "SELECT, INSERT, DELETE",
 }
 
+# The MCP server adds drafts and reads them. Without UPDATE on drafts it cannot approve or
+# reject, whatever its code does. None means that the table is closed on purpose.
+MCP_RIGHTS = {
+    "runs": "SELECT, INSERT, UPDATE (status, error, cost_usd, finished_at)",
+    "steps": "SELECT, INSERT",
+    "batches": None,
+    "drafts": "SELECT, INSERT",
+    "executions": "SELECT",
+    "eval_cases": "SELECT",
+    "follow_ups": "SELECT",
+    "users": None,
+    "sessions": None,
+}
+
 
 def set_up_app_role(engine: Engine, name: str, password: SecretStr) -> None:
+    """Create or update the user of the API and the daily job."""
+    _set_up(engine, name, password, RIGHTS)
+
+
+def set_up_mcp_role(engine: Engine, name: str, password: SecretStr) -> None:
+    """Create or update the user of the MCP server."""
+    _set_up(engine, name, password, MCP_RIGHTS)
+
+
+def can_decide(session: Session) -> bool:
+    """Tell whether this user could approve a draft or save that it was carried out."""
+    query = text(
+        "SELECT has_any_column_privilege('drafts', 'UPDATE')"
+        " OR has_any_column_privilege('executions', 'INSERT, UPDATE')"
+    )
+    return bool(session.scalar(query))
+
+
+def _set_up(
+    engine: Engine, name: str, password: SecretStr, rights_per_table: Mapping[str, str | None]
+) -> None:
     """Create the user, or bring its password and rights up to date. Safe to repeat."""
     role = sql.Identifier(name)
     with engine.begin() as connection:
@@ -51,7 +90,9 @@ def set_up_app_role(engine: Engine, name: str, password: SecretStr) -> None:
             sql.SQL("GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO {}").format(role),
         ):
             driver.execute(statement)
-        for table, rights in RIGHTS.items():
+        for table, rights in rights_per_table.items():
+            if rights is None:
+                continue
             driver.execute(
                 sql.SQL("GRANT {} ON {} TO {}").format(sql.SQL(rights), sql.Identifier(table), role)
             )

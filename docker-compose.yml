@@ -29,6 +29,9 @@ services:
       DRAFTLINE_DATABASE_URL: postgresql+psycopg://draftline:${POSTGRES_PASSWORD:-draftline}@database:5432/draftline
       DRAFTLINE_APP_DATABASE_USER: draftline_app
       DRAFTLINE_APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:-draftline-app}
+      # For the MCP server, which runs outside Docker. This user cannot approve anything.
+      DRAFTLINE_MCP_DATABASE_USER: draftline_mcp
+      DRAFTLINE_MCP_DATABASE_PASSWORD: ${MCP_DATABASE_PASSWORD:-draftline-mcp}
     depends_on:
       database:
         condition: service_healthy

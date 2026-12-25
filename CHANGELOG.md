@@ -34,6 +34,8 @@ Based on [Keep a Changelog](https://keepachangelog.com). Updated for each releas
 - `draftline daily inbound` handles the `.eml` files in `inbox/`, each one once.
 - 29 eval cases for inbound email, 5 of them with a prompt injection.
 - A reviewer can change a proposed reply before approving it. The original stays visible.
+- An MCP server to look at drafts and start examples from Claude. It cannot approve anything, and its database user cannot either.
+- A Claude skill that helps to read a draft and to write a good reason for a rejection.
 
 ### Changed
 
