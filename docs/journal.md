@@ -314,3 +314,9 @@ Jay approved the rules of the made-up company and the doubtful labels before thi
 - **Found:** by reading our own code again, before it was committed.
 - **What happened:** the MCP server turned a draft into JSON and then removed contact details. In JSON a line break is written as `\n`. The letter `n` then stands right before a phone number on a new line, and our filter only looks for a number that does not follow a letter.
 - **Fix:** every text is cleaned before it becomes JSON. Guarded by `test_text_from_outside_is_cleaned_and_cannot_leave_its_block`, which has a phone number on a new line.
+
+## 2026-12-25: The containers did not start from a temporary folder
+
+- **What happened:** for a test we copied the repository to the temporary folder of Windows and ran `docker compose up`. The images were built within a minute, but creating the backend container did not finish in ten minutes.
+- **Evidence:** the backend is the first container that uses folders of the computer. A container with one folder from that place got no further in 25 seconds. The same folder inside the repository took 1 second, and everything started in 27 seconds there.
+- **What we do not know:** why Docker Desktop cannot use that place. Nothing in Draftline was changed, and no test guards this.

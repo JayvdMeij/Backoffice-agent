@@ -129,4 +129,4 @@ Keys are only in environment variables. On Azure they would be kept there. GitHu
 
 ## Reporting a problem
 
-This is a portfolio project with fictional data. Found something? Open an issue without secrets or personal data in it.
+This is a portfolio project with fictional data. Found something? Report it privately, with "Report a vulnerability" on the Security tab of the repository. Leave out secrets and personal data.

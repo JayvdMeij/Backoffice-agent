@@ -95,6 +95,27 @@ A lesson is added once its fix is guarded by a test or an eval case.
 - Fix: a separate item for every part that the knowledge base does not answer.
 - Guarded by: the eval case `half-known-question`.
 
+## Look before you change something that others use
+
+- What happened: when the same lead came back, our plan would have put the deal in HubSpot back to its first stage and changed its name.
+- Cause: we planned one call that creates or updates, and thought of the record as ours.
+- Fix: look first, and never change what exists.
+- Guarded by: `test_the_same_signal_twice_makes_one_deal` and `test_a_company_that_a_colleague_added_is_used_and_not_changed`.
+
+## Use what the company wrote down before what the model thinks
+
+- What happened: a question from a customer went to the wrong team.
+- Cause: the articles in the knowledge base name the team, but our code took the guess of the model.
+- Fix: the article decides.
+- Guarded by: `test_the_article_decides_the_team_and_what_is_left_to_do`.
+
+## Clean a text before you change its form
+
+- What happened: a phone number at the start of a line could pass the filter for Claude. We found it by reading our own code.
+- Cause: the draft became JSON first. A line break is then written as `\n`, so the letter `n` stood right before the number. The filter skips a number that follows a letter.
+- Fix: clean every text first, then make the JSON.
+- Guarded by: `test_text_from_outside_is_cleaned_and_cannot_leave_its_block`.
+
 <!--
 ## Title
 - What happened:
